@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name:       Track Manager
- * Plugin URI:        https://github.com/kinefi/track-manager
- * Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, in-editor card builders, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
- * Version:           1.3.0
- * Requires at least: 7.1
- * Requires PHP:      8.4
- * Author:            kinefi
- * Author URI:        https://github.com/kinefi
- * License:           GPL-3.0-or-later
- * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       track-manager
- * Domain Path:       /languages
+- Plugin Name:       Track Manager
+- Plugin URI:        https://github.com/kinefi/track-manager
+- Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
+- Version:           1.3.0
+- Requires at least: 7.1
+- Requires PHP:      8.4
+- Author:            kinefi
+- Author URI:        https://github.com/kinefi
+- License: 		  GPL-3.0-or-later
+- License URI: 	  https://www.gnu.org/licenses/gpl-3.0.html
+- Text Domain:       track-manager
+- Domain Path:       /languages
  */
 
 declare(strict_types=1);
@@ -29,13 +29,13 @@ define( 'TM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 spl_autoload_register(
 	static function ( string $class ): void {
-		$prefix = 'TrackManager\';
+		$prefix = 'TrackManager\\';
 		if ( ! str_starts_with( $class, $prefix ) ) {
 			return;
 		}
 
 		$relative_class = substr( $class, strlen( $prefix ) );
-		$file           = TM_PLUGIN_DIR . 'includes/' . str_replace( '\', '/', $relative_class ) . '.php';
+		$file           = TM_PLUGIN_DIR . 'includes/' . str_replace( '\\', '/', $relative_class ) . '.php';
 
 		if ( file_exists( $file ) ) {
 			require_once $file;
@@ -106,7 +106,7 @@ final class Plugin {
 				'copiedText'    => __( 'Kopyalandı!', 'track-manager' ),
 				'copyText'      => __( 'Kopyala', 'track-manager' ),
 				'linkCopied'    => __( 'Bağlantı panoya kopyalandı!', 'track-manager' ),
-				'igCopied'      => __( 'Sayfa bağlantısı kopyalandı, Instagram'da paylaşabilirsiniz!', 'track-manager' ),
+				'igCopied'      => __( "Sayfa bağlantısı kopyalandı, Instagram'da paylaşabilirsiniz!", 'track-manager' ),
 				'feedbackSaved' => __( 'Görüşünüz için teşekkür ederiz!', 'track-manager' ),
 				'feedbackError' => __( 'Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin.', 'track-manager' ),
 			]
