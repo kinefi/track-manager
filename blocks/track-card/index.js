@@ -380,7 +380,7 @@
 									el( TextareaControl, {
 										rows: 3,
 										value: meta._tm_subtitle || '',
-										placeholder: 'Örn: Uçurtma şarkısı, Şubadap'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır...',
+										placeholder: 'Örn: Uçurtma şarkısı, Şubadap\'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır...',
 										onChange: function ( val ) { updateMeta( '_tm_subtitle', val ); }
 									} )
 								),
@@ -481,9 +481,7 @@
 											rows: 11,
 											style: { fontFamily: 'monospace' },
 											value: meta._tm_lyrics_chords || '',
-											placeholder: '[C]Uç uç uçurtma
-[G]Uçur beni uçurtma
-[Am]Gel [F]bakalım renkli dünyaya',
+											placeholder: '[C]Uç uç uçurtma [G]Uçur beni uçurtma [Am]Gel [F]bakalım renkli dünyaya',
 											onChange: function ( val ) { updateMeta( '_tm_lyrics_chords', val ); }
 										} )
 									),
@@ -494,9 +492,7 @@
 										el( TextareaControl, {
 											rows: 11,
 											value: meta._tm_plain_lyrics || '',
-											placeholder: 'Uç uç uçurtma
-Uçur beni uçurtma
-Gel bakalım renkli dünyaya',
+											placeholder: 'Uç uç uçurtma\nUçur beni uçurtma\nGel bakalım renkli dünyaya',
 											onChange: function ( val ) { updateMeta( '_tm_plain_lyrics', val ); }
 										} )
 									)
@@ -508,7 +504,7 @@ Gel bakalım renkli dünyaya',
 								'div',
 								{ className: 'tm-editor-card is-white' },
 								el( 'h3', { className: 'tm-editor-card-title' }, '3. Videolar (Video Klip, Konser Kaydı, Karaoke, Piyano Çalım)' ),
-								el( 'p', { className: 'tm-editor-help' }, 'Sadece YouTube bağlantısını veya 11 haneli video ID'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir.' ),
+								el( 'p', { className: 'tm-editor-help' }, 'Sadece YouTube bağlantısını veya 11 haneli video ID\'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir.' ),
 								videos.map( function ( vid, idx ) {
 									return el(
 										'div',
