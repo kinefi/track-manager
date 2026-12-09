@@ -1,17 +1,17 @@
 <?php
 /**
-- Plugin Name:       Track Manager
-- Plugin URI:        https://github.com/kinefi/track-manager
-- Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
-- Version:           1.3.0
-- Requires at least: 7.1
-- Requires PHP:      8.4
-- Author:            kinefi
-- Author URI:        https://github.com/kinefi
-- License: 		  GPL-3.0-or-later
-- License URI: 	  https://www.gnu.org/licenses/gpl-3.0.html
-- Text Domain:       track-manager
-- Domain Path:       /languages
+ * Plugin Name:       Track Manager
+ * Plugin URI:        https://github.com/kinefi/track-manager
+ * Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
+ * Version:           1.3.0
+ * Requires at least: 7.1
+ * Requires PHP:      8.4
+ * Author:            kinefi
+ * Author URI:        https://github.com/kinefi
+ * License:           GPL-3.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * Text Domain:       track-manager
+ * Domain Path:       /languages
  */
 
 declare(strict_types=1);
