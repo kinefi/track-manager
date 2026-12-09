@@ -59,7 +59,7 @@ final readonly class PostTypes {
 				'has_archive'  => true,
 				'show_in_rest' => true,
 				'show_in_menu' => AdminMenu::MENU_SLUG,
-				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes' ],
+				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ],
 				'rewrite'      => [ 'slug' => 'sarkilar' ],
 				'template'     => [
 					[ 'track-manager/track-card' ],
@@ -84,7 +84,7 @@ final readonly class PostTypes {
 				'has_archive'  => true,
 				'show_in_rest' => true,
 				'show_in_menu' => AdminMenu::MENU_SLUG,
-				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes' ],
+				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ],
 				'rewrite'      => [ 'slug' => 'albumler' ],
 				'template'     => [
 					[ 'track-manager/album-card' ],
@@ -109,7 +109,7 @@ final readonly class PostTypes {
 				'has_archive'  => true,
 				'show_in_rest' => true,
 				'show_in_menu' => AdminMenu::MENU_SLUG,
-				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes' ],
+				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ],
 				'rewrite'      => [ 'slug' => 'turneler' ],
 				'template'     => [
 					[ 'track-manager/tour-card' ],

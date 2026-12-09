@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0] - 2026-12-09
+### Changed
+- **In-Editor Block Architecture**: Replaced bottom classic Meta Boxes with native REST-backed post meta (`PostMeta.php`) and interactive card-based builders directly inside the Gutenberg editor for Tracks, Albums, and Tours.
+- **One-Click Live Preview Toggle**: Added instant switching between **Edit Fields** and **Live Preview** inside `Track Card`, `Album Card`, and `Tour Card` blocks.
+- **Streamlined Album Builder**: Simplified Album editing to title, cover image, release year, short note, streaming links, and automatic tracklist aggregation.
+- **Tag-Style Album & Tour Linking**: Select albums and tours on a track with clickable visual chips inside the editor.
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),

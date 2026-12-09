@@ -2,14 +2,14 @@
 /**
  * Plugin Name:       Track Manager
  * Plugin URI:        https://github.com/kinefi/track-manager
- * Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
- * Version:           1.2.0
+ * Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, in-editor card builders, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
+ * Version:           1.3.0
  * Requires at least: 7.1
  * Requires PHP:      8.4
  * Author:            kinefi
  * Author URI:        https://github.com/kinefi
- * License:           GPL-2.0-or-later
- * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * License:           GPL-3.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       track-manager
  * Domain Path:       /languages
  */
@@ -22,20 +22,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TM_VERSION', '1.2.0' );
+define( 'TM_VERSION', '1.3.0' );
 define( 'TM_PLUGIN_FILE', __FILE__ );
 define( 'TM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 spl_autoload_register(
 	static function ( string $class ): void {
-		$prefix = 'TrackManager\\';
+		$prefix = 'TrackManager\';
 		if ( ! str_starts_with( $class, $prefix ) ) {
 			return;
 		}
 
 		$relative_class = substr( $class, strlen( $prefix ) );
-		$file           = TM_PLUGIN_DIR . 'includes/' . str_replace( '\\', '/', $relative_class ) . '.php';
+		$file           = TM_PLUGIN_DIR . 'includes/' . str_replace( '\', '/', $relative_class ) . '.php';
 
 		if ( file_exists( $file ) ) {
 			require_once $file;
@@ -58,12 +58,12 @@ final class Plugin {
 
 		( new AdminMenu() )->register();
 		( new PostTypes() )->register();
-		( new MetaBoxes() )->register();
+		( new PostMeta() )->register();
 		( new BlockRegistrar() )->register();
 		( new FeedbackHandler() )->register();
 
 		add_action( 'wp_enqueue_scripts', [ $this, 'register_frontend_assets' ] );
-		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
+		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_block_editor_assets' ] );
 	}
 
 	public function load_textdomain(): void {
@@ -106,50 +106,63 @@ final class Plugin {
 				'copiedText'    => __( 'Kopyalandı!', 'track-manager' ),
 				'copyText'      => __( 'Kopyala', 'track-manager' ),
 				'linkCopied'    => __( 'Bağlantı panoya kopyalandı!', 'track-manager' ),
-				'igCopied'      => __( 'Sayfa bağlantısı kopyalandı, Instagram\'da paylaşabilirsiniz!', 'track-manager' ),
+				'igCopied'      => __( 'Sayfa bağlantısı kopyalandı, Instagram'da paylaşabilirsiniz!', 'track-manager' ),
 				'feedbackSaved' => __( 'Görüşünüz için teşekkür ederiz!', 'track-manager' ),
 				'feedbackError' => __( 'Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin.', 'track-manager' ),
 			]
 		);
 	}
 
-	public function enqueue_admin_assets( string $hook ): void {
-		$screen = get_current_screen();
-		if ( ! $screen ) {
-			return;
-		}
-
-		$is_tm_cpt      = in_array( $screen->post_type, [ 'tm_track', 'tm_album', 'tm_tour' ], true );
-		$is_tm_settings = str_contains( $screen->id, 'tm-settings' );
-
-		if ( ! $is_tm_cpt && ! $is_tm_settings ) {
-			return;
-		}
-
-		wp_enqueue_media();
+	public function enqueue_block_editor_assets(): void {
+		$settings = AdminMenu::get_settings();
 
 		wp_enqueue_style(
-			'tm-admin',
-			TM_PLUGIN_URL . 'assets/css/admin.css',
+			'tm-google-fonts',
+			'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap',
 			[],
+			null
+		);
+
+		wp_enqueue_style(
+			'tm-frontend',
+			TM_PLUGIN_URL . 'assets/css/frontend.css',
+			[ 'tm-google-fonts' ],
 			TM_VERSION
 		);
 
-		wp_enqueue_script(
-			'tm-admin',
-			TM_PLUGIN_URL . 'assets/js/admin-meta.js',
-			[ 'jquery' ],
+		wp_enqueue_style(
+			'tm-editor',
+			TM_PLUGIN_URL . 'assets/css/editor.css',
+			[ 'wp-edit-blocks' ],
+			TM_VERSION
+		);
+
+		wp_register_script(
+			'tm-editor-shared',
+			'',
+			[],
 			TM_VERSION,
 			true
 		);
+		wp_enqueue_script( 'tm-editor-shared' );
 
 		wp_localize_script(
-			'tm-admin',
-			'tmAdminL10n',
+			'tm-editor-shared',
+			'tmEditorDefaults',
 			[
-				'selectFile' => __( 'Dosya Seç', 'track-manager' ),
-				'useFile'    => __( 'Bu Dosyayı Kullan', 'track-manager' ),
-				'remove'     => __( 'Kaldır', 'track-manager' ),
+				'defaultHeroBg'         => $settings['default_hero_bg'],
+				'accentColor'           => $settings['accent_color'],
+				'surfaceCream'          => $settings['surface_cream'],
+				'surfacePeach'          => $settings['surface_peach'],
+				'defaultMaterialsTitle' => $settings['default_materials_title'],
+				'defaultBooksAllUrl'    => $settings['default_books_all_url'],
+				'defaultGamesAllUrl'    => $settings['default_games_all_url'],
+				'defaultTracksAllUrl'   => $settings['default_tracks_all_url'],
+				'defaultActivitiesUrl'  => $settings['default_activities_url'],
+				'defaultRhythmUrl'      => $settings['default_rhythm_url'],
+				'defaultPianoUrl'       => $settings['default_piano_url'],
+				'defaultMelodicaUrl'    => $settings['default_melodica_url'],
+				'defaultKaraokeUrl'     => $settings['default_karaoke_url'],
 			]
 		);
 	}

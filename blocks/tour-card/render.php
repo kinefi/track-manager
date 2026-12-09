@@ -30,7 +30,27 @@ $hero_bg    = (string) get_post_meta( $post_id, '_tm_hero_bg', true ) ?: $settin
 $date_range = (string) get_post_meta( $post_id, '_tm_tour_dates_label', true );
 $subtitle   = (string) get_post_meta( $post_id, '_tm_subtitle', true );
 $stops      = (array) get_post_meta( $post_id, '_tm_tour_stops', true );
-$videos     = (array) get_post_meta( $post_id, '_tm_videos', true );
+$raw_videos = (array) get_post_meta( $post_id, '_tm_videos', true );
+$videos     = array_values(
+	array_filter(
+		array_map(
+			static function ( mixed $v ): ?array {
+				if ( ! is_array( $v ) ) {
+					return null;
+				}
+				$yt_id = TemplateHelper::extract_youtube_id( (string) ( $v['youtube_id'] ?? '' ) );
+				if ( '' === $yt_id ) {
+					return null;
+				}
+				return [
+					'label'      => sanitize_text_field( (string) ( $v['label'] ?? '' ) ),
+					'youtube_id' => $yt_id,
+				];
+			},
+			$raw_videos
+		)
+	)
+);
 
 $all_tracks = get_posts(
 	[

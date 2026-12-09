@@ -31,11 +31,32 @@ $release_year = (string) get_post_meta( $post_id, '_tm_release_year', true );
 $record_label = (string) get_post_meta( $post_id, '_tm_record_label', true );
 $subtitle     = (string) get_post_meta( $post_id, '_tm_subtitle', true );
 $streaming    = (array) get_post_meta( $post_id, '_tm_streaming', true );
-$videos       = (array) get_post_meta( $post_id, '_tm_videos', true );
+$raw_videos   = (array) get_post_meta( $post_id, '_tm_videos', true );
 $book_title   = (string) get_post_meta( $post_id, '_tm_book_title', true ) ?: __( 'Albüm Kitapçığı', 'track-manager' );
 $book_desc    = (string) get_post_meta( $post_id, '_tm_book_desc', true );
 $book_embed   = (string) get_post_meta( $post_id, '_tm_book_embed', true );
 $book_pdf     = (string) get_post_meta( $post_id, '_tm_book_pdf', true );
+
+$videos = array_values(
+	array_filter(
+		array_map(
+			static function ( mixed $v ): ?array {
+				if ( ! is_array( $v ) ) {
+					return null;
+				}
+				$yt_id = TemplateHelper::extract_youtube_id( (string) ( $v['youtube_id'] ?? '' ) );
+				if ( '' === $yt_id ) {
+					return null;
+				}
+				return [
+					'label'      => sanitize_text_field( (string) ( $v['label'] ?? '' ) ),
+					'youtube_id' => $yt_id,
+				];
+			},
+			$raw_videos
+		)
+	)
+);
 
 $all_tracks = get_posts(
 	[
@@ -94,7 +115,7 @@ $archive_url = get_post_type_archive_link( 'tm_album' );
 			</h2>
 
 			<?php if ( empty( $album_tracks ) ) : ?>
-				<p class="sb-subtitle"><?php esc_html_e( 'Bu albüme henüz şarkı bağlanmamış.', 'track-manager' ); ?></p>
+				<p class="sb-subtitle"><?php esc_html_e( 'Bu albüme henüz şarkı bağlanmamış. Şarkı düzenleme sayfasından bu albümü seçtiğinizde şarkılar burada otomatik sıralanır.', 'track-manager' ); ?></p>
 			<?php else : ?>
 				<ol class="tm-tracklist">
 					<?php foreach ( $album_tracks as $index => $track ) : ?>

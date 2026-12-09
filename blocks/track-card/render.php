@@ -7,7 +7,6 @@ declare(strict_types=1);
 
 use TrackManager\AdminMenu;
 use TrackManager\ChordParser;
-use TrackManager\MetaBoxes;
 use TrackManager\TemplateHelper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -34,7 +33,27 @@ $subtitle        = (string) get_post_meta( $post_id, '_tm_subtitle', true );
 $streaming       = (array) get_post_meta( $post_id, '_tm_streaming', true );
 $lyrics_chords   = (string) get_post_meta( $post_id, '_tm_lyrics_chords', true );
 $plain_lyrics    = (string) get_post_meta( $post_id, '_tm_plain_lyrics', true );
-$videos          = (array) get_post_meta( $post_id, '_tm_videos', true );
+$raw_videos      = (array) get_post_meta( $post_id, '_tm_videos', true );
+$videos          = array_values(
+	array_filter(
+		array_map(
+			static function ( mixed $v ): ?array {
+				if ( ! is_array( $v ) ) {
+					return null;
+				}
+				$yt_id = TemplateHelper::extract_youtube_id( (string) ( $v['youtube_id'] ?? '' ) );
+				if ( '' === $yt_id ) {
+					return null;
+				}
+				return [
+					'label'      => sanitize_text_field( (string) ( $v['label'] ?? '' ) ),
+					'youtube_id' => $yt_id,
+				];
+			},
+			$raw_videos
+		)
+	)
+);
 $book_title      = (string) get_post_meta( $post_id, '_tm_book_title', true ) ?: __( 'Hikaye kitabı', 'track-manager' );
 $book_desc       = (string) get_post_meta( $post_id, '_tm_book_desc', true );
 $book_embed      = (string) get_post_meta( $post_id, '_tm_book_embed', true );
@@ -42,7 +61,13 @@ $book_pdf        = (string) get_post_meta( $post_id, '_tm_book_pdf', true );
 $book_buy        = (string) get_post_meta( $post_id, '_tm_book_buy', true );
 $book_all        = (string) get_post_meta( $post_id, '_tm_book_all', true ) ?: ( $settings['default_books_all_url'] ?? '' );
 $materials_title = (string) get_post_meta( $post_id, '_tm_materials_title', true ) ?: $settings['default_materials_title'];
-$materials       = (array) get_post_meta( $post_id, '_tm_materials', true );
+$raw_materials   = (array) get_post_meta( $post_id, '_tm_materials', true );
+$materials       = array_values(
+	array_filter(
+		$raw_materials,
+		static fn( mixed $m ): bool => is_array( $m ) && '' !== trim( (string) ( $m['url'] ?? '' ) )
+	)
+);
 $game_title      = (string) get_post_meta( $post_id, '_tm_game_title', true ) ?: __( 'Etkileşimli Oyun', 'track-manager' );
 $game_embed      = (string) get_post_meta( $post_id, '_tm_game_embed', true );
 $game_all        = (string) get_post_meta( $post_id, '_tm_game_all', true ) ?: ( $settings['default_games_all_url'] ?? '' );
@@ -189,7 +214,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 								<img src="<?php echo esc_url( $m_url ); ?>" alt="<?php echo esc_attr( $m_title ); ?>">
 							</div>
 						<?php elseif ( 'youtube' === $m_type && '' !== $m_url ) : ?>
-							<?php $yt_id = MetaBoxes::extract_youtube_id( $m_url ); ?>
+							<?php $yt_id = TemplateHelper::extract_youtube_id( $m_url ); ?>
 							<div class="sb-rhythm-video-wrap">
 								<iframe loading="lazy" src="<?php echo esc_url( 'https://www.youtube.com/embed/' . $yt_id ); ?>" title="<?php echo esc_attr( $m_title ); ?>" allowfullscreen></iframe>
 							</div>
@@ -215,7 +240,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 							<?php if ( '' !== $m_url ) : ?>
 								<?php
 								$share_link = 'youtube' === $m_type
-									? 'https://www.youtube.com/watch?v=' . MetaBoxes::extract_youtube_id( $m_url )
+									? 'https://www.youtube.com/watch?v=' . TemplateHelper::extract_youtube_id( $m_url )
 									: $m_url;
 								?>
 								<button type="button" class="sb-btn sb-btn-share" data-share-direct-title="<?php echo esc_attr( $m_title ); ?>" data-share-direct-url="<?php echo esc_url( $share_link ); ?>">

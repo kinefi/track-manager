@@ -127,4 +127,18 @@ final readonly class TemplateHelper {
 		<?php
 		return (string) ob_get_clean();
 	}
+
+	public static function extract_youtube_id( string $input ): string {
+		$trimmed = trim( $input );
+		if ( '' === $trimmed ) {
+			return '';
+		}
+		if ( preg_match( '/^[a-zA-Z0-9_-]{11}$/', $trimmed ) ) {
+			return $trimmed;
+		}
+		if ( preg_match( '/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $trimmed, $matches ) ) {
+			return $matches[1];
+		}
+		return sanitize_text_field( $trimmed );
+	}
 }
