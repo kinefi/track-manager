@@ -43,10 +43,75 @@ final readonly class MetaBoxes {
 		);
 	}
 
+	public static function get_default_video_slots(): array {
+		return [
+			[ 'label' => __( 'Video Klip', 'track-manager' ), 'youtube_id' => '' ],
+			[ 'label' => __( 'Konser Kaydı', 'track-manager' ), 'youtube_id' => '' ],
+			[ 'label' => __( 'Karaoke', 'track-manager' ), 'youtube_id' => '' ],
+			[ 'label' => __( 'Piyano Çalım', 'track-manager' ), 'youtube_id' => '' ],
+		];
+	}
+
+	public static function get_default_teacher_materials( array $settings ): array {
+		return [
+			[
+				'icon'          => '📄',
+				'title'         => __( 'Etkinlik Kitabı Çalışması', 'track-manager' ),
+				'type'          => 'pdf',
+				'desc'          => __( 'Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz.', 'track-manager' ),
+				'url'           => '',
+				'btn_label'     => __( 'Tam Ekran Aç / İndir (PDF)', 'track-manager' ),
+				'archive_url'   => $settings['default_activities_url'] ?? '',
+				'archive_label' => __( 'Tüm Etkinlikler', 'track-manager' ),
+			],
+			[
+				'icon'          => '🥁',
+				'title'         => __( 'Ritmik Eşlik Videosu', 'track-manager' ),
+				'type'          => 'youtube',
+				'desc'          => __( 'Şarkı için ritmik eşlik videosu:', 'track-manager' ),
+				'url'           => '',
+				'btn_label'     => '',
+				'archive_url'   => $settings['default_rhythm_url'] ?? '',
+				'archive_label' => __( 'Tüm Ritmik Eşlik Videoları', 'track-manager' ),
+			],
+			[
+				'icon'          => '🎹',
+				'title'         => __( 'Piyano Notaları', 'track-manager' ),
+				'type'          => 'image',
+				'desc'          => __( 'Piyano eşlik partisyonu (A4):', 'track-manager' ),
+				'url'           => '',
+				'btn_label'     => __( 'Şarkı Notasını Aç', 'track-manager' ),
+				'archive_url'   => $settings['default_piano_url'] ?? '',
+				'archive_label' => __( 'Tüm Piyano Notaları', 'track-manager' ),
+			],
+			[
+				'icon'          => '🎼',
+				'title'         => __( 'Melodika / Flüt Notaları', 'track-manager' ),
+				'type'          => 'image',
+				'desc'          => __( 'Melodika ve flüt için kolay nota yazımı (A4):', 'track-manager' ),
+				'url'           => '',
+				'btn_label'     => __( 'Melodika Notasını Aç', 'track-manager' ),
+				'archive_url'   => $settings['default_melodica_url'] ?? '',
+				'archive_label' => __( 'Tüm Melodika & Flüt Notaları', 'track-manager' ),
+			],
+			[
+				'icon'          => '🎤',
+				'title'         => __( 'Sözsüz Altyapı', 'track-manager' ),
+				'type'          => 'audio',
+				'desc'          => __( 'Sınıf koroları için sözsüz altyapı kaydı:', 'track-manager' ),
+				'url'           => '',
+				'btn_label'     => __( 'Altyapıyı Aç / İndir', 'track-manager' ),
+				'archive_url'   => $settings['default_karaoke_url'] ?? '',
+				'archive_label' => __( 'Tüm Karaoke Altyapıları', 'track-manager' ),
+			],
+		];
+	}
+
 	public function render_track_box( \WP_Post $post ): void {
 		wp_nonce_field( 'tm_save_meta', 'tm_meta_nonce' );
 		$settings = AdminMenu::get_settings();
 
+		$is_new_post     = 'auto-draft' === $post->post_status;
 		$album_ids       = (array) get_post_meta( $post->ID, '_tm_album_ids', true );
 		$tour_ids        = (array) get_post_meta( $post->ID, '_tm_tour_ids', true );
 		$hero_bg         = (string) get_post_meta( $post->ID, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
@@ -57,27 +122,66 @@ final readonly class MetaBoxes {
 		$plain_lyrics    = (string) get_post_meta( $post->ID, '_tm_plain_lyrics', true );
 		$videos          = (array) get_post_meta( $post->ID, '_tm_videos', true );
 		$book_title      = (string) get_post_meta( $post->ID, '_tm_book_title', true ) ?: __( 'Hikaye kitabı', 'track-manager' );
-		$book_desc       = (string) get_post_meta( $post->ID, '_tm_book_desc', true );
+		$book_desc       = (string) get_post_meta( $post->ID, '_tm_book_desc', true ) ?: __( 'Bu şarkının hikaye kitabını iki sayfa yan yana olacak şekilde inceleyebilir, PDF olarak indirebilir veya edinebilirsiniz.', 'track-manager' );
 		$book_embed      = (string) get_post_meta( $post->ID, '_tm_book_embed', true );
 		$book_pdf        = (string) get_post_meta( $post->ID, '_tm_book_pdf', true );
 		$book_buy        = (string) get_post_meta( $post->ID, '_tm_book_buy', true );
-		$book_all        = (string) get_post_meta( $post->ID, '_tm_book_all', true );
+		$book_all        = (string) get_post_meta( $post->ID, '_tm_book_all', true ) ?: ( $settings['default_books_all_url'] ?? '' );
 		$materials_title = (string) get_post_meta( $post->ID, '_tm_materials_title', true ) ?: $settings['default_materials_title'];
 		$materials       = (array) get_post_meta( $post->ID, '_tm_materials', true );
 		$game_title      = (string) get_post_meta( $post->ID, '_tm_game_title', true ) ?: __( 'Etkileşimli Oyun', 'track-manager' );
 		$game_embed      = (string) get_post_meta( $post->ID, '_tm_game_embed', true );
-		$game_all        = (string) get_post_meta( $post->ID, '_tm_game_all', true );
+		$game_all        = (string) get_post_meta( $post->ID, '_tm_game_all', true ) ?: ( $settings['default_games_all_url'] ?? '' );
 		$streaming       = (array) get_post_meta( $post->ID, '_tm_streaming', true );
+
+		// Filter out empty legacy arrays
+		$videos    = array_values( array_filter( $videos, static fn( $v ) => is_array( $v ) && ! empty( array_filter( $v ) ) ) );
+		$materials = array_values( array_filter( $materials, static fn( $m ) => is_array( $m ) && ! empty( array_filter( $m ) ) ) );
+
+		if ( empty( $videos ) ) {
+			$videos = self::get_default_video_slots();
+		}
+		if ( empty( $materials ) && $is_new_post ) {
+			$materials = self::get_default_teacher_materials( $settings );
+		} elseif ( empty( $materials ) ) {
+			$materials = self::get_default_teacher_materials( $settings );
+		}
 
 		$albums = get_posts( [ 'post_type' => 'tm_album', 'numberposts' => -1, 'post_status' => 'any' ] );
 		$tours  = get_posts( [ 'post_type' => 'tm_tour', 'numberposts' => -1, 'post_status' => 'any' ] );
 		?>
 		<div class="tm-meta-wrap">
-			<h3><?php esc_html_e( '1. Temel Bilgiler & İlişkiler', 'track-manager' ); ?></h3>
+			<div class="tm-notice-box">
+				<strong><?php esc_html_e( 'Şablon Rehberi:', 'track-manager' ); ?></strong>
+				<?php esc_html_e( 'Şarkı adını yukarıdaki Ana Başlık alanına, kapak görselini sağdaki "Öne Çıkan Görsel" alanına, konu etiketlerini sağdaki "Müzik Etiketleri" kutusuna girin. Boş bırakılan bölümler (örneğin hikaye kitabı, oyun veya henüz yüklenmemiş notalar) ön yüzde otomatik olarak gizlenir.', 'track-manager' ); ?>
+			</div>
+
+			<h3><?php esc_html_e( '1. Kapak Kartı, Ses Dosyası & Temel Bilgiler', 'track-manager' ); ?></h3>
+			<div class="tm-grid-3">
+				<p>
+					<label><strong><?php esc_html_e( 'Üst Başlık (Hero) Arka Plan Rengi', 'track-manager' ); ?></strong></label><br>
+					<input type="color" name="tm_hero_bg" value="<?php echo esc_attr( $hero_bg ); ?>">
+				</p>
+				<p>
+					<label><strong><?php esc_html_e( 'Şarkı Ses Dosyası (MP3)', 'track-manager' ); ?></strong></label><br>
+					<input type="url" name="tm_audio_url" value="<?php echo esc_attr( $audio_url ); ?>" class="regular-text tm-media-input" placeholder="https://.../sarki.mp3">
+					<button type="button" class="button tm-upload-btn"><?php esc_html_e( 'MP3 Seç', 'track-manager' ); ?></button>
+				</p>
+				<p>
+					<label><strong><?php esc_html_e( 'Şarkı Süresi (Albüm listesi için, örn: 02:45)', 'track-manager' ); ?></strong></label><br>
+					<input type="text" name="tm_duration" value="<?php echo esc_attr( $duration ); ?>" class="regular-text" placeholder="02:45">
+				</p>
+			</div>
+
+			<p>
+				<label><strong><?php esc_html_e( 'Şarkı Hikayesi / Kısa Açıklama (Kapak görselinin altında görünür)', 'track-manager' ); ?></strong></label><br>
+				<textarea name="tm_subtitle" rows="3" style="width:100%;" placeholder="<?php esc_attr_e( 'Örn: Uçurtma şarkısı, Şubadap\'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır...', 'track-manager' ); ?>"><?php echo esc_textarea( $subtitle ); ?></textarea>
+			</p>
+
 			<div class="tm-grid-2">
 				<p>
-					<label><strong><?php esc_html_e( 'Bağlı Olduğu Albümler', 'track-manager' ); ?></strong></label><br>
-					<select name="tm_album_ids[]" multiple style="width:100%;min-height:90px;">
+					<label><strong><?php esc_html_e( 'Bağlı Olduğu Albümler (Kapakta etiket olarak görünür)', 'track-manager' ); ?></strong></label><br>
+					<select name="tm_album_ids[]" multiple style="width:100%;min-height:85px;">
 						<?php foreach ( $albums as $album ) : ?>
 							<option value="<?php echo esc_attr( (string) $album->ID ); ?>" <?php selected( in_array( $album->ID, array_map( 'intval', $album_ids ), true ) ); ?>>
 								<?php echo esc_html( $album->post_title ); ?>
@@ -87,7 +191,7 @@ final readonly class MetaBoxes {
 				</p>
 				<p>
 					<label><strong><?php esc_html_e( 'Yer Aldığı Turneler', 'track-manager' ); ?></strong></label><br>
-					<select name="tm_tour_ids[]" multiple style="width:100%;min-height:90px;">
+					<select name="tm_tour_ids[]" multiple style="width:100%;min-height:85px;">
 						<?php foreach ( $tours as $tour ) : ?>
 							<option value="<?php echo esc_attr( (string) $tour->ID ); ?>" <?php selected( in_array( $tour->ID, array_map( 'intval', $tour_ids ), true ) ); ?>>
 								<?php echo esc_html( $tour->post_title ); ?>
@@ -97,27 +201,6 @@ final readonly class MetaBoxes {
 				</p>
 			</div>
 
-			<div class="tm-grid-3">
-				<p>
-					<label><strong><?php esc_html_e( 'Başlık Arka Plan Rengi', 'track-manager' ); ?></strong></label><br>
-					<input type="color" name="tm_hero_bg" value="<?php echo esc_attr( $hero_bg ); ?>">
-				</p>
-				<p>
-					<label><strong><?php esc_html_e( 'Şarkı Süresi (Örn: 02:45)', 'track-manager' ); ?></strong></label><br>
-					<input type="text" name="tm_duration" value="<?php echo esc_attr( $duration ); ?>" class="regular-text">
-				</p>
-				<p>
-					<label><strong><?php esc_html_e( 'Ana Ses Dosyası (MP3)', 'track-manager' ); ?></strong></label><br>
-					<input type="url" name="tm_audio_url" value="<?php echo esc_attr( $audio_url ); ?>" class="regular-text tm-media-input">
-					<button type="button" class="button tm-upload-btn"><?php esc_html_e( 'MP3 Seç', 'track-manager' ); ?></button>
-				</p>
-			</div>
-
-			<p>
-				<label><strong><?php esc_html_e( 'Şarkı Hikayesi / Kısa Açıklama', 'track-manager' ); ?></strong></label><br>
-				<textarea name="tm_subtitle" rows="3" style="width:100%;"><?php echo esc_textarea( $subtitle ); ?></textarea>
-			</p>
-
 			<?php $this->render_streaming_fields( $streaming ); ?>
 
 			<hr>
@@ -126,11 +209,11 @@ final readonly class MetaBoxes {
 			<div class="tm-grid-2">
 				<p>
 					<label><strong><?php esc_html_e( 'Söz + Akor (ChordPro Formatı)', 'track-manager' ); ?></strong></label><br>
-					<textarea name="tm_lyrics_chords" rows="12" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $lyrics_chords ); ?></textarea>
+					<textarea name="tm_lyrics_chords" rows="13" style="width:100%;font-family:monospace;" placeholder="[C]Uç uç uçurtma&#10;[G]Uçur beni uçurtma&#10;[Am]Gel [F]bakalım renkli dünyaya"><?php echo esc_textarea( $lyrics_chords ); ?></textarea>
 				</p>
 				<p>
-					<label><strong><?php esc_html_e( 'Düz Şarkı Sözleri (Opsiyonel)', 'track-manager' ); ?></strong></label><br>
-					<textarea name="tm_plain_lyrics" rows="12" style="width:100%;"><?php echo esc_textarea( $plain_lyrics ); ?></textarea>
+					<label><strong><?php esc_html_e( 'Düz Şarkı Sözleri (Opsiyonel — boşsa otomatik üretilir)', 'track-manager' ); ?></strong></label><br>
+					<textarea name="tm_plain_lyrics" rows="13" style="width:100%;" placeholder="Uç uç uçurtma&#10;Uçur beni uçurtma&#10;Gel bakalım renkli dünyaya"><?php echo esc_textarea( $plain_lyrics ); ?></textarea>
 				</p>
 			</div>
 
@@ -138,7 +221,8 @@ final readonly class MetaBoxes {
 			<?php $this->render_videos_repeater( $videos ); ?>
 
 			<hr>
-			<h3><?php esc_html_e( '4. Hikaye Kitabı / Dijital Kitapçık (Opsiyonel)', 'track-manager' ); ?></h3>
+			<h3><?php esc_html_e( '4. Hikaye Kitabı (Şeftali Kart)', 'track-manager' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'Canva Embed URL veya PDF URL alanlarından en az biri doldurulursa Hikaye Kitabı modülü sayfada görünür.', 'track-manager' ); ?></p>
 			<div class="tm-grid-2">
 				<p>
 					<label><strong><?php esc_html_e( 'Bölüm Başlığı', 'track-manager' ); ?></strong></label><br>
@@ -146,7 +230,7 @@ final readonly class MetaBoxes {
 				</p>
 				<p>
 					<label><strong><?php esc_html_e( 'Canva / Flipbook Embed URL', 'track-manager' ); ?></strong></label><br>
-					<input type="url" name="tm_book_embed" value="<?php echo esc_attr( $book_embed ); ?>" class="regular-text">
+					<input type="url" name="tm_book_embed" value="<?php echo esc_attr( $book_embed ); ?>" class="regular-text" placeholder="https://www.canva.com/design/.../view?embed">
 				</p>
 			</div>
 			<p>
@@ -156,30 +240,28 @@ final readonly class MetaBoxes {
 			<div class="tm-grid-3">
 				<p>
 					<label><strong><?php esc_html_e( 'İndir (PDF) URL', 'track-manager' ); ?></strong></label><br>
-					<input type="url" name="tm_book_pdf" value="<?php echo esc_attr( $book_pdf ); ?>" class="regular-text tm-media-input">
+					<input type="url" name="tm_book_pdf" value="<?php echo esc_attr( $book_pdf ); ?>" class="regular-text tm-media-input" placeholder="https://...">
 					<button type="button" class="button tm-upload-btn"><?php esc_html_e( 'PDF Seç', 'track-manager' ); ?></button>
 				</p>
 				<p>
-					<label><strong><?php esc_html_e( 'Satın Al / Edin URL', 'track-manager' ); ?></strong></label><br>
-					<input type="url" name="tm_book_buy" value="<?php echo esc_attr( $book_buy ); ?>" class="regular-text">
+					<label><strong><?php esc_html_e( 'Kitabı Satın Al / Edin URL', 'track-manager' ); ?></strong></label><br>
+					<input type="url" name="tm_book_buy" value="<?php echo esc_attr( $book_buy ); ?>" class="regular-text" placeholder="https://...">
 				</p>
 				<p>
 					<label><strong><?php esc_html_e( 'Tüm Kitaplar URL', 'track-manager' ); ?></strong></label><br>
-					<input type="url" name="tm_book_all" value="<?php echo esc_attr( $book_all ); ?>" class="regular-text">
+					<input type="url" name="tm_book_all" value="<?php echo esc_attr( $book_all ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumkitaplar">
 				</p>
 			</div>
 
 			<hr>
-			<h3><?php esc_html_e( '5. Açılır Ek Materyaller (Notalar, Etkinlikler, Altyapılar)', 'track-manager' ); ?></h3>
+			<h3><?php esc_html_e( '5. Öğretmenler İçin — Açılır Materyal Çekmeceleri (Akordeon)', 'track-manager' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'Şablondaki 5 standart çekmece (Etkinlik Kitabı, Ritmik Eşlik, Piyano Notaları, Melodika/Flüt Notaları, Sözsüz Altyapı) hazır olarak getirilmiştir. Dosya URL veya YouTube ID alanı boş bırakılan çekmeceler ön yüzde otomatik olarak gizlenir.', 'track-manager' ); ?></p>
 			<p>
-				<label><strong><?php esc_html_e( 'Bölüm Başlığı (Örn: Öğretmenler İçin / Notalar & Materyaller)', 'track-manager' ); ?></strong></label><br>
+				<label><strong><?php esc_html_e( 'Bölüm Başlığı', 'track-manager' ); ?></strong></label><br>
 				<input type="text" name="tm_materials_title" value="<?php echo esc_attr( $materials_title ); ?>" class="regular-text">
 			</p>
 			<div id="tm-materials-list">
 				<?php
-				if ( empty( $materials ) ) {
-					$materials = [ [] ];
-				}
 				foreach ( $materials as $idx => $mat ) :
 					$type = $mat['type'] ?? 'pdf';
 					?>
@@ -209,8 +291,8 @@ final readonly class MetaBoxes {
 						</p>
 						<div class="tm-grid-3">
 							<p>
-								<label><?php esc_html_e( 'Dosya URL veya YouTube ID', 'track-manager' ); ?></label><br>
-								<input type="text" name="tm_materials[<?php echo (int) $idx; ?>][url]" value="<?php echo esc_attr( $mat['url'] ?? '' ); ?>" class="regular-text tm-media-input">
+								<label><strong><?php esc_html_e( 'Dosya URL veya YouTube ID / Linki', 'track-manager' ); ?></strong></label><br>
+								<input type="text" name="tm_materials[<?php echo (int) $idx; ?>][url]" value="<?php echo esc_attr( $mat['url'] ?? '' ); ?>" class="regular-text tm-media-input" placeholder="https://... veya YouTube ID">
 								<button type="button" class="button tm-upload-btn"><?php esc_html_e( 'Dosya Seç', 'track-manager' ); ?></button>
 							</p>
 							<p>
@@ -223,14 +305,15 @@ final readonly class MetaBoxes {
 								<input type="text" name="tm_materials[<?php echo (int) $idx; ?>][archive_label]" value="<?php echo esc_attr( $mat['archive_label'] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'Tüm Notalar', 'track-manager' ); ?>">
 							</p>
 						</div>
-						<button type="button" class="button tm-remove-row"><?php esc_html_e( 'Materyali Kaldır', 'track-manager' ); ?></button>
+						<button type="button" class="button tm-remove-row"><?php esc_html_e( 'Çekmeceyi Kaldır', 'track-manager' ); ?></button>
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<button type="button" class="button button-secondary" id="tm-add-material"><?php esc_html_e( '+ Yeni Materyal Ekle', 'track-manager' ); ?></button>
+			<button type="button" class="button button-secondary" id="tm-add-material"><?php esc_html_e( '+ Ekstra Materyal Çekmecesi Ekle', 'track-manager' ); ?></button>
 
 			<hr>
-			<h3><?php esc_html_e( '6. Etkileşimli Oyun / Uygulama (Opsiyonel)', 'track-manager' ); ?></h3>
+			<h3><?php esc_html_e( '6. Etkileşimli Oyun (Opsiyonel)', 'track-manager' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'Oyun Iframe URL alanı doldurulursa Etkileşimli Oyun kartı sayfada görünür.', 'track-manager' ); ?></p>
 			<div class="tm-grid-3">
 				<p>
 					<label><strong><?php esc_html_e( 'Bölüm Başlığı', 'track-manager' ); ?></strong></label><br>
@@ -238,11 +321,11 @@ final readonly class MetaBoxes {
 				</p>
 				<p>
 					<label><strong><?php esc_html_e( 'Oyun Iframe URL', 'track-manager' ); ?></strong></label><br>
-					<input type="url" name="tm_game_embed" value="<?php echo esc_attr( $game_embed ); ?>" class="regular-text">
+					<input type="url" name="tm_game_embed" value="<?php echo esc_attr( $game_embed ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/yasam-agaci-oyunu/">
 				</p>
 				<p>
 					<label><strong><?php esc_html_e( 'Tüm Oyunlar Linki', 'track-manager' ); ?></strong></label><br>
-					<input type="url" name="tm_game_all" value="<?php echo esc_attr( $game_all ); ?>" class="regular-text">
+					<input type="url" name="tm_game_all" value="<?php echo esc_attr( $game_all ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumoyunlar">
 				</p>
 			</div>
 		</div>
@@ -263,6 +346,11 @@ final readonly class MetaBoxes {
 		$book_desc    = (string) get_post_meta( $post->ID, '_tm_book_desc', true );
 		$book_embed   = (string) get_post_meta( $post->ID, '_tm_book_embed', true );
 		$book_pdf     = (string) get_post_meta( $post->ID, '_tm_book_pdf', true );
+
+		$videos = array_values( array_filter( $videos, static fn( $v ) => is_array( $v ) && ! empty( array_filter( $v ) ) ) );
+		if ( empty( $videos ) ) {
+			$videos = [ [ 'label' => __( 'Albüm Tanıtım', 'track-manager' ), 'youtube_id' => '' ] ];
+		}
 		?>
 		<div class="tm-meta-wrap">
 			<h3><?php esc_html_e( 'Albüm Detayları', 'track-manager' ); ?></h3>
@@ -323,6 +411,11 @@ final readonly class MetaBoxes {
 		$subtitle   = (string) get_post_meta( $post->ID, '_tm_subtitle', true );
 		$stops      = (array) get_post_meta( $post->ID, '_tm_tour_stops', true );
 		$videos     = (array) get_post_meta( $post->ID, '_tm_videos', true );
+
+		$videos = array_values( array_filter( $videos, static fn( $v ) => is_array( $v ) && ! empty( array_filter( $v ) ) ) );
+		if ( empty( $videos ) ) {
+			$videos = [ [ 'label' => __( 'Turne Videosu', 'track-manager' ), 'youtube_id' => '' ] ];
+		}
 		?>
 		<div class="tm-meta-wrap">
 			<h3><?php esc_html_e( 'Turne Detayları', 'track-manager' ); ?></h3>
@@ -390,7 +483,7 @@ final readonly class MetaBoxes {
 			'deezer'      => 'Deezer',
 		];
 		?>
-		<h3><?php esc_html_e( 'Dijital Platform Bağlantıları', 'track-manager' ); ?></h3>
+		<h3><?php esc_html_e( 'Dijital Platform Bağlantıları (Opsiyonel)', 'track-manager' ); ?></h3>
 		<div class="tm-grid-3">
 			<?php foreach ( $platforms as $key => $label ) : ?>
 				<p>
@@ -404,30 +497,28 @@ final readonly class MetaBoxes {
 
 	private function render_videos_repeater( array $videos ): void {
 		?>
-		<h3><?php esc_html_e( 'Çoklu Video Sekmeleri (Video Klip, Konser, Karaoke vb.)', 'track-manager' ); ?></h3>
+		<h3><?php esc_html_e( '3. Videolar (Video Klip, Konser Kaydı, Karaoke, Piyano Çalım)', 'track-manager' ); ?></h3>
+		<p class="description"><?php esc_html_e( 'Şablondaki 4 standart video sekmesi hazır olarak getirilmiştir. YouTube Video URL veya 11 haneli Video ID alanını doldurduğunuz sekmeler sayfada görünür; boş bırakılan sekmeler gizlenir.', 'track-manager' ); ?></p>
 		<div id="tm-videos-list">
 			<?php
-			if ( empty( $videos ) ) {
-				$videos = [ [] ];
-			}
 			foreach ( $videos as $idx => $video ) :
 				?>
 				<div class="tm-repeater-row">
 					<div class="tm-grid-2">
 						<p>
-							<label><?php esc_html_e( 'Sekme Adı (Örn: Video Klip, Karaoke)', 'track-manager' ); ?></label><br>
+							<label><?php esc_html_e( 'Sekme Adı', 'track-manager' ); ?></label><br>
 							<input type="text" name="tm_videos[<?php echo (int) $idx; ?>][label]" value="<?php echo esc_attr( $video['label'] ?? '' ); ?>" class="regular-text">
 						</p>
 						<p>
-							<label><?php esc_html_e( 'YouTube Video URL veya ID (Örn: p4JRXqkh2dc)', 'track-manager' ); ?></label><br>
-							<input type="text" name="tm_videos[<?php echo (int) $idx; ?>][youtube_id]" value="<?php echo esc_attr( $video['youtube_id'] ?? '' ); ?>" class="regular-text">
+							<label><strong><?php esc_html_e( 'YouTube Video URL veya ID (Örn: p4JRXqkh2dc)', 'track-manager' ); ?></strong></label><br>
+							<input type="text" name="tm_videos[<?php echo (int) $idx; ?>][youtube_id]" value="<?php echo esc_attr( $video['youtube_id'] ?? '' ); ?>" class="regular-text" placeholder="p4JRXqkh2dc veya https://youtu.be/...">
 						</p>
 					</div>
-					<button type="button" class="button tm-remove-row"><?php esc_html_e( 'Videoyu Kaldır', 'track-manager' ); ?></button>
+					<button type="button" class="button tm-remove-row"><?php esc_html_e( 'Sekmeyi Kaldır', 'track-manager' ); ?></button>
 				</div>
 			<?php endforeach; ?>
 		</div>
-		<button type="button" class="button button-secondary" id="tm-add-video"><?php esc_html_e( '+ Yeni Video Sekmesi Ekle', 'track-manager' ); ?></button>
+		<button type="button" class="button button-secondary" id="tm-add-video"><?php esc_html_e( '+ Ekstra Video Sekmesi Ekle', 'track-manager' ); ?></button>
 		<?php
 	}
 
@@ -466,7 +557,8 @@ final readonly class MetaBoxes {
 			$raw_materials = isset( $_POST['tm_materials'] ) && is_array( $_POST['tm_materials'] ) ? wp_unslash( $_POST['tm_materials'] ) : [];
 			$clean_mats    = [];
 			foreach ( $raw_materials as $mat ) {
-				if ( empty( $mat['title'] ) && empty( $mat['url'] ) ) {
+				// Save materials that have a URL filled in (empty standard slots are skipped until filled)
+				if ( empty( trim( (string) ( $mat['url'] ?? '' ) ) ) ) {
 					continue;
 				}
 				$clean_mats[] = [

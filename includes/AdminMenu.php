@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final readonly class AdminMenu {
-	public const MENU_SLUG = 'track-manager';
+	public const MENU_SLUG  = 'track-manager';
 	public const OPTION_KEY = 'tm_settings';
 
 	public static function get_settings(): array {
@@ -19,6 +19,14 @@ final readonly class AdminMenu {
 			'surface_cream'           => '#FDFDF2',
 			'surface_peach'           => '#F4DFB8',
 			'default_materials_title' => __( 'Öğretmenler İçin', 'track-manager' ),
+			'default_books_all_url'   => '',
+			'default_games_all_url'   => '',
+			'default_tracks_all_url'  => '',
+			'default_activities_url'  => '',
+			'default_rhythm_url'      => '',
+			'default_piano_url'       => '',
+			'default_melodica_url'    => '',
+			'default_karaoke_url'     => '',
 			'show_feedback_default'   => 1,
 		];
 
@@ -98,6 +106,14 @@ final readonly class AdminMenu {
 			'surface_cream'           => sanitize_hex_color( $data['surface_cream'] ?? '' ) ?: '#FDFDF2',
 			'surface_peach'           => sanitize_hex_color( $data['surface_peach'] ?? '' ) ?: '#F4DFB8',
 			'default_materials_title' => sanitize_text_field( $data['default_materials_title'] ?? '' ) ?: __( 'Öğretmenler İçin', 'track-manager' ),
+			'default_books_all_url'   => esc_url_raw( $data['default_books_all_url'] ?? '' ),
+			'default_games_all_url'   => esc_url_raw( $data['default_games_all_url'] ?? '' ),
+			'default_tracks_all_url'  => esc_url_raw( $data['default_tracks_all_url'] ?? '' ),
+			'default_activities_url'  => esc_url_raw( $data['default_activities_url'] ?? '' ),
+			'default_rhythm_url'      => esc_url_raw( $data['default_rhythm_url'] ?? '' ),
+			'default_piano_url'       => esc_url_raw( $data['default_piano_url'] ?? '' ),
+			'default_melodica_url'    => esc_url_raw( $data['default_melodica_url'] ?? '' ),
+			'default_karaoke_url'     => esc_url_raw( $data['default_karaoke_url'] ?? '' ),
 			'show_feedback_default'   => ! empty( $data['show_feedback_default'] ) ? 1 : 0,
 		];
 	}
@@ -111,11 +127,12 @@ final readonly class AdminMenu {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Track Manager — Genel Ayarlar', 'track-manager' ); ?></h1>
-			<p class="description"><?php esc_html_e( 'Şarkı, Albüm ve Turne kartları için varsayılan renkleri ve bölüm başlıklarını buradan özelleştirebilirsiniz.', 'track-manager' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Şarkı, Albüm ve Turne sayfaları için varsayılan renkleri, bölüm başlıklarını ve ortak arşiv buton linklerini buradan tanımlayabilirsiniz.', 'track-manager' ); ?></p>
 
 			<form method="post" action="options.php">
 				<?php settings_fields( 'tm_settings_group' ); ?>
 
+				<h2><?php esc_html_e( 'Görünüm & Renk Paleti', 'track-manager' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row"><label for="tm_default_hero_bg"><?php esc_html_e( 'Varsayılan Başlık (Hero) Arka Plan Rengi', 'track-manager' ); ?></label></th>
@@ -146,7 +163,6 @@ final readonly class AdminMenu {
 						<th scope="row"><label for="tm_default_materials_title"><?php esc_html_e( 'Varsayılan Ek Materyaller Bölüm Başlığı', 'track-manager' ); ?></label></th>
 						<td>
 							<input type="text" id="tm_default_materials_title" name="tm_settings[default_materials_title]" value="<?php echo esc_attr( $settings['default_materials_title'] ); ?>" class="regular-text">
-							<p class="description"><?php esc_html_e( 'Örn: "Öğretmenler İçin", "Notalar & Eğitim Materyalleri" veya "Sahne & Basın Dosyaları".', 'track-manager' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -157,6 +173,44 @@ final readonly class AdminMenu {
 								<?php esc_html_e( 'Şarkı sayfalarında alt kısımdaki "Görüşlerinizi Bize İletin" formunu varsayılan olarak göster', 'track-manager' ); ?>
 							</label>
 						</td>
+					</tr>
+				</table>
+
+				<hr>
+				<h2><?php esc_html_e( 'Varsayılan Arşiv Buton Bağlantıları (Opsiyonel)', 'track-manager' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Buraya girilen URL\'ler her şarkı sayfasındaki "Tüm Kitaplar", "Tüm Oyunlar", "Tüm Piyano Notaları" vb. butonlara otomatik atanır. Boş bırakılanlar şarkı bazında doldurulabilir.', 'track-manager' ); ?></p>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="tm_default_tracks_all_url"><?php esc_html_e( 'Tüm Şarkılar URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_tracks_all_url" name="tm_settings[default_tracks_all_url]" value="<?php echo esc_attr( $settings['default_tracks_all_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumsarkilar"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_books_all_url"><?php esc_html_e( 'Tüm Kitaplar URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_books_all_url" name="tm_settings[default_books_all_url]" value="<?php echo esc_attr( $settings['default_books_all_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumkitaplar"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_games_all_url"><?php esc_html_e( 'Tüm Oyunlar URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_games_all_url" name="tm_settings[default_games_all_url]" value="<?php echo esc_attr( $settings['default_games_all_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumoyunlar"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_activities_url"><?php esc_html_e( 'Tüm Etkinlikler URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_activities_url" name="tm_settings[default_activities_url]" value="<?php echo esc_attr( $settings['default_activities_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumetkinlikler"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_rhythm_url"><?php esc_html_e( 'Tüm Ritmik Eşlik Videoları URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_rhythm_url" name="tm_settings[default_rhythm_url]" value="<?php echo esc_attr( $settings['default_rhythm_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/ritmik-eslik-videolari"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_piano_url"><?php esc_html_e( 'Tüm Piyano Notaları URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_piano_url" name="tm_settings[default_piano_url]" value="<?php echo esc_attr( $settings['default_piano_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/piyano-notalari"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_melodica_url"><?php esc_html_e( 'Tüm Melodika & Flüt Notaları URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_melodica_url" name="tm_settings[default_melodica_url]" value="<?php echo esc_attr( $settings['default_melodica_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/melodika-flut-notalari"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_karaoke_url"><?php esc_html_e( 'Tüm Karaoke Altyapıları URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_karaoke_url" name="tm_settings[default_karaoke_url]" value="<?php echo esc_attr( $settings['default_karaoke_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/karaoke-altyapilar"></td>
 					</tr>
 				</table>
 

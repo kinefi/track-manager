@@ -29,3 +29,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+.tm-notice-box {
+  background: #f0f6fc;
+  border-left: 4px solid #2271b1;
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}

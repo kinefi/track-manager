@@ -19,7 +19,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Installation
 
-1. Upload `track-manager-v1.1.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
+1. Upload `track-manager-v1.2.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
 2. Activate **Track Manager**.
 3. Open **Track Manager → Ayarlar** to configure your default palette and section titles, then create **Albums**, **Tracks**, or **Tours**.
 

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-09
+
+### Added
+- Pre-populated standard 4 video tab slots (`Video Klip`, `Konser Kaydı`, `Karaoke`, `Piyano Çalım`) when creating or editing a Track so editors only fill in the YouTube URLs/IDs.
+- Pre-populated standard 5 "Öğretmenler İçin" accordion material slots (`Etkinlik Kitabı Çalışması`, `Ritmik Eşlik Videosu`, `Piyano Notaları`, `Melodika / Flüt Notaları`, `Sözsüz Altyapı`) with ready-made icons, descriptions, and button labels; unfilled slots remain hidden on the frontend.
+- Global default archive URL settings (`Tüm Şarkılar`, `Tüm Kitaplar`, `Tüm Oyunlar`, `Tüm Etkinlikler`, `Tüm Ritmik Eşlik Videoları`, `Tüm Piyano Notaları`, `Tüm Melodika & Flüt Notaları`, `Tüm Karaoke Altyapıları`) under **Track Manager → Ayarlar**.
+
 ## [1.1.0] - 2026-12-09
 
 ### Added

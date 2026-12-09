@@ -4,7 +4,7 @@ Tags: music, tracks, albums, tours, lyrics, chords, gutenberg
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,10 @@ Track Manager lets musicians, groups, and music educators publish rich, interact
 * **Tours (`tm_tour`)**: Tour poster, date range, concert stops schedule with ticket links, tour repertoire tracklist, and videos.
 
 == Changelog ==
+
+= 1.2.0 =
+* Pre-populated standard 4 video tabs and 5 teacher material accordion slots on new Tracks so editors only fill in the blanks.
+* Added global default archive URL fields in Track Manager Settings.
 
 = 1.1.0 =
 * Consolidated Tracks, Albums, Tours, Music Tags, and Settings under a unified "Track Manager" admin menu.

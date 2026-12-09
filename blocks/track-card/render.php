@@ -40,12 +40,12 @@ $book_desc       = (string) get_post_meta( $post_id, '_tm_book_desc', true );
 $book_embed      = (string) get_post_meta( $post_id, '_tm_book_embed', true );
 $book_pdf        = (string) get_post_meta( $post_id, '_tm_book_pdf', true );
 $book_buy        = (string) get_post_meta( $post_id, '_tm_book_buy', true );
-$book_all        = (string) get_post_meta( $post_id, '_tm_book_all', true );
+$book_all        = (string) get_post_meta( $post_id, '_tm_book_all', true ) ?: ( $settings['default_books_all_url'] ?? '' );
 $materials_title = (string) get_post_meta( $post_id, '_tm_materials_title', true ) ?: $settings['default_materials_title'];
 $materials       = (array) get_post_meta( $post_id, '_tm_materials', true );
 $game_title      = (string) get_post_meta( $post_id, '_tm_game_title', true ) ?: __( 'Etkileşimli Oyun', 'track-manager' );
 $game_embed      = (string) get_post_meta( $post_id, '_tm_game_embed', true );
-$game_all        = (string) get_post_meta( $post_id, '_tm_game_all', true );
+$game_all        = (string) get_post_meta( $post_id, '_tm_game_all', true ) ?: ( $settings['default_games_all_url'] ?? '' );
 $tags            = get_the_terms( $post_id, 'tm_tag' );
 $album_ids       = array_filter( array_map( 'absint', (array) get_post_meta( $post_id, '_tm_album_ids', true ) ) );
 
@@ -54,7 +54,7 @@ if ( '' === $plain_lyrics && '' !== $lyrics_chords ) {
 }
 $has_chords    = '' !== trim( $lyrics_chords );
 $has_lyrics    = '' !== trim( $plain_lyrics ) || $has_chords;
-$archive_url   = get_post_type_archive_link( 'tm_track' );
+$archive_url   = ! empty( $settings['default_tracks_all_url'] ) ? $settings['default_tracks_all_url'] : get_post_type_archive_link( 'tm_track' );
 $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['showFeedback'] : (bool) $settings['show_feedback_default'];
 ?>
 <div class="sb-song-page" style="<?php echo TemplateHelper::get_wrapper_style_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
