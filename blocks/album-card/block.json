@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "track-manager/album-card",
+  "version": "1.0.0",
+  "title": "Albüm Kartı (Album Card)",
+  "category": "track-manager",
+  "icon": "album",
+  "description": "Albüm kapağı, bilgileri, bağlı şarkıların sıralı listesi, videoları ve kitapçığını gösterir.",
+  "attributes": {
+    "albumId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "textdomain": "track-manager",
+  "editorScript": "file:./index.js",
+  "style": "tm-frontend",
+  "viewScript": "tm-frontend",
+  "render": "file:./render.php"
+}

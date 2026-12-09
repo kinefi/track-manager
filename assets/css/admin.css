@@ -1,0 +1,31 @@
+.tm-meta-wrap h3 {
+  margin: 14px 0 8px;
+  font-size: 14px;
+}
+.tm-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.tm-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tm-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.tm-repeater-row {
+  background: #f9f9f9;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+@media (max-width: 960px) {
+  .tm-grid-2, .tm-grid-3, .tm-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "track-manager/track-card",
+  "version": "1.0.0",
+  "title": "Şarkı Kartı (Track Card)",
+  "category": "track-manager",
+  "icon": "format-audio",
+  "description": "Şarkı kapağı, oynatıcı, söz/akor sekmeleri, videolar ve ek materyalleri gösterir.",
+  "attributes": {
+    "trackId": {
+      "type": "number",
+      "default": 0
+    },
+    "showFeedback": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "textdomain": "track-manager",
+  "editorScript": "file:./index.js",
+  "style": "tm-frontend",
+  "viewScript": "tm-frontend",
+  "render": "file:./render.php"
+}

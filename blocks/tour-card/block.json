@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "track-manager/tour-card",
+  "version": "1.0.0",
+  "title": "Turne Kartı (Tour Card)",
+  "category": "track-manager",
+  "icon": "tickets-alt",
+  "description": "Turne afişi, konser durakları takvimi, turne repertuvarı ve videolarını gösterir.",
+  "attributes": {
+    "tourId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "textdomain": "track-manager",
+  "editorScript": "file:./index.js",
+  "style": "tm-frontend",
+  "viewScript": "tm-frontend",
+  "render": "file:./render.php"
+}
