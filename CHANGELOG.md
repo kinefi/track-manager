@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.1] - 2026-12-09
+### Fixed
+- Fixed unescaped apostrophes in `blocks/track-card/index.js` causing a JavaScript `SyntaxError` in the Gutenberg block editor.
+- Explicitly declared WordPress block editor script dependencies (`wp-core-data`, `wp-server-side-render`, etc.) in `BlockRegistrar.php`.
+- Removed legacy `MetaBoxes.php`, `admin-meta.js`, and `admin.css` files from the release package.
+
 ## [1.3.0] - 2026-12-09
 ### Changed
 - **In-Editor Block Architecture**: Replaced bottom classic Meta Boxes with native REST-backed post meta (`PostMeta.php`) and interactive card-based builders directly inside the Gutenberg editor for Tracks, Albums, and Tours.

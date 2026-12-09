@@ -380,7 +380,7 @@
 									el( TextareaControl, {
 										rows: 3,
 										value: meta._tm_subtitle || '',
-										placeholder: 'Örn: Uçurtma şarkısı, Şubadap\'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır...',
+										placeholder: "Örn: Uçurtma şarkısı, Şubadap'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır...",
 										onChange: function ( val ) { updateMeta( '_tm_subtitle', val ); }
 									} )
 								),
@@ -504,7 +504,7 @@
 								'div',
 								{ className: 'tm-editor-card is-white' },
 								el( 'h3', { className: 'tm-editor-card-title' }, '3. Videolar (Video Klip, Konser Kaydı, Karaoke, Piyano Çalım)' ),
-								el( 'p', { className: 'tm-editor-help' }, 'Sadece YouTube bağlantısını veya 11 haneli video ID\'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir.' ),
+								el( 'p', { className: 'tm-editor-help' }, "Sadece YouTube bağlantısını veya 11 haneli video ID'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir." ),
 								videos.map( function ( vid, idx ) {
 									return el(
 										'div',

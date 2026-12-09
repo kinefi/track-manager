@@ -26,11 +26,38 @@ final readonly class BlockRegistrar {
 	}
 
 	public function register_blocks(): void {
+		$deps = [
+			'wp-blocks',
+			'wp-element',
+			'wp-block-editor',
+			'wp-components',
+			'wp-data',
+			'wp-core-data',
+			'wp-server-side-render',
+		];
+
 		$blocks = [ 'track-card', 'album-card', 'tour-card' ];
 		foreach ( $blocks as $block ) {
-			$dir = TM_PLUGIN_DIR . 'blocks/' . $block;
+			$dir    = TM_PLUGIN_DIR . 'blocks/' . $block;
+			$handle = 'tm-block-' . $block . '-editor';
+
+			if ( file_exists( $dir . '/index.js' ) ) {
+				wp_register_script(
+					$handle,
+					TM_PLUGIN_URL . 'blocks/' . $block . '/index.js',
+					$deps,
+					TM_VERSION,
+					true
+				);
+			}
+
 			if ( file_exists( $dir . '/block.json' ) ) {
-				register_block_type( $dir );
+				register_block_type(
+					$dir,
+					[
+						'editor_script_handles' => [ $handle ],
+					]
+				);
 			}
 		}
 	}
