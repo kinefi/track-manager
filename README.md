@@ -25,4 +25,4 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## License
 
-GPL-2.0-or-later
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
