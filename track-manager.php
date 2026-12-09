@@ -3,7 +3,7 @@
  * Plugin Name:       Track Manager
  * Plugin URI:        https://github.com/kinefi/track-manager
  * Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 7.1
  * Requires PHP:      8.4
  * Author:            kinefi
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TM_VERSION', '1.0.0' );
+define( 'TM_VERSION', '1.1.0' );
 define( 'TM_PLUGIN_FILE', __FILE__ );
 define( 'TM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -56,6 +56,7 @@ final class Plugin {
 	private function __construct() {
 		add_action( 'init', [ $this, 'load_textdomain' ] );
 
+		( new AdminMenu() )->register();
 		( new PostTypes() )->register();
 		( new MetaBoxes() )->register();
 		( new BlockRegistrar() )->register();
@@ -114,7 +115,14 @@ final class Plugin {
 
 	public function enqueue_admin_assets( string $hook ): void {
 		$screen = get_current_screen();
-		if ( ! $screen || ! in_array( $screen->post_type, [ 'tm_track', 'tm_album', 'tm_tour' ], true ) ) {
+		if ( ! $screen ) {
+			return;
+		}
+
+		$is_tm_cpt      = in_array( $screen->post_type, [ 'tm_track', 'tm_album', 'tm_tour' ], true );
+		$is_tm_settings = str_contains( $screen->id, 'tm-settings' );
+
+		if ( ! $is_tm_cpt && ! $is_tm_settings ) {
 			return;
 		}
 

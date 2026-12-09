@@ -1,5 +1,4 @@
 jQuery(function ($) {
-  // WordPress Media Uploader
   $(document).on('click', '.tm-upload-btn', function (e) {
     e.preventDefault();
     const button = $(this);
@@ -18,7 +17,6 @@ jQuery(function ($) {
     frame.open();
   });
 
-  // Remove repeater row
   $(document).on('click', '.tm-remove-row', function () {
     const container = $(this).closest('.tm-repeater-row').parent();
     if (container.children('.tm-repeater-row').length > 1) {
@@ -28,7 +26,6 @@ jQuery(function ($) {
     }
   });
 
-  // Add Video Tab
   $('#tm-add-video').on('click', function () {
     const list = $('#tm-videos-list');
     const idx = list.children('.tm-repeater-row').length;
@@ -43,7 +40,6 @@ jQuery(function ($) {
     list.append(html);
   });
 
-  // Add Material Accordion Item
   $('#tm-add-material').on('click', function () {
     const list = $('#tm-materials-list');
     const idx = list.children('.tm-repeater-row').length;
@@ -72,7 +68,6 @@ jQuery(function ($) {
     list.append(html);
   });
 
-  // Add Tour Stop
   $('#tm-add-stop').on('click', function () {
     const list = $('#tm-stops-list');
     const idx = list.children('.tm-repeater-row').length;

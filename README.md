@@ -4,6 +4,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Features
 
+- **Unified Admin Menu & Global Settings**: Manage Tracks, Albums, Tours, Tags, and global theme colors/defaults from a single **Track Manager** menu.
 - **Native Gutenberg Blocks (`apiVersion: 3`)**: No shortcodes required. Dedicated `Track Card` (`track-manager/track-card`), `Album Card` (`track-manager/album-card`), and `Tour Card` (`track-manager/tour-card`) blocks that auto-populate on single CPT pages and can also be embedded into any standard post or page.
 - **Interactive Lyrics & Chords**: Supports ChordPro syntax (`[Am]Word`) with instant tab switching between plain lyrics and chord-annotated lyrics, plus one-click copy.
 - **Multi-Tab Video Player**: Embed multiple videos per track/album/tour (Official Video, Live Session, Karaoke, Tutorial) in a single tabbed player.
@@ -18,9 +19,9 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Installation
 
-1. Upload `track-manager.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
+1. Upload `track-manager-v1.1.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
 2. Activate **Track Manager**.
-3. Create **Albums**, **Tracks**, or **Tours** from the left admin menu. Each new post automatically loads its corresponding Gutenberg block template.
+3. Open **Track Manager → Ayarlar** to configure your default palette and section titles, then create **Albums**, **Tracks**, or **Tours**.
 
 ## License
 

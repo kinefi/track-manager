@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-09
+
+### Added
+- Unified top-level **Track Manager** admin menu grouping Tracks, Albums, Tours, Music Tags, and Settings.
+- Global Settings page (`Track Manager → Ayarlar`) for default hero background color, accent/surface palette, default materials section title, and feedback form toggle.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added

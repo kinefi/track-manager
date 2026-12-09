@@ -5,6 +5,7 @@
 
 declare(strict_types=1);
 
+use TrackManager\AdminMenu;
 use TrackManager\TemplateHelper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,9 +23,10 @@ if ( ! $post_id || 'tm_album' !== get_post_type( $post_id ) ) {
 wp_enqueue_style( 'tm-frontend' );
 wp_enqueue_script( 'tm-frontend' );
 
+$settings     = AdminMenu::get_settings();
 $title        = get_the_title( $post_id );
 $cover_url    = get_the_post_thumbnail_url( $post_id, 'large' );
-$hero_bg      = (string) get_post_meta( $post_id, '_tm_hero_bg', true ) ?: '#b9b74a';
+$hero_bg      = (string) get_post_meta( $post_id, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
 $release_year = (string) get_post_meta( $post_id, '_tm_release_year', true );
 $record_label = (string) get_post_meta( $post_id, '_tm_record_label', true );
 $subtitle     = (string) get_post_meta( $post_id, '_tm_subtitle', true );
@@ -55,7 +57,7 @@ $album_tracks = array_values(
 
 $archive_url = get_post_type_archive_link( 'tm_album' );
 ?>
-<div class="sb-song-page">
+<div class="sb-song-page" style="<?php echo TemplateHelper::get_wrapper_style_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
 
 	<header class="sb-kite-hero" style="background-color: <?php echo esc_attr( $hero_bg ); ?>;">
 		<h1 class="sb-kite-mega-title"><?php echo esc_html( $title ); ?></h1>

@@ -5,6 +5,7 @@
 
 declare(strict_types=1);
 
+use TrackManager\AdminMenu;
 use TrackManager\ChordParser;
 use TrackManager\MetaBoxes;
 use TrackManager\TemplateHelper;
@@ -24,9 +25,10 @@ if ( ! $post_id || 'tm_track' !== get_post_type( $post_id ) ) {
 wp_enqueue_style( 'tm-frontend' );
 wp_enqueue_script( 'tm-frontend' );
 
+$settings        = AdminMenu::get_settings();
 $title           = get_the_title( $post_id );
 $cover_url       = get_the_post_thumbnail_url( $post_id, 'large' );
-$hero_bg         = (string) get_post_meta( $post_id, '_tm_hero_bg', true ) ?: '#b9b74a';
+$hero_bg         = (string) get_post_meta( $post_id, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
 $audio_url       = (string) get_post_meta( $post_id, '_tm_audio_url', true );
 $subtitle        = (string) get_post_meta( $post_id, '_tm_subtitle', true );
 $streaming       = (array) get_post_meta( $post_id, '_tm_streaming', true );
@@ -39,7 +41,7 @@ $book_embed      = (string) get_post_meta( $post_id, '_tm_book_embed', true );
 $book_pdf        = (string) get_post_meta( $post_id, '_tm_book_pdf', true );
 $book_buy        = (string) get_post_meta( $post_id, '_tm_book_buy', true );
 $book_all        = (string) get_post_meta( $post_id, '_tm_book_all', true );
-$materials_title = (string) get_post_meta( $post_id, '_tm_materials_title', true ) ?: __( 'Öğretmenler İçin', 'track-manager' );
+$materials_title = (string) get_post_meta( $post_id, '_tm_materials_title', true ) ?: $settings['default_materials_title'];
 $materials       = (array) get_post_meta( $post_id, '_tm_materials', true );
 $game_title      = (string) get_post_meta( $post_id, '_tm_game_title', true ) ?: __( 'Etkileşimli Oyun', 'track-manager' );
 $game_embed      = (string) get_post_meta( $post_id, '_tm_game_embed', true );
@@ -50,11 +52,12 @@ $album_ids       = array_filter( array_map( 'absint', (array) get_post_meta( $po
 if ( '' === $plain_lyrics && '' !== $lyrics_chords ) {
 	$plain_lyrics = ChordParser::to_plain_lyrics( $lyrics_chords );
 }
-$has_chords  = '' !== trim( $lyrics_chords );
-$has_lyrics  = '' !== trim( $plain_lyrics ) || $has_chords;
-$archive_url = get_post_type_archive_link( 'tm_track' );
+$has_chords    = '' !== trim( $lyrics_chords );
+$has_lyrics    = '' !== trim( $plain_lyrics ) || $has_chords;
+$archive_url   = get_post_type_archive_link( 'tm_track' );
+$show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['showFeedback'] : (bool) $settings['show_feedback_default'];
 ?>
-<div class="sb-song-page">
+<div class="sb-song-page" style="<?php echo TemplateHelper::get_wrapper_style_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
 
 	<header class="sb-kite-hero" style="background-color: <?php echo esc_attr( $hero_bg ); ?>;">
 		<h1 class="sb-kite-mega-title"><?php echo esc_html( $title ); ?></h1>
@@ -242,7 +245,7 @@ $archive_url = get_post_type_archive_link( 'tm_track' );
 
 	<?php echo TemplateHelper::render_share_bar( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-	<?php if ( ! empty( $attributes['showFeedback'] ) ) : ?>
+	<?php if ( $show_feedback ) : ?>
 		<?php echo TemplateHelper::render_feedback_section( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	<?php endif; ?>
 

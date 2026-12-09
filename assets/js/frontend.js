@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.removeChild(ta);
   }
 
-  // Lyrics & Chords Tabs
   document.querySelectorAll('.sb-lyrics-tabs .sb-tab-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const section = btn.closest('section');
@@ -37,7 +36,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Copy Lyrics
   document.querySelectorAll('.tm-copy-lyrics').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const section = btn.closest('section');
@@ -52,7 +50,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Multi-tab Video Switcher
   document.querySelectorAll('.sb-video-tabs .sb-tab-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const section = btn.closest('section');
@@ -66,7 +63,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Accordions
   document.querySelectorAll('.sb-accordion-header').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const isOpen = btn.getAttribute('aria-expanded') === 'true';
@@ -84,7 +80,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Share Bar
   document.querySelectorAll('.sb-share-icon-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const bar = btn.closest('.sb-top-share-bar');
@@ -109,7 +104,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Direct Material Share
   document.querySelectorAll('[data-share-direct-url]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const title = btn.getAttribute('data-share-direct-title') || '';
@@ -126,7 +120,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Feedback Form
   document.querySelectorAll('.tm-feedback-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();

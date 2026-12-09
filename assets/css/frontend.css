@@ -273,7 +273,6 @@
 .ac-word { display: inline-block; transition: font-weight 0.1s ease; }
 .ac-group:hover .ac-word { font-weight: 700; }
 
-/* Album Tracklist & Tour Stops */
 .tm-tracklist {
   list-style: none;
   margin: 0;
@@ -353,7 +352,6 @@
   color: var(--sb-text);
 }
 
-/* Accordions */
 .sb-accordion-item {
   border: 1px solid #E2C89B; border-radius: 12px; background: var(--sb-mod-peach);
   margin-bottom: 12px; overflow: hidden;

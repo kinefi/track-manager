@@ -45,10 +45,11 @@ final readonly class MetaBoxes {
 
 	public function render_track_box( \WP_Post $post ): void {
 		wp_nonce_field( 'tm_save_meta', 'tm_meta_nonce' );
+		$settings = AdminMenu::get_settings();
 
 		$album_ids       = (array) get_post_meta( $post->ID, '_tm_album_ids', true );
 		$tour_ids        = (array) get_post_meta( $post->ID, '_tm_tour_ids', true );
-		$hero_bg         = (string) get_post_meta( $post->ID, '_tm_hero_bg', true ) ?: '#b9b74a';
+		$hero_bg         = (string) get_post_meta( $post->ID, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
 		$duration        = (string) get_post_meta( $post->ID, '_tm_duration', true );
 		$audio_url       = (string) get_post_meta( $post->ID, '_tm_audio_url', true );
 		$subtitle        = (string) get_post_meta( $post->ID, '_tm_subtitle', true );
@@ -61,7 +62,7 @@ final readonly class MetaBoxes {
 		$book_pdf        = (string) get_post_meta( $post->ID, '_tm_book_pdf', true );
 		$book_buy        = (string) get_post_meta( $post->ID, '_tm_book_buy', true );
 		$book_all        = (string) get_post_meta( $post->ID, '_tm_book_all', true );
-		$materials_title = (string) get_post_meta( $post->ID, '_tm_materials_title', true ) ?: __( 'Öğretmenler İçin', 'track-manager' );
+		$materials_title = (string) get_post_meta( $post->ID, '_tm_materials_title', true ) ?: $settings['default_materials_title'];
 		$materials       = (array) get_post_meta( $post->ID, '_tm_materials', true );
 		$game_title      = (string) get_post_meta( $post->ID, '_tm_game_title', true ) ?: __( 'Etkileşimli Oyun', 'track-manager' );
 		$game_embed      = (string) get_post_meta( $post->ID, '_tm_game_embed', true );
@@ -250,8 +251,9 @@ final readonly class MetaBoxes {
 
 	public function render_album_box( \WP_Post $post ): void {
 		wp_nonce_field( 'tm_save_meta', 'tm_meta_nonce' );
+		$settings = AdminMenu::get_settings();
 
-		$hero_bg      = (string) get_post_meta( $post->ID, '_tm_hero_bg', true ) ?: '#b9b74a';
+		$hero_bg      = (string) get_post_meta( $post->ID, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
 		$release_year = (string) get_post_meta( $post->ID, '_tm_release_year', true );
 		$record_label = (string) get_post_meta( $post->ID, '_tm_record_label', true );
 		$subtitle     = (string) get_post_meta( $post->ID, '_tm_subtitle', true );
@@ -314,8 +316,9 @@ final readonly class MetaBoxes {
 
 	public function render_tour_box( \WP_Post $post ): void {
 		wp_nonce_field( 'tm_save_meta', 'tm_meta_nonce' );
+		$settings = AdminMenu::get_settings();
 
-		$hero_bg    = (string) get_post_meta( $post->ID, '_tm_hero_bg', true ) ?: '#b9b74a';
+		$hero_bg    = (string) get_post_meta( $post->ID, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
 		$date_range = (string) get_post_meta( $post->ID, '_tm_tour_dates_label', true );
 		$subtitle   = (string) get_post_meta( $post->ID, '_tm_subtitle', true );
 		$stops      = (array) get_post_meta( $post->ID, '_tm_tour_stops', true );
@@ -439,14 +442,15 @@ final readonly class MetaBoxes {
 			return;
 		}
 
+		$settings = AdminMenu::get_settings();
+
 		if ( isset( $_POST['tm_hero_bg'] ) ) {
-			update_post_meta( $post_id, '_tm_hero_bg', sanitize_hex_color( wp_unslash( $_POST['tm_hero_bg'] ) ) ?: '#b9b74a' );
+			update_post_meta( $post_id, '_tm_hero_bg', sanitize_hex_color( wp_unslash( $_POST['tm_hero_bg'] ) ) ?: $settings['default_hero_bg'] );
 		}
 		if ( isset( $_POST['tm_subtitle'] ) ) {
 			update_post_meta( $post_id, '_tm_subtitle', sanitize_textarea_field( wp_unslash( $_POST['tm_subtitle'] ) ) );
 		}
 
-		// Track specific
 		if ( 'tm_track' === $post->post_type ) {
 			$album_ids = isset( $_POST['tm_album_ids'] ) && is_array( $_POST['tm_album_ids'] ) ? array_map( 'absint', $_POST['tm_album_ids'] ) : [];
 			$tour_ids  = isset( $_POST['tm_tour_ids'] ) && is_array( $_POST['tm_tour_ids'] ) ? array_map( 'absint', $_POST['tm_tour_ids'] ) : [];
@@ -483,13 +487,11 @@ final readonly class MetaBoxes {
 			update_post_meta( $post_id, '_tm_game_all', esc_url_raw( wp_unslash( $_POST['tm_game_all'] ?? '' ) ) );
 		}
 
-		// Album specific
 		if ( 'tm_album' === $post->post_type ) {
 			update_post_meta( $post_id, '_tm_release_year', sanitize_text_field( wp_unslash( $_POST['tm_release_year'] ?? '' ) ) );
 			update_post_meta( $post_id, '_tm_record_label', sanitize_text_field( wp_unslash( $_POST['tm_record_label'] ?? '' ) ) );
 		}
 
-		// Shared Book / Booklet fields (Track & Album)
 		if ( in_array( $post->post_type, [ 'tm_track', 'tm_album' ], true ) ) {
 			update_post_meta( $post_id, '_tm_book_title', sanitize_text_field( wp_unslash( $_POST['tm_book_title'] ?? '' ) ) );
 			update_post_meta( $post_id, '_tm_book_desc', sanitize_textarea_field( wp_unslash( $_POST['tm_book_desc'] ?? '' ) ) );
@@ -508,7 +510,6 @@ final readonly class MetaBoxes {
 			update_post_meta( $post_id, '_tm_streaming', $clean_stream );
 		}
 
-		// Tour specific
 		if ( 'tm_tour' === $post->post_type ) {
 			update_post_meta( $post_id, '_tm_tour_dates_label', sanitize_text_field( wp_unslash( $_POST['tm_tour_dates_label'] ?? '' ) ) );
 			$raw_stops   = isset( $_POST['tm_tour_stops'] ) && is_array( $_POST['tm_tour_stops'] ) ? wp_unslash( $_POST['tm_tour_stops'] ) : [];
@@ -527,7 +528,6 @@ final readonly class MetaBoxes {
 			update_post_meta( $post_id, '_tm_tour_stops', $clean_stops );
 		}
 
-		// Shared Videos Repeater
 		$raw_videos   = isset( $_POST['tm_videos'] ) && is_array( $_POST['tm_videos'] ) ? wp_unslash( $_POST['tm_videos'] ) : [];
 		$clean_videos = [];
 		foreach ( $raw_videos as $vid ) {

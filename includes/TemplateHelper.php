@@ -9,6 +9,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final readonly class TemplateHelper {
+	public static function get_wrapper_style_attr(): string {
+		$s = AdminMenu::get_settings();
+		return sprintf(
+			'--sb-accent: %s; --sb-mod-cream: %s; --sb-mod-peach: %s;',
+			esc_attr( $s['accent_color'] ),
+			esc_attr( $s['surface_cream'] ),
+			esc_attr( $s['surface_peach'] )
+		);
+	}
+
 	public static function render_share_bar( string $title ): string {
 		ob_start();
 		?>
