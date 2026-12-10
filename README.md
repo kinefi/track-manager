@@ -1,4 +1,6 @@
-# Track Manager
+# Track Manager (WordPress Plugin)
+
+**English** | [Türkçe](README.tr.md)
 
 Modern, block-based WordPress plugin for musicians, bands, educators, and independent labels to manage **Tracks**, **Albums**, and **Tours** with rich interactive layouts and native in-editor visual builders.
 
@@ -11,6 +13,8 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 - **Multi-Tab Video Player**: Embed multiple videos per track/album/tour (Official Video, Live Session, Karaoke, Tutorial) in a single tabbed player.
 - **Expandable Materials Accordion**: Attach PDFs (activity sheets, booklets), A4 sheet music images, rhythm accompaniment videos, and instrumental backing tracks.
 - **Interactive Embeds**: Built-in responsive containers for interactive storybooks (Canva, etc.) and web games/apps.
+- **Safe Feedback Inbox**: Messages are stored under Track Manager → Görüşler and e-mailed to the site admin, with spam protection.
+- **Turkish and English** interface.
 - **Print-Ready**: Dedicated `@media print` stylesheet for printing lyrics, chords, and sheet music cleanly.
 
 ## Requirements
@@ -20,9 +24,26 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Installation
 
-1. Upload `track-manager-v1.3.1.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
+1. Upload `track-manager-1.4.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
 2. Activate **Track Manager**.
 3. Open **Track Manager → Ayarlar** to configure your default palette, section titles, and archive URLs, then create **Albums**, **Tracks**, or **Tours**.
+
+## Good to know
+
+- Song pages live under `/sarkilar/…`. Add redirects for older hand-made pages you replace.
+- Sheet music and image fields need the direct file URL (`….jpg`), not a wiki file page.
+- Deleting the plugin keeps your content unless you switch on removal in the settings.
+- Classic themes print their own page title above the card; hide it in the theme's page settings if it looks doubled.
+
+## Development
+
+```sh
+sh tests/run.sh                  # lint and tests, no WordPress needed
+php tools/extract-strings.php    # refresh languages/track-manager.pot
+python3 tools/build-catalog.py   # rebuild the English files from tools/en_US.py
+```
+
+To release, update the version and CHANGELOG, then push a `v1.4.0` style tag.
 
 ## License
 

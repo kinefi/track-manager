@@ -28,6 +28,9 @@ final readonly class AdminMenu {
 			'default_melodica_url'    => '',
 			'default_karaoke_url'     => '',
 			'show_feedback_default'   => 1,
+			'default_book_desc'       => __( 'Bu şarkının hikaye kitabını iki sayfa yan yana olacak şekilde inceleyebilir, PDF olarak indirebilir veya edinebilirsiniz.', 'track-manager' ),
+			'hero_heading'            => 'auto',
+			'delete_content_on_uninstall' => 0,
 		];
 
 		$saved = get_option( self::OPTION_KEY, [] );
@@ -115,6 +118,9 @@ final readonly class AdminMenu {
 			'default_melodica_url'    => esc_url_raw( $data['default_melodica_url'] ?? '' ),
 			'default_karaoke_url'     => esc_url_raw( $data['default_karaoke_url'] ?? '' ),
 			'show_feedback_default'   => ! empty( $data['show_feedback_default'] ) ? 1 : 0,
+			'default_book_desc'       => sanitize_textarea_field( $data['default_book_desc'] ?? '' ),
+			'hero_heading'            => 'h1' === ( $data['hero_heading'] ?? '' ) ? 'h1' : 'auto',
+			'delete_content_on_uninstall' => ! empty( $data['delete_content_on_uninstall'] ) ? 1 : 0,
 		];
 	}
 
@@ -211,6 +217,34 @@ final readonly class AdminMenu {
 					<tr>
 						<th scope="row"><label for="tm_default_karaoke_url"><?php esc_html_e( 'Tüm Karaoke Altyapıları URL', 'track-manager' ); ?></label></th>
 						<td><input type="url" id="tm_default_karaoke_url" name="tm_settings[default_karaoke_url]" value="<?php echo esc_attr( $settings['default_karaoke_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/karaoke-altyapilar"></td>
+					</tr>
+				</table>
+
+				<hr>
+				<h2><?php esc_html_e( 'Sayfa ve Veri', 'track-manager' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="tm_default_book_desc"><?php esc_html_e( 'Varsayılan Hikaye Kitabı Açıklaması', 'track-manager' ); ?></label></th>
+						<td><textarea id="tm_default_book_desc" name="tm_settings[default_book_desc]" rows="3" class="large-text"><?php echo esc_textarea( $settings['default_book_desc'] ); ?></textarea></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_hero_heading"><?php esc_html_e( 'Sayfa Başlığı (H1)', 'track-manager' ); ?></label></th>
+						<td>
+							<select id="tm_hero_heading" name="tm_settings[hero_heading]">
+								<option value="auto" <?php selected( 'auto', $settings['hero_heading'] ); ?>><?php esc_html_e( 'Otomatik (tema başlığıyla çakışmasın)', 'track-manager' ); ?></option>
+								<option value="h1" <?php selected( 'h1', $settings['hero_heading'] ); ?>><?php esc_html_e( 'Kart başlığı her zaman H1 (şablon başlık basmıyorsa)', 'track-manager' ); ?></option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Eklenti Silinirken', 'track-manager' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="tm_settings[delete_content_on_uninstall]" value="1" <?php checked( 1, (int) $settings['delete_content_on_uninstall'] ); ?>>
+								<?php esc_html_e( 'Tüm şarkı, albüm, turne, görüş ve ayarları kalıcı olarak sil', 'track-manager' ); ?>
+							</label>
+							<p class="description"><?php esc_html_e( 'Kapalıyken (varsayılan) eklenti silinse bile içerik korunur.', 'track-manager' ); ?></p>
+						</td>
 					</tr>
 				</table>
 

@@ -1,7 +1,7 @@
 ( function ( blocks, element, blockEditor, components, data, coreData, serverSideRender ) {
 	var el = element.createElement;
+	var __ = window.wp.i18n.__;
 	var useState = element.useState;
-	var useEffect = element.useEffect;
 	var InspectorControls = blockEditor.InspectorControls;
 	var PanelBody = components.PanelBody;
 	var TextControl = components.TextControl;
@@ -20,6 +20,10 @@
 			var modeState = useState( 'edit' );
 			var mode = modeState[ 0 ];
 			var setMode = modeState[ 1 ];
+
+			var metaHook = useEntityProp( 'postType', 'tm_album', 'meta' );
+			var meta = metaHook[ 0 ] || {};
+			var setMeta = metaHook[ 1 ];
 
 			var editorInfo = useSelect( function ( select ) {
 				var editor = select( 'core/editor' );
@@ -46,9 +50,9 @@
 						null,
 						el(
 							PanelBody,
-							{ title: 'Albüm Kartı Ayarları', initialOpen: true },
+							{ title: __( 'Albüm Kartı Ayarları', 'track-manager' ), initialOpen: true },
 							el( TextControl, {
-								label: 'Albüm ID',
+								label: __( 'Albüm ID', 'track-manager' ),
 								type: 'number',
 								value: attributes.albumId || 0,
 								onChange: function ( val ) {
@@ -64,9 +68,6 @@
 				);
 			}
 
-			var metaHook = useEntityProp( 'postType', 'tm_album', 'meta' );
-			var meta = metaHook[ 0 ] || {};
-			var setMeta = metaHook[ 1 ];
 
 			function updateMeta( key, value ) {
 				var next = Object.assign( {}, meta );
@@ -74,11 +75,6 @@
 				setMeta( next );
 			}
 
-			useEffect( function () {
-				if ( ! meta._tm_hero_bg && DEFAULTS.defaultHeroBg ) {
-					updateMeta( '_tm_hero_bg', DEFAULTS.defaultHeroBg );
-				}
-			}, [] );
 
 			var streaming = meta._tm_streaming && typeof meta._tm_streaming === 'object' ? meta._tm_streaming : {};
 			function updateStreaming( key, val ) {
@@ -97,7 +93,7 @@
 						'div',
 						{ className: 'tm-editor-badge' },
 						el( 'span', null, '💿' ),
-						el( 'span', null, 'Albüm Sayfası Şablonu' )
+						el( 'span', null, __( 'Albüm Sayfası Şablonu', 'track-manager' ) )
 					),
 					el(
 						'div',
@@ -108,7 +104,7 @@
 								variant: mode === 'edit' ? 'primary' : 'secondary',
 								onClick: function () { setMode( 'edit' ); }
 							},
-							'✏️ Albüm Bilgileri'
+							__( '✏️ Albüm Bilgileri', 'track-manager' )
 						),
 						el(
 							Button,
@@ -116,7 +112,7 @@
 								variant: mode === 'preview' ? 'primary' : 'secondary',
 								onClick: function () { setMode( 'preview' ); }
 							},
-							'👁️ Canlı Önizleme'
+							__( '👁️ Canlı Önizleme', 'track-manager' )
 						)
 					)
 				),
@@ -132,35 +128,35 @@
 						el(
 							'div',
 							{ className: 'tm-editor-card' },
-							el( 'h3', { className: 'tm-editor-card-title' }, 'Albüm Temel Bilgileri' ),
-							el( 'p', { className: 'tm-editor-help' }, 'Albüm adını yukarıdaki Başlık alanına, albüm kapağını ise sağ paneldeki "Öne Çıkan Görsel" alanına ekleyin.' ),
+							el( 'h3', { className: 'tm-editor-card-title' }, __( 'Albüm Temel Bilgileri', 'track-manager' ) ),
+							el( 'p', { className: 'tm-editor-help' }, __( 'Albüm adını yukarıdaki Başlık alanına, albüm kapağını ise sağ paneldeki "Öne Çıkan Görsel" alanına ekleyin.', 'track-manager' ) ),
 							el(
 								'div',
 								{ className: 'tm-ed-grid-3' },
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Çıkış Yılı' ),
+									el( 'label', null, __( 'Çıkış Yılı', 'track-manager' ) ),
 									el( TextControl, {
 										value: meta._tm_release_year || '',
-										placeholder: 'Örn: 2017',
+										placeholder: __( 'Örn: 2017', 'track-manager' ),
 										onChange: function ( val ) { updateMeta( '_tm_release_year', val ); }
 									} )
 								),
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Yapım / Etiket (Opsiyonel)' ),
+									el( 'label', null, __( 'Yapım / Etiket (Opsiyonel)', 'track-manager' ) ),
 									el( TextControl, {
 										value: meta._tm_record_label || '',
-										placeholder: 'Örn: Bağımsız',
+										placeholder: __( 'Örn: Bağımsız', 'track-manager' ),
 										onChange: function ( val ) { updateMeta( '_tm_record_label', val ); }
 									} )
 								),
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Üst Başlık Arka Plan Rengi' ),
+									el( 'label', null, __( 'Üst Başlık Arka Plan Rengi', 'track-manager' ) ),
 									el(
 										'div',
 										{ className: 'tm-ed-color-row' },
@@ -170,18 +166,20 @@
 											value: meta._tm_hero_bg || DEFAULTS.defaultHeroBg || '#b9b74a',
 											onChange: function ( e ) { updateMeta( '_tm_hero_bg', e.target.value ); }
 										} ),
-										el( 'span', null, meta._tm_hero_bg || DEFAULTS.defaultHeroBg || '#b9b74a' )
+										meta._tm_hero_bg
+												? el( Button, { variant: 'link', onClick: function () { updateMeta( '_tm_hero_bg', '' ); } }, __( 'Varsayılana dön', 'track-manager' ) )
+												: el( 'span', null, __( 'Genel ayar', 'track-manager' ) )
 									)
 								)
 							),
 							el(
 								'div',
 								{ className: 'tm-ed-field' },
-								el( 'label', null, 'Albüm Hakkında Kısa Yazı (Opsiyonel)' ),
+								el( 'label', null, __( 'Albüm Hakkında Kısa Yazı (Opsiyonel)', 'track-manager' ) ),
 								el( TextareaControl, {
 									rows: 3,
 									value: meta._tm_subtitle || '',
-									placeholder: 'Albümün hikayesi veya kısa tanıtım metni...',
+									placeholder: __( 'Albümün hikayesi veya kısa tanıtım metni...', 'track-manager' ),
 									onChange: function ( val ) { updateMeta( '_tm_subtitle', val ); }
 								} )
 							),
@@ -191,7 +189,7 @@
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Spotify Albüm Linki (Opsiyonel)' ),
+									el( 'label', null, __( 'Spotify Albüm Linki (Opsiyonel)', 'track-manager' ) ),
 									el( TextControl, {
 										value: streaming.spotify || '',
 										placeholder: 'https://open.spotify.com/album/...',
@@ -201,7 +199,7 @@
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'YouTube Music Linki (Opsiyonel)' ),
+									el( 'label', null, __( 'YouTube Music Linki (Opsiyonel)', 'track-manager' ) ),
 									el( TextControl, {
 										value: streaming.youtube || '',
 										placeholder: 'https://music.youtube.com/...',
@@ -211,7 +209,7 @@
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Bandcamp Linki (Opsiyonel)' ),
+									el( 'label', null, __( 'Bandcamp Linki (Opsiyonel)', 'track-manager' ) ),
 									el( TextControl, {
 										value: streaming.bandcamp || '',
 										placeholder: 'https://...bandcamp.com/album/...',
@@ -223,10 +221,10 @@
 						el(
 							'div',
 							{ className: 'tm-editor-card is-peach', style: { marginBottom: 0 } },
-							el( 'h3', { className: 'tm-editor-card-title' }, 'Albüme Bağlı Şarkılar (' + editorInfo.linkedTracks.length + ')' ),
-							el( 'p', { className: 'tm-editor-help' }, 'Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir.' ),
+							el( 'h3', { className: 'tm-editor-card-title' }, __( 'Albüme Bağlı Şarkılar', 'track-manager' ) + ' (' + editorInfo.linkedTracks.length + ')' ),
+							el( 'p', { className: 'tm-editor-help' }, __( 'Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir.', 'track-manager' ) ),
 							editorInfo.linkedTracks.length === 0
-								? el( 'p', { style: { margin: 0, fontStyle: 'italic' } }, 'Henüz bu albüme bağlanmış bir şarkı yok.' )
+								? el( 'p', { style: { margin: 0, fontStyle: 'italic' } }, __( 'Henüz bu albüme bağlanmış bir şarkı yok.', 'track-manager' ) )
 								: el(
 									'ol',
 									{ style: { margin: '8px 0 0 20px', fontWeight: 600 } },
@@ -234,7 +232,7 @@
 										return el(
 											'li',
 											{ key: tr.id, style: { marginBottom: '4px' } },
-											tr.title && tr.title.rendered ? tr.title.rendered : 'Şarkı #' + tr.id
+											tr.title && tr.title.rendered ? tr.title.rendered : __( 'Şarkı', 'track-manager' ) + ' #' + tr.id
 										);
 									} )
 								)

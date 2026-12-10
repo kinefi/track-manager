@@ -8,6 +8,8 @@ declare(strict_types=1);
 use TrackManager\AdminMenu;
 use TrackManager\ChordParser;
 use TrackManager\TemplateHelper;
+use TrackManager\ThemeTitle;
+use TrackManager\Sanitizer;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,36 +28,18 @@ wp_enqueue_script( 'tm-frontend' );
 
 $settings        = AdminMenu::get_settings();
 $title           = get_the_title( $post_id );
+$hero_tag = ThemeTitle::hero_tag( $post_id );
 $cover_url       = get_the_post_thumbnail_url( $post_id, 'large' );
 $hero_bg         = (string) get_post_meta( $post_id, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
 $audio_url       = (string) get_post_meta( $post_id, '_tm_audio_url', true );
 $subtitle        = (string) get_post_meta( $post_id, '_tm_subtitle', true );
-$streaming       = (array) get_post_meta( $post_id, '_tm_streaming', true );
+$streaming       = Sanitizer::streaming( get_post_meta( $post_id, '_tm_streaming', true ) );
 $lyrics_chords   = (string) get_post_meta( $post_id, '_tm_lyrics_chords', true );
 $plain_lyrics    = (string) get_post_meta( $post_id, '_tm_plain_lyrics', true );
 $raw_videos      = (array) get_post_meta( $post_id, '_tm_videos', true );
-$videos          = array_values(
-	array_filter(
-		array_map(
-			static function ( mixed $v ): ?array {
-				if ( ! is_array( $v ) ) {
-					return null;
-				}
-				$yt_id = TemplateHelper::extract_youtube_id( (string) ( $v['youtube_id'] ?? '' ) );
-				if ( '' === $yt_id ) {
-					return null;
-				}
-				return [
-					'label'      => sanitize_text_field( (string) ( $v['label'] ?? '' ) ),
-					'youtube_id' => $yt_id,
-				];
-			},
-			$raw_videos
-		)
-	)
-);
+$videos          = TemplateHelper::prepare_videos( $raw_videos );
 $book_title      = (string) get_post_meta( $post_id, '_tm_book_title', true ) ?: __( 'Hikaye kitabı', 'track-manager' );
-$book_desc       = (string) get_post_meta( $post_id, '_tm_book_desc', true );
+$book_desc       = (string) get_post_meta( $post_id, '_tm_book_desc', true ) ?: $settings['default_book_desc'];
 $book_embed      = (string) get_post_meta( $post_id, '_tm_book_embed', true );
 $book_pdf        = (string) get_post_meta( $post_id, '_tm_book_pdf', true );
 $book_buy        = (string) get_post_meta( $post_id, '_tm_book_buy', true );
@@ -64,8 +48,10 @@ $materials_title = (string) get_post_meta( $post_id, '_tm_materials_title', true
 $raw_materials   = (array) get_post_meta( $post_id, '_tm_materials', true );
 $materials       = array_values(
 	array_filter(
-		$raw_materials,
-		static fn( mixed $m ): bool => is_array( $m ) && '' !== trim( (string) ( $m['url'] ?? '' ) )
+		Sanitizer::materials( $raw_materials ),
+		static fn( array $m ): bool => 'youtube' === $m['type']
+			? '' !== TemplateHelper::extract_youtube_id( $m['url'] )
+			: '' !== $m['url']
 	)
 );
 $game_title      = (string) get_post_meta( $post_id, '_tm_game_title', true ) ?: __( 'Etkileşimli Oyun', 'track-manager' );
@@ -85,7 +71,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 <div class="sb-song-page" style="<?php echo TemplateHelper::get_wrapper_style_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
 
 	<header class="sb-kite-hero" style="background-color: <?php echo esc_attr( $hero_bg ); ?>;">
-		<h1 class="sb-kite-mega-title"><?php echo esc_html( $title ); ?></h1>
+		<<?php echo tag_escape( $hero_tag ); ?> class="sb-kite-mega-title"><?php echo esc_html( $title ); ?></<?php echo tag_escape( $hero_tag ); ?>>
 	</header>
 
 	<div class="sb-top-grid <?php echo $has_lyrics ? '' : 'sb-single-col'; ?>">
@@ -143,9 +129,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 				<div class="sb-chord-pane active sb-lyrics-box" data-pane-name="lyrics"><?php echo esc_html( $plain_lyrics ); ?></div>
 
 				<?php if ( $has_chords ) : ?>
-					<div class="sb-chord-pane sb-lyrics-box" data-pane-name="chords" style="font-size: 14px;">
-						<?php echo ChordParser::to_chord_html( $lyrics_chords ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</div>
+					<div class="sb-chord-pane sb-lyrics-box sb-chords-box" data-pane-name="chords"><?php echo ChordParser::to_chord_html( $lyrics_chords ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<?php endif; ?>
 			</section>
 		<?php endif; ?>
@@ -186,11 +170,12 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 
 			<?php foreach ( $materials as $mat ) : ?>
 				<?php
-				$m_type  = $mat['type'] ?? 'pdf';
-				$m_url   = $mat['url'] ?? '';
-				$m_title = $mat['title'] ?? '';
-				$m_icon  = $mat['icon'] ?? '📄';
-				$m_desc  = $mat['desc'] ?? '';
+				$m_type  = $mat['type'];
+				$m_url   = $mat['url'];
+				$m_title = $mat['title'];
+				$m_icon  = $mat['icon'] ?: '📄';
+				$m_all   = $mat['archive_url'] ?: TemplateHelper::preset_archive_url( $mat['preset'], $settings );
+				$m_desc  = $mat['desc'];
 				?>
 				<div class="sb-accordion-item">
 					<button type="button" class="sb-accordion-header" aria-expanded="false">
@@ -232,8 +217,8 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 									<?php echo esc_html( $mat['btn_label'] ?: __( 'Aç / İndir', 'track-manager' ) ); ?>
 								</a>
 							<?php endif; ?>
-							<?php if ( ! empty( $mat['archive_url'] ) ) : ?>
-								<a href="<?php echo esc_url( $mat['archive_url'] ); ?>" target="_blank" rel="noopener noreferrer" class="sb-btn">
+							<?php if ( '' !== $m_all ) : ?>
+								<a href="<?php echo esc_url( $m_all ); ?>" target="_blank" rel="noopener noreferrer" class="sb-btn">
 									<?php echo esc_html( $mat['archive_label'] ?: __( 'Tümü', 'track-manager' ) ); ?>
 								</a>
 							<?php endif; ?>

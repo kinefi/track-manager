@@ -1,4 +1,7 @@
-name: Release ZIP
+name: Release
+
+# Publishes a GitHub release with an installable plugin zip whenever a version tag (v1.4.0, v1.5.0, ...) is pushed.
+#   git tag v1.4.0 && git push origin v1.4.0
 
 on:
   push:
@@ -9,19 +12,63 @@ permissions:
   contents: write
 
 jobs:
-  build-release:
-    name: Build & Publish Plugin ZIP
+  release:
+    name: Build zip and publish release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Create plugin archive
-        run: |
-          mkdir -p dist/track-manager
-          rsync -av --exclude='.git*' --exclude='dist' --exclude='node_modules' ./ dist/track-manager/
-          cd dist && zip -r track-manager-${GITHUB_REF_NAME}.zip track-manager
-
-      - name: Upload Release Asset
-        uses: softprops/action-gh-release@v2
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          files: dist/track-manager-${{ github.ref_name }}.zip
+          php-version: '8.5'
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Verify tag matches the plugin version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER_VER="$(grep -m1 -E '^\s*\*\s*Version:' track-manager.php | sed -E 's/.*Version:\s*//; s/\s+$//')"
+          CONST_VER="$(grep -m1 "define( 'TM_VERSION'" track-manager.php | sed -E "s/.*'TM_VERSION', '([^']+)'.*/\1/")"
+          echo "tag=$TAG header=$HEADER_VER constant=$CONST_VER"
+          if [ "$TAG" != "$HEADER_VER" ] || [ "$TAG" != "$CONST_VER" ]; then
+            echo "::error::Tag v$TAG does not match the plugin header ($HEADER_VER) / TM_VERSION ($CONST_VER)."
+            exit 1
+          fi
+          grep -q "^## \[\?$TAG" CHANGELOG.md || { echo "::error::CHANGELOG.md has no entry for $TAG."; exit 1; }
+
+      - name: Run the test suite
+        run: sh tests/run.sh
+
+      - name: Build plugin zip
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # Whitelist: only the files WordPress needs at runtime (plus docs). Anything new in the repo stays out of the zip.
+          mkdir -p build/track-manager
+          cp track-manager.php uninstall.php LICENSE README.md CHANGELOG.md build/track-manager/
+          cp -r includes assets blocks languages build/track-manager/
+          (cd build && zip -r "../track-manager-${VERSION}.zip" track-manager)
+          unzip -l "track-manager-${VERSION}.zip" | tail -n 20
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[?" v "\\]?" { found=1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          test -s release-notes.md || echo "Release $VERSION" > release-notes.md
+          cat release-notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "track-manager-${VERSION}.zip" \
+            --title "Track Manager ${VERSION}" \
+            --notes-file release-notes.md

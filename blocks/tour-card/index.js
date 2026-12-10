@@ -1,7 +1,7 @@
 ( function ( blocks, element, blockEditor, components, data, coreData, serverSideRender ) {
 	var el = element.createElement;
+	var __ = window.wp.i18n.__;
 	var useState = element.useState;
-	var useEffect = element.useEffect;
 	var InspectorControls = blockEditor.InspectorControls;
 	var PanelBody = components.PanelBody;
 	var TextControl = components.TextControl;
@@ -20,6 +20,10 @@
 			var modeState = useState( 'edit' );
 			var mode = modeState[ 0 ];
 			var setMode = modeState[ 1 ];
+
+			var metaHook = useEntityProp( 'postType', 'tm_tour', 'meta' );
+			var meta = metaHook[ 0 ] || {};
+			var setMeta = metaHook[ 1 ];
 
 			var editorInfo = useSelect( function ( select ) {
 				var editor = select( 'core/editor' );
@@ -46,9 +50,9 @@
 						null,
 						el(
 							PanelBody,
-							{ title: 'Turne Kartı Ayarları', initialOpen: true },
+							{ title: __( 'Turne Kartı Ayarları', 'track-manager' ), initialOpen: true },
 							el( TextControl, {
-								label: 'Turne ID',
+								label: __( 'Turne ID', 'track-manager' ),
 								type: 'number',
 								value: attributes.tourId || 0,
 								onChange: function ( val ) {
@@ -64,9 +68,6 @@
 				);
 			}
 
-			var metaHook = useEntityProp( 'postType', 'tm_tour', 'meta' );
-			var meta = metaHook[ 0 ] || {};
-			var setMeta = metaHook[ 1 ];
 
 			function updateMeta( key, value ) {
 				var next = Object.assign( {}, meta );
@@ -74,25 +75,6 @@
 				setMeta( next );
 			}
 
-			useEffect( function () {
-				var patch = {};
-				var changed = false;
-				if ( ! meta._tm_hero_bg && DEFAULTS.defaultHeroBg ) {
-					patch._tm_hero_bg = DEFAULTS.defaultHeroBg;
-					changed = true;
-				}
-				if ( ! Array.isArray( meta._tm_tour_stops ) || meta._tm_tour_stops.length === 0 ) {
-					patch._tm_tour_stops = [ { date: '', city: '', venue: '', ticket_url: '' } ];
-					changed = true;
-				}
-				if ( ! Array.isArray( meta._tm_videos ) || meta._tm_videos.length === 0 ) {
-					patch._tm_videos = [ { label: 'Turne Videosu', youtube_id: '' } ];
-					changed = true;
-				}
-				if ( changed ) {
-					setMeta( Object.assign( {}, meta, patch ) );
-				}
-			}, [] );
 
 			var stops = Array.isArray( meta._tm_tour_stops ) && meta._tm_tour_stops.length > 0
 				? meta._tm_tour_stops
@@ -100,7 +82,7 @@
 
 			var videos = Array.isArray( meta._tm_videos ) && meta._tm_videos.length > 0
 				? meta._tm_videos
-				: [ { label: 'Turne Videosu', youtube_id: '' } ];
+				: [ { label: __( 'Turne Videosu', 'track-manager' ), youtube_id: '' } ];
 
 			function updateStop( idx, field, val ) {
 				var next = stops.map( function ( st, i ) {
@@ -132,7 +114,7 @@
 						'div',
 						{ className: 'tm-editor-badge' },
 						el( 'span', null, '🚐' ),
-						el( 'span', null, 'Turne Sayfası Şablonu' )
+						el( 'span', null, __( 'Turne Sayfası Şablonu', 'track-manager' ) )
 					),
 					el(
 						'div',
@@ -143,7 +125,7 @@
 								variant: mode === 'edit' ? 'primary' : 'secondary',
 								onClick: function () { setMode( 'edit' ); }
 							},
-							'✏️ Turne Bilgileri'
+							__( '✏️ Turne Bilgileri', 'track-manager' )
 						),
 						el(
 							Button,
@@ -151,7 +133,7 @@
 								variant: mode === 'preview' ? 'primary' : 'secondary',
 								onClick: function () { setMode( 'preview' ); }
 							},
-							'👁️ Canlı Önizleme'
+							__( '👁️ Canlı Önizleme', 'track-manager' )
 						)
 					)
 				),
@@ -167,25 +149,25 @@
 						el(
 							'div',
 							{ className: 'tm-editor-card' },
-							el( 'h3', { className: 'tm-editor-card-title' }, '1. Turne Genel Bilgileri' ),
-							el( 'p', { className: 'tm-editor-help' }, 'Turne adını yukarıdaki Başlık alanına, turne afişini ise sağ paneldeki "Öne Çıkan Görsel" alanına ekleyin.' ),
+							el( 'h3', { className: 'tm-editor-card-title' }, __( '1. Turne Genel Bilgileri', 'track-manager' ) ),
+							el( 'p', { className: 'tm-editor-help' }, __( 'Turne adını yukarıdaki Başlık alanına, turne afişini ise sağ paneldeki "Öne Çıkan Görsel" alanına ekleyin.', 'track-manager' ) ),
 							el(
 								'div',
 								{ className: 'tm-ed-grid-2' },
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Turne Dönemi / Tarih Aralığı' ),
+									el( 'label', null, __( 'Turne Dönemi / Tarih Aralığı', 'track-manager' ) ),
 									el( TextControl, {
 										value: meta._tm_tour_dates_label || '',
-										placeholder: 'Örn: Bahar 2027 veya 10–25 Mayıs 2027',
+										placeholder: __( 'Örn: Bahar 2027 veya 10–25 Mayıs 2027', 'track-manager' ),
 										onChange: function ( val ) { updateMeta( '_tm_tour_dates_label', val ); }
 									} )
 								),
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Üst Başlık Arka Plan Rengi' ),
+									el( 'label', null, __( 'Üst Başlık Arka Plan Rengi', 'track-manager' ) ),
 									el(
 										'div',
 										{ className: 'tm-ed-color-row' },
@@ -195,18 +177,20 @@
 											value: meta._tm_hero_bg || DEFAULTS.defaultHeroBg || '#b9b74a',
 											onChange: function ( e ) { updateMeta( '_tm_hero_bg', e.target.value ); }
 										} ),
-										el( 'span', null, meta._tm_hero_bg || DEFAULTS.defaultHeroBg || '#b9b74a' )
+										meta._tm_hero_bg
+												? el( Button, { variant: 'link', onClick: function () { updateMeta( '_tm_hero_bg', '' ); } }, __( 'Varsayılana dön', 'track-manager' ) )
+												: el( 'span', null, __( 'Genel ayar', 'track-manager' ) )
 									)
 								)
 							),
 							el(
 								'div',
 								{ className: 'tm-ed-field' },
-								el( 'label', null, 'Turne Açıklaması' ),
+								el( 'label', null, __( 'Turne Açıklaması', 'track-manager' ) ),
 								el( TextareaControl, {
 									rows: 3,
 									value: meta._tm_subtitle || '',
-									placeholder: 'Turne hakkında kısa açıklama...',
+									placeholder: __( 'Turne hakkında kısa açıklama...', 'track-manager' ),
 									onChange: function ( val ) { updateMeta( '_tm_subtitle', val ); }
 								} )
 							)
@@ -214,7 +198,7 @@
 						el(
 							'div',
 							{ className: 'tm-editor-card is-white' },
-							el( 'h3', { className: 'tm-editor-card-title' }, '2. Konser Durakları Takvimi' ),
+							el( 'h3', { className: 'tm-editor-card-title' }, __( '2. Konser Durakları Takvimi', 'track-manager' ) ),
 							stops.map( function ( stop, idx ) {
 								return el(
 									'div',
@@ -222,7 +206,7 @@
 									el(
 										'div',
 										{ className: 'tm-ed-subbox-head' },
-										el( 'span', null, 'Konser #' + ( idx + 1 ) ),
+										el( 'span', null, __( 'Konser', 'track-manager' ) + ' #' + ( idx + 1 ) ),
 										stops.length > 1 && el(
 											Button,
 											{
@@ -232,7 +216,7 @@
 													updateMeta( '_tm_tour_stops', stops.filter( function ( _, i ) { return i !== idx; } ) );
 												}
 											},
-											'Kaldır'
+											__( 'Kaldır', 'track-manager' )
 										)
 									),
 									el(
@@ -241,27 +225,27 @@
 										el(
 											'div',
 											{ className: 'tm-ed-field' },
-											el( 'label', null, 'Tarih & Saat' ),
+											el( 'label', null, __( 'Tarih & Saat', 'track-manager' ) ),
 											el( TextControl, {
 												value: stop.date || '',
-												placeholder: '15 Mayıs 2027, 14:00',
+												placeholder: __( '15 Mayıs 2027, 14:00', 'track-manager' ),
 												onChange: function ( val ) { updateStop( idx, 'date', val ); }
 											} )
 										),
 										el(
 											'div',
 											{ className: 'tm-ed-field' },
-											el( 'label', null, 'Şehir' ),
+											el( 'label', null, __( 'Şehir', 'track-manager' ) ),
 											el( TextControl, {
 												value: stop.city || '',
-												placeholder: 'İzmir',
+												placeholder: __( 'İzmir', 'track-manager' ),
 												onChange: function ( val ) { updateStop( idx, 'city', val ); }
 											} )
 										),
 										el(
 											'div',
 											{ className: 'tm-ed-field' },
-											el( 'label', null, 'Mekan' ),
+											el( 'label', null, __( 'Mekan', 'track-manager' ) ),
 											el( TextControl, {
 												value: stop.venue || '',
 												placeholder: 'Ahmed Adnan Saygun SM',
@@ -271,7 +255,7 @@
 										el(
 											'div',
 											{ className: 'tm-ed-field' },
-											el( 'label', null, 'Bilet / Etkinlik Linki' ),
+											el( 'label', null, __( 'Bilet / Etkinlik Linki', 'track-manager' ) ),
 											el( TextControl, {
 												value: stop.ticket_url || '',
 												placeholder: 'https://...',
@@ -289,13 +273,13 @@
 										updateMeta( '_tm_tour_stops', stops.concat( [ { date: '', city: '', venue: '', ticket_url: '' } ] ) );
 									}
 								},
-								'+ Yeni Konser Durağı Ekle'
+								__( '+ Yeni Konser Durağı Ekle', 'track-manager' )
 							)
 						),
 						el(
 							'div',
 							{ className: 'tm-editor-card is-peach', style: { marginBottom: 0 } },
-							el( 'h3', { className: 'tm-editor-card-title' }, '3. Turne Videosu & Otomatik Repertuvar' ),
+							el( 'h3', { className: 'tm-editor-card-title' }, __( '3. Turne Videosu & Otomatik Repertuvar', 'track-manager' ) ),
 							videos.map( function ( vid, idx ) {
 								return el(
 									'div',
@@ -306,7 +290,7 @@
 										el(
 											'div',
 											{ className: 'tm-ed-field' },
-											el( 'label', null, 'Video Sekme Adı' ),
+											el( 'label', null, __( 'Video Sekme Adı', 'track-manager' ) ),
 											el( TextControl, {
 												value: vid.label || '',
 												onChange: function ( val ) { updateVideo( idx, 'label', val ); }
@@ -315,7 +299,7 @@
 										el(
 											'div',
 											{ className: 'tm-ed-field' },
-											el( 'label', null, 'YouTube Video URL veya ID' ),
+											el( 'label', null, __( 'YouTube Video URL veya ID', 'track-manager' ) ),
 											el( TextControl, {
 												value: vid.youtube_id || '',
 												placeholder: 'https://youtu.be/...',
@@ -328,7 +312,7 @@
 							el(
 								'p',
 								{ className: 'tm-editor-help', style: { marginTop: '10px', marginBottom: 0 } },
-								'Turne Repertuvarı: Şarkı düzenleme ekranında bu turneyi seçtiğiniz şarkılar (' + editorInfo.linkedTracks.length + ' şarkı) sayfada otomatik listelenir.'
+								__( 'Turne Repertuvarı: Şarkı düzenleme ekranında bu turneyi seçtiğiniz şarkılar sayfada otomatik listelenir. Şarkı sayısı:', 'track-manager' ) + ' ' + editorInfo.linkedTracks.length
 							)
 						)
 					)

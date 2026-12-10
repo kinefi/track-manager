@@ -80,10 +80,11 @@ final readonly class TemplateHelper {
 		<section class="sb-card sb-no-print">
 			<h2 class="sb-section-title sb-serif"><?php esc_html_e( 'Görüşlerinizi Bize İletin', 'track-manager' ); ?></h2>
 			<form class="tm-feedback-form" data-post-id="<?php echo esc_attr( (string) $post_id ); ?>">
+				<div class="tm-hp" aria-hidden="true"><input type="text" name="<?php echo esc_attr( FeedbackHandler::HONEYPOT ); ?>" tabindex="-1" autocomplete="off"></div>
 				<div class="sb-form-grid">
 					<div class="sb-field">
 						<label><?php esc_html_e( 'Adınız Soyadınız', 'track-manager' ); ?></label>
-						<input type="text" name="name" class="sb-input" required placeholder="<?php esc_attr_e( 'Adınız', 'track-manager' ); ?>">
+						<input type="text" name="name" maxlength="100" class="sb-input" required placeholder="<?php esc_attr_e( 'Adınız', 'track-manager' ); ?>">
 					</div>
 					<div class="sb-field">
 						<label><?php esc_html_e( 'E-posta Adresiniz', 'track-manager' ); ?></label>
@@ -92,7 +93,7 @@ final readonly class TemplateHelper {
 				</div>
 				<div class="sb-field">
 					<label><?php esc_html_e( 'Görüş ve Önerileriniz', 'track-manager' ); ?></label>
-					<textarea name="message" class="sb-textarea" required placeholder="<?php esc_attr_e( 'Düşünceleriniz...', 'track-manager' ); ?>"></textarea>
+					<textarea name="message" maxlength="5000" class="sb-textarea" required placeholder="<?php esc_attr_e( 'Düşünceleriniz...', 'track-manager' ); ?>"></textarea>
 				</div>
 				<button type="submit" class="sb-btn sb-btn-primary"><?php esc_html_e( 'Gönder', 'track-manager' ); ?></button>
 				<div class="sb-form-status"></div>
@@ -128,17 +129,57 @@ final readonly class TemplateHelper {
 		return (string) ob_get_clean();
 	}
 
+	/**
+	 * Returns the 11-character video ID for a bare ID or any usual YouTube URL, otherwise ''.
+	 */
 	public static function extract_youtube_id( string $input ): string {
-		$trimmed = trim( $input );
-		if ( '' === $trimmed ) {
+		$input = trim( $input );
+		$valid = static fn( mixed $id ): string => is_string( $id ) && 1 === preg_match( '/^[A-Za-z0-9_-]{11}$/', $id ) ? $id : '';
+
+		if ( '' !== $valid( $input ) ) {
+			return $input;
+		}
+
+		$parts = wp_parse_url( preg_match( '#^(https?:)?//#i', $input ) ? $input : 'https://' . $input );
+		$host  = preg_replace( '/^(www|m|music)\./', '', strtolower( $parts['host'] ?? '' ) );
+		$path  = $parts['path'] ?? '';
+
+		if ( 'youtu.be' === $host ) {
+			return $valid( explode( '/', ltrim( $path, '/' ) )[0] );
+		}
+		if ( 'youtube.com' !== $host && 'youtube-nocookie.com' !== $host ) {
 			return '';
 		}
-		if ( preg_match( '/^[a-zA-Z0-9_-]{11}$/', $trimmed ) ) {
-			return $trimmed;
+		if ( preg_match( '#^/(?:embed|shorts|live|v)/([^/]+)#', $path, $matches ) ) {
+			return $valid( $matches[1] );
 		}
-		if ( preg_match( '/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $trimmed, $matches ) ) {
-			return $matches[1];
+
+		parse_str( $parts['query'] ?? '', $query );
+		return $valid( $query['v'] ?? '' );
+	}
+
+	/** Videos that have a usable ID, ready for the player. */
+	public static function prepare_videos( mixed $raw ): array {
+		$videos = [];
+		foreach ( Sanitizer::videos( $raw ) as $video ) {
+			$id = self::extract_youtube_id( $video['youtube_id'] );
+			if ( '' !== $id ) {
+				$videos[] = [ 'label' => $video['label'], 'youtube_id' => $id ];
+			}
 		}
-		return sanitize_text_field( $trimmed );
+		return $videos;
+	}
+
+	/** Global archive link that belongs to a built-in material drawer. */
+	public static function preset_archive_url( string $preset, array $settings ): string {
+		$key = match ( $preset ) {
+			'activities' => 'default_activities_url',
+			'rhythm'     => 'default_rhythm_url',
+			'piano'      => 'default_piano_url',
+			'melodica'   => 'default_melodica_url',
+			'karaoke'    => 'default_karaoke_url',
+			default      => '',
+		};
+		return '' === $key ? '' : (string) ( $settings[ $key ] ?? '' );
 	}
 }

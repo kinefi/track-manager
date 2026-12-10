@@ -26,39 +26,51 @@ final readonly class BlockRegistrar {
 	}
 
 	public function register_blocks(): void {
+		$settings = AdminMenu::get_settings();
+
+		// Data shared by the three editor scripts.
+		wp_register_script( 'tm-editor-shared', false, [], TM_VERSION, true );
+		wp_add_inline_script(
+			'tm-editor-shared',
+			'window.tmEditorDefaults = ' . wp_json_encode(
+				[
+					'defaultHeroBg'         => $settings['default_hero_bg'],
+					'defaultMaterialsTitle' => $settings['default_materials_title'],
+					'defaultBookDesc'       => $settings['default_book_desc'],
+					'defaultBooksAllUrl'    => $settings['default_books_all_url'],
+					'defaultGamesAllUrl'    => $settings['default_games_all_url'],
+					'defaultActivitiesUrl'  => $settings['default_activities_url'],
+					'defaultRhythmUrl'      => $settings['default_rhythm_url'],
+					'defaultPianoUrl'       => $settings['default_piano_url'],
+					'defaultMelodicaUrl'    => $settings['default_melodica_url'],
+					'defaultKaraokeUrl'     => $settings['default_karaoke_url'],
+					'showFeedback'          => (bool) $settings['show_feedback_default'],
+				]
+			) . ';'
+		);
+
 		$deps = [
+			'tm-editor-shared',
 			'wp-blocks',
 			'wp-element',
 			'wp-block-editor',
 			'wp-components',
 			'wp-data',
 			'wp-core-data',
+			'wp-i18n',
 			'wp-server-side-render',
 		];
 
-		$blocks = [ 'track-card', 'album-card', 'tour-card' ];
-		foreach ( $blocks as $block ) {
-			$dir    = TM_PLUGIN_DIR . 'blocks/' . $block;
+		foreach ( [ 'track-card', 'album-card', 'tour-card' ] as $block ) {
 			$handle = 'tm-block-' . $block . '-editor';
 
-			if ( file_exists( $dir . '/index.js' ) ) {
-				wp_register_script(
-					$handle,
-					TM_PLUGIN_URL . 'blocks/' . $block . '/index.js',
-					$deps,
-					TM_VERSION,
-					true
-				);
-			}
+			wp_register_script( $handle, TM_PLUGIN_URL . 'blocks/' . $block . '/index.js', $deps, TM_VERSION, true );
+			wp_set_script_translations( $handle, 'track-manager', TM_PLUGIN_DIR . 'languages' );
 
-			if ( file_exists( $dir . '/block.json' ) ) {
-				register_block_type(
-					$dir,
-					[
-						'editor_script_handles' => [ $handle ],
-					]
-				);
-			}
+			register_block_type(
+				TM_PLUGIN_DIR . 'blocks/' . $block,
+				[ 'editor_script_handles' => [ $handle ] ]
+			);
 		}
 	}
 }

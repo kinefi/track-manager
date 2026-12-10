@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 use TrackManager\AdminMenu;
 use TrackManager\TemplateHelper;
+use TrackManager\ThemeTitle;
+use TrackManager\Sanitizer;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -25,32 +27,19 @@ wp_enqueue_script( 'tm-frontend' );
 
 $settings   = AdminMenu::get_settings();
 $title      = get_the_title( $post_id );
+$hero_tag = ThemeTitle::hero_tag( $post_id );
 $cover_url  = get_the_post_thumbnail_url( $post_id, 'large' );
 $hero_bg    = (string) get_post_meta( $post_id, '_tm_hero_bg', true ) ?: $settings['default_hero_bg'];
 $date_range = (string) get_post_meta( $post_id, '_tm_tour_dates_label', true );
 $subtitle   = (string) get_post_meta( $post_id, '_tm_subtitle', true );
-$stops      = (array) get_post_meta( $post_id, '_tm_tour_stops', true );
-$raw_videos = (array) get_post_meta( $post_id, '_tm_videos', true );
-$videos     = array_values(
+$stops      = array_values(
 	array_filter(
-		array_map(
-			static function ( mixed $v ): ?array {
-				if ( ! is_array( $v ) ) {
-					return null;
-				}
-				$yt_id = TemplateHelper::extract_youtube_id( (string) ( $v['youtube_id'] ?? '' ) );
-				if ( '' === $yt_id ) {
-					return null;
-				}
-				return [
-					'label'      => sanitize_text_field( (string) ( $v['label'] ?? '' ) ),
-					'youtube_id' => $yt_id,
-				];
-			},
-			$raw_videos
-		)
+		Sanitizer::tour_stops( get_post_meta( $post_id, '_tm_tour_stops', true ) ),
+		static fn( array $stop ): bool => '' !== implode( '', $stop )
 	)
 );
+$raw_videos = (array) get_post_meta( $post_id, '_tm_videos', true );
+$videos     = TemplateHelper::prepare_videos( $raw_videos );
 
 $all_tracks = get_posts(
 	[
@@ -75,7 +64,7 @@ $archive_url = get_post_type_archive_link( 'tm_tour' );
 <div class="sb-song-page" style="<?php echo TemplateHelper::get_wrapper_style_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
 
 	<header class="sb-kite-hero" style="background-color: <?php echo esc_attr( $hero_bg ); ?>;">
-		<h1 class="sb-kite-mega-title"><?php echo esc_html( $title ); ?></h1>
+		<<?php echo tag_escape( $hero_tag ); ?> class="sb-kite-mega-title"><?php echo esc_html( $title ); ?></<?php echo tag_escape( $hero_tag ); ?>>
 	</header>
 
 	<div class="sb-top-grid">

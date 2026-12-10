@@ -1,0 +1,955 @@
+# Track Manager translation template. Source language: Turkish.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: blocks/track-card/index.js
+msgid "+ Ekstra Materyal Çekmecesi Ekle"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "+ Ekstra Video Sekmesi Ekle"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "+ Yeni Konser Durağı Ekle"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "1. Kapak Kartı, Ses Dosyası & Künye"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "1. Turne Genel Bilgileri"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "15 Mayıs 2027, 14:00"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "2. Konser Durakları Takvimi"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "2. Şarkı Sözleri & Akorlar"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "3. Turne Videosu & Otomatik Repertuvar"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "3. Videolar (Video Klip, Konser Kaydı, Karaoke, Piyano Çalım)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "4. Hikaye Kitabı (Opsiyonel)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "5. Öğretmenler İçin (Notalar, Etkinlikler, Altyapılar)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "6. Etkileşimli Oyun (Opsiyonel)"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Adınız"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Adınız Soyadınız"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Akorlu metinde kelimenin başına köşeli parantezle akor yazın: [C]Uç uç uçurtma. Düz sözler alanını boş bırakırsanız akorlar otomatik temizlenerek oluşturulur."
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Albüm"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albüm Hakkında Kısa Yazı (Opsiyonel)"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albüm ID"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albüm Kartı Ayarları"
+msgstr ""
+
+#: blocks/album-card/render.php
+msgid "Albüm Kartı Önizlemesi: Lütfen sağ panelden bir Albüm ID seçin veya Albüm bilgilerini kaydedin."
+msgstr ""
+
+#: blocks/album-card/render.php
+msgid "Albüm Kitapçığı"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albüm Sayfası Şablonu"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albüm Temel Bilgileri"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albüm adını yukarıdaki Başlık alanına, albüm kapağını ise sağ paneldeki \"Öne Çıkan Görsel\" alanına ekleyin."
+msgstr ""
+
+#: blocks/album-card/render.php
+msgid "Albümdeki Şarkılar"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albüme Bağlı Şarkılar"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Albümler"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Albümü Düzenle"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Albümün hikayesi veya kısa tanıtım metni..."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Altyapıyı Aç / İndir"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Ana Buton Metni"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Ana Kart Arka Plan Rengi (Krem)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Arşiv Linki (Tüm Notalar vb.)"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Ayarlar"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Ayarları Kaydet"
+msgstr ""
+
+#: blocks/track-card/render.php blocks/track-card/index.js
+msgid "Aç / İndir"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Açıklama Metni"
+msgstr ""
+
+#: blocks/album-card/index.js blocks/track-card/index.js
+msgid "Bandcamp Linki (Opsiyonel)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Bağlı Olduğu Albümler (Tıklayarak seçin)"
+msgstr ""
+
+#: blocks/tour-card/render.php
+msgid "Bilet / Detay"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Bilet / Etkinlik Linki"
+msgstr ""
+
+#: blocks/album-card/render.php
+msgid "Bu albüme henüz şarkı bağlanmamış. Şarkı düzenleme sayfasından bu albümü seçtiğinizde şarkılar burada otomatik sıralanır."
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir."
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Bu şarkının hikaye kitabını iki sayfa yan yana olacak şekilde inceleyebilir, PDF olarak indirebilir veya edinebilirsiniz."
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Buraya girilen URL'ler her şarkı sayfasındaki \"Tüm Kitaplar\", \"Tüm Oyunlar\", \"Tüm Piyano Notaları\" vb. butonlara otomatik atanır. Boş bırakılanlar şarkı bazında doldurulabilir."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Bölüm Başlığı"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Canva / Flipbook Embed URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Canva Embed URL veya PDF dosyası girildiğinde hikaye kitabı bölümü sayfada görünür."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Dosya Seç"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Dosya URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Düz Şarkı Sözleri (Opsiyonel)"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Düşünceleriniz..."
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "E-posta Adresiniz"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Ek Materyal"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Eklenti Silinirken"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Etiket Ara"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Etiketi Düzenle"
+msgstr ""
+
+#: blocks/track-card/render.php blocks/track-card/index.js
+msgid "Etkileşimli Oyun"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Etkinlik Kitabı Çalışması"
+msgstr ""
+
+#: blocks/album-card/index.js blocks/tour-card/index.js blocks/track-card/index.js
+msgid "Genel ayar"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Gönder"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "Gönderen"
+msgstr ""
+
+#: includes/Assets.php includes/FeedbackHandler.php
+msgid "Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin."
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Görünüm & Renk Paleti"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "Görüş"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Görüş Bildirim Formu"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Görüş Bildirim Formunu Göster"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Görüş Formunu Göster"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Görüş ve Önerileriniz"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "Görüşler"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Görüşlerinizi Bize İletin"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "Görüşü Görüntüle"
+msgstr ""
+
+#: includes/Assets.php includes/FeedbackHandler.php
+msgid "Görüşünüz için teşekkür ederiz!"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Henüz bu albüme bağlanmış bir şarkı yok."
+msgstr ""
+
+#: blocks/track-card/render.php blocks/track-card/index.js
+msgid "Hikaye kitabı"
+msgstr ""
+
+#: blocks/tour-card/index.js blocks/track-card/index.js
+msgid "Kaldır"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Kapalıyken (varsayılan) eklenti silinse bile içerik korunur."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Karaoke"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Kart başlığı her zaman H1 (şablon başlık basmıyorsa)"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Kitabı Satın Al / Edin"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Kitabı Satın Al / Edin URL"
+msgstr ""
+
+#: blocks/tour-card/render.php blocks/tour-card/index.js
+msgid "Konser"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Konser Kaydı"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Kopyala"
+msgstr ""
+
+#: includes/Assets.php
+msgid "Kopyalandı!"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Kısa Açıklama"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "Lütfen tüm alanları geçerli şekilde doldurun."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "MP3 Seç"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Materyal #"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Mekan"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Melodika / Flüt Notaları"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Melodika Notasını Aç"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Melodika ve flüt için kolay nota yazımı (A4):"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Müzik Etiketi"
+msgstr ""
+
+#: includes/AdminMenu.php includes/PostTypes.php
+msgid "Müzik Etiketleri"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Nota Görseli (A4 JPG/PNG)"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Otomatik (tema başlığıyla çakışmasın)"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Oyun Iframe URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "PDF Görüntüleyici (A4)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "PDF Seç"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Paylaş"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Piyano Notaları"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Piyano eşlik partisyonu (A4):"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Piyano Çalım"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Ritmik Eşlik Videosu"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Sadece YouTube bağlantısını veya 11 haneli video ID'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Sadece elinizde mevcut olan materyallerin dosyasını seçin veya YouTube bağlantısını girin. Dosyası boş bırakılan çekmeceler ön yüzde gizlenir."
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Sayfa Başlığı (H1)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Sayfa Görünüm Ayarları"
+msgstr ""
+
+#: includes/Assets.php
+msgid "Sayfa bağlantısı kopyalandı, Instagram'da paylaşabilirsiniz!"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Sayfa ve Veri"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Sekme Adı"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Ses / Altyapı (MP3)"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Sosyal medyada paylaş"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Spotify Albüm Linki (Opsiyonel)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Spotify Linki (Opsiyonel)"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Söz + Akor"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Söz + Akor (ChordPro Formatı)"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Sözler"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Sözsüz Altyapı"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Sınıf koroları için sözsüz altyapı kaydı:"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Tam Ekran Aç / İndir (PDF)"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Tarih & Saat"
+msgstr ""
+
+#: includes/AdminMenu.php includes/BlockRegistrar.php
+msgid "Track Manager"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Track Manager Ayarları"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Track Manager — Genel Ayarlar"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Turne"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne Açıklaması"
+msgstr ""
+
+#: blocks/tour-card/render.php
+msgid "Turne Durakları"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne Dönemi / Tarih Aralığı"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne ID"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne Kartı Ayarları"
+msgstr ""
+
+#: blocks/tour-card/render.php
+msgid "Turne Kartı Önizlemesi: Lütfen sağ panelden bir Turne ID seçin veya Turne bilgilerini kaydedin."
+msgstr ""
+
+#: blocks/tour-card/render.php
+msgid "Turne Repertuvarı"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne Repertuvarı: Şarkı düzenleme ekranında bu turneyi seçtiğiniz şarkılar sayfada otomatik listelenir. Şarkı sayısı:"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne Sayfası Şablonu"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne Videosu"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne adını yukarıdaki Başlık alanına, turne afişini ise sağ paneldeki \"Öne Çıkan Görsel\" alanına ekleyin."
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Turne hakkında kısa açıklama..."
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Turneler"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Turneyi Düzenle"
+msgstr ""
+
+#: blocks/album-card/render.php
+msgid "Tüm Albümler"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Tüm Etiketler"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Tüm Etkinlikler"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm Etkinlikler URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Tüm Karaoke Altyapıları"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm Karaoke Altyapıları URL"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Tüm Kitaplar"
+msgstr ""
+
+#: includes/AdminMenu.php blocks/track-card/index.js
+msgid "Tüm Kitaplar URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Tüm Melodika & Flüt Notaları"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm Melodika & Flüt Notaları URL"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Tüm Oyunlar"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Tüm Oyunlar Linki"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm Oyunlar URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Tüm Piyano Notaları"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm Piyano Notaları URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Tüm Ritmik Eşlik Videoları"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm Ritmik Eşlik Videoları URL"
+msgstr ""
+
+#: blocks/tour-card/render.php
+msgid "Tüm Turneler"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Tüm Şarkılar"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm Şarkılar URL"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Tüm şarkı, albüm, turne, görüş ve ayarları kalıcı olarak sil"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Tümü"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Uç uç uçurtma\nUçur beni uçurtma\nGel bakalım renkli dünyaya"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Varsayılan Arşiv Buton Bağlantıları (Opsiyonel)"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Varsayılan Başlık (Hero) Arka Plan Rengi"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Varsayılan Ek Materyaller Bölüm Başlığı"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Varsayılan Hikaye Kitabı Açıklaması"
+msgstr ""
+
+#: blocks/album-card/index.js blocks/tour-card/index.js blocks/track-card/index.js
+msgid "Varsayılana dön"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Video"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Video Klip"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Video Sekme Adı"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Videolar"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Vurgu & Buton Rengi (Accent)"
+msgstr ""
+
+#: blocks/tour-card/render.php
+msgid "Yakında yeni turne tarihleri açıklanacak."
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Yapım / Etiket (Opsiyonel)"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Yeni Albüm Ekle"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Yeni Etiket Ekle"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Yeni Turne Ekle"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Yeni Video"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Yeni oluşturulan şarkı, albüm ve turnelerde özel renk seçilmezse kullanılacak başlık kutusu rengi."
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Yeni Şarkı Ekle"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Yer Aldığı Turneler (Tıklayarak seçin)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "YouTube ID veya link"
+msgstr ""
+
+#: blocks/album-card/index.js blocks/track-card/index.js
+msgid "YouTube Music Linki (Opsiyonel)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "YouTube URL veya ID"
+msgstr ""
+
+#: blocks/tour-card/index.js blocks/track-card/index.js
+msgid "YouTube Video URL veya ID"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "YouTube Videosu"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "[Track Manager] Yeni Görüş: %1$s (%2$s)"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "arkadaşlarınla paylaş"
+msgstr ""
+
+#: blocks/album-card/block.json
+msgctxt "block description"
+msgid "Albüm kapağı, bilgileri, bağlı şarkıların sıralı listesi, videoları ve kitapçığını gösterir."
+msgstr ""
+
+#: blocks/tour-card/block.json
+msgctxt "block description"
+msgid "Turne afişi, konser durakları takvimi, turne repertuvarı ve videolarını gösterir."
+msgstr ""
+
+#: blocks/track-card/block.json
+msgctxt "block description"
+msgid "Şarkı kapağı, oynatıcı, söz/akor sekmeleri, videolar ve ek materyalleri gösterir."
+msgstr ""
+
+#: blocks/album-card/block.json
+msgctxt "block title"
+msgid "Albüm Kartı (Album Card)"
+msgstr ""
+
+#: blocks/tour-card/block.json
+msgctxt "block title"
+msgid "Turne Kartı (Tour Card)"
+msgstr ""
+
+#: blocks/track-card/block.json
+msgctxt "block title"
+msgid "Şarkı Kartı (Track Card)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "p4JRXqkh2dc veya https://youtu.be/..."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Çekmece Başlığı"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "Çok sık gönderim yaptınız. Lütfen daha sonra tekrar deneyin."
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Çıkış Yılı"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Örn: 2017"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Örn: Bahar 2027 veya 10–25 Mayıs 2027"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "Örn: Bağımsız"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Örn: Uçurtma şarkısı, Şubadap'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır..."
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Öğretmenler İçin"
+msgstr ""
+
+#: blocks/album-card/index.js blocks/tour-card/index.js blocks/track-card/index.js
+msgid "Üst Başlık Arka Plan Rengi"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "İkincil Kart / Akordeon Rengi (Şeftali)"
+msgstr ""
+
+#: blocks/album-card/render.php blocks/track-card/render.php
+msgid "İndir (PDF)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "İndir (PDF) URL"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "İzmir"
+msgstr ""
+
+#: includes/FeedbackHandler.php
+msgid "İçerik"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "İçerik Türü"
+msgstr ""
+
+#: includes/PostTypes.php blocks/album-card/render.php blocks/album-card/index.js
+msgid "Şarkı"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı Hikayesi / Kısa Açıklama (Kapak görselinin altında görünür)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı ID"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı Kartı Ayarları"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Şarkı Kartı Önizlemesi: Lütfen sağ panelden bir Şarkı ID seçin veya Şarkı bilgilerini doldurup kaydedin."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı Notasını Aç"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı Sayfası Şablonu"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı Ses Dosyası (MP3)"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Şarkı Sözleri"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı Süresi (Albüm listesi için)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı adını en üstteki Başlık alanına, kare kapak görselini sağdaki \"Öne Çıkan Görsel\" alanına, #etiketleri sağdaki \"Müzik Etiketleri\" kutusuna girin."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Şarkı için ritmik eşlik videosu:"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Şarkı sayfalarında alt kısımdaki \"Görüşlerinizi Bize İletin\" formunu varsayılan olarak göster"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Şarkı, Albüm ve Turne sayfaları için varsayılan renkleri, bölüm başlıklarını ve ortak arşiv buton linklerini buradan tanımlayabilirsiniz."
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Şarkılar"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Şarkıyı Düzenle"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "Şehir"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "✏️ Alanları Düzenle"
+msgstr ""
+
+#: blocks/album-card/index.js
+msgid "✏️ Albüm Bilgileri"
+msgstr ""
+
+#: blocks/tour-card/index.js
+msgid "✏️ Turne Bilgileri"
+msgstr ""
+
+#: blocks/album-card/index.js blocks/tour-card/index.js blocks/track-card/index.js
+msgid "👁️ Canlı Önizleme"
+msgstr ""
+

@@ -39,11 +39,12 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.tm-copy-lyrics').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const section = btn.closest('section');
-      const activePane = section.querySelector('.sb-chord-pane.active') || section.querySelector('[data-pane-name="lyrics"]');
+      // Always the plain lyrics: the chord view would paste chords glued to the words.
+      const activePane = section.querySelector('[data-pane-name="lyrics"]');
       if (!activePane) return;
 
       const orig = btn.textContent;
-      copyText(activePane.innerText.trim(), function () {
+      copyText(activePane.textContent.trim(), function () {
         btn.textContent = cfg.copiedText || 'Kopyalandı!';
         setTimeout(() => { btn.textContent = orig; }, 1800);
       });
@@ -125,31 +126,41 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       const statusEl = form.querySelector('.sb-form-status');
       const submitBtn = form.querySelector('button[type="submit"]');
+      const ajaxUrl = cfg.ajaxUrl || '/wp-admin/admin-ajax.php';
+      const errorText = cfg.feedbackError || 'Hata oluştu.';
+
+      const show = function (ok, message) {
+        if (!statusEl) return;
+        statusEl.style.color = ok ? 'var(--sb-green)' : 'var(--sb-accent)';
+        statusEl.textContent = message;
+      };
+      const send = function (body) {
+        return fetch(ajaxUrl, { method: 'POST', body: body, credentials: 'same-origin' }).then((res) => res.json());
+      };
+
       const data = new FormData(form);
       data.append('action', 'tm_submit_feedback');
-      data.append('nonce', cfg.nonce || '');
       data.append('post_id', form.getAttribute('data-post-id') || '0');
+      const nonceRequest = new FormData();
+      nonceRequest.append('action', 'tm_feedback_nonce');
 
       if (submitBtn) submitBtn.disabled = true;
+      show(true, '');
 
-      fetch(cfg.ajaxUrl || '/wp-admin/admin-ajax.php', {
-        method: 'POST',
-        body: data
-      })
-        .then((res) => res.json())
+      // The nonce is fetched now, because a cached page would carry an expired one.
+      send(nonceRequest)
         .then((res) => {
-          if (statusEl) {
-            statusEl.style.color = res.success ? 'var(--sb-green)' : 'var(--sb-accent)';
-            statusEl.textContent = (res.data && res.data.message) ? res.data.message : (cfg.feedbackSaved || 'Teşekkürler!');
-          }
-          if (res.success) form.reset();
+          if (!res || res.success !== true) throw new Error('nonce');
+          data.append('nonce', res.data.nonce);
+          return send(data);
         })
-        .catch(() => {
-          if (statusEl) {
-            statusEl.style.color = 'var(--sb-accent)';
-            statusEl.textContent = cfg.feedbackError || 'Hata oluştu.';
-          }
+        .then((res) => {
+          const ok = !!res && res.success === true;
+          const fallback = ok ? cfg.feedbackSaved || 'Teşekkürler!' : errorText;
+          show(ok, (res && res.data && res.data.message) || fallback);
+          if (ok) form.reset();
         })
+        .catch(() => show(false, errorText))
         .finally(() => {
           if (submitBtn) submitBtn.disabled = false;
         });

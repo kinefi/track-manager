@@ -1,7 +1,7 @@
 ( function ( blocks, element, blockEditor, components, data, coreData, serverSideRender ) {
 	var el = element.createElement;
+	var __ = window.wp.i18n.__;
 	var useState = element.useState;
-	var useEffect = element.useEffect;
 	var InspectorControls = blockEditor.InspectorControls;
 	var MediaUpload = blockEditor.MediaUpload;
 	var MediaUploadCheck = blockEditor.MediaUploadCheck;
@@ -18,65 +18,74 @@
 	var DEFAULTS = window.tmEditorDefaults || {};
 
 	var DEFAULT_VIDEOS = [
-		{ label: 'Video Klip', youtube_id: '' },
-		{ label: 'Konser Kaydı', youtube_id: '' },
-		{ label: 'Karaoke', youtube_id: '' },
-		{ label: 'Piyano Çalım', youtube_id: '' }
+		{ label: __( 'Video Klip', 'track-manager' ), youtube_id: '' },
+		{ label: __( 'Konser Kaydı', 'track-manager' ), youtube_id: '' },
+		{ label: __( 'Karaoke', 'track-manager' ), youtube_id: '' },
+		{ label: __( 'Piyano Çalım', 'track-manager' ), youtube_id: '' }
 	];
 
 	function buildDefaultMaterials() {
 		return [
 			{
+				preset: 'activities',
 				icon: '📄',
-				title: 'Etkinlik Kitabı Çalışması',
+				title: __( 'Etkinlik Kitabı Çalışması', 'track-manager' ),
 				type: 'pdf',
-				desc: 'Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz.',
+				desc: __( 'Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz.', 'track-manager' ),
 				url: '',
-				btn_label: 'Tam Ekran Aç / İndir (PDF)',
-				archive_url: DEFAULTS.defaultActivitiesUrl || '',
-				archive_label: 'Tüm Etkinlikler'
+				btn_label: __( 'Tam Ekran Aç / İndir (PDF)', 'track-manager' ),
+				archive_url: '',
+				archive_label: __( 'Tüm Etkinlikler', 'track-manager' )
 			},
 			{
+				preset: 'rhythm',
 				icon: '🥁',
-				title: 'Ritmik Eşlik Videosu',
+				title: __( 'Ritmik Eşlik Videosu', 'track-manager' ),
 				type: 'youtube',
-				desc: 'Şarkı için ritmik eşlik videosu:',
+				desc: __( 'Şarkı için ritmik eşlik videosu:', 'track-manager' ),
 				url: '',
 				btn_label: '',
-				archive_url: DEFAULTS.defaultRhythmUrl || '',
-				archive_label: 'Tüm Ritmik Eşlik Videoları'
+				archive_url: '',
+				archive_label: __( 'Tüm Ritmik Eşlik Videoları', 'track-manager' )
 			},
 			{
+				preset: 'piano',
 				icon: '🎹',
-				title: 'Piyano Notaları',
+				title: __( 'Piyano Notaları', 'track-manager' ),
 				type: 'image',
-				desc: 'Piyano eşlik partisyonu (A4):',
+				desc: __( 'Piyano eşlik partisyonu (A4):', 'track-manager' ),
 				url: '',
-				btn_label: 'Şarkı Notasını Aç',
-				archive_url: DEFAULTS.defaultPianoUrl || '',
-				archive_label: 'Tüm Piyano Notaları'
+				btn_label: __( 'Şarkı Notasını Aç', 'track-manager' ),
+				archive_url: '',
+				archive_label: __( 'Tüm Piyano Notaları', 'track-manager' )
 			},
 			{
+				preset: 'melodica',
 				icon: '🎼',
-				title: 'Melodika / Flüt Notaları',
+				title: __( 'Melodika / Flüt Notaları', 'track-manager' ),
 				type: 'image',
-				desc: 'Melodika ve flüt için kolay nota yazımı (A4):',
+				desc: __( 'Melodika ve flüt için kolay nota yazımı (A4):', 'track-manager' ),
 				url: '',
-				btn_label: 'Melodika Notasını Aç',
-				archive_url: DEFAULTS.defaultMelodicaUrl || '',
-				archive_label: 'Tüm Melodika & Flüt Notaları'
+				btn_label: __( 'Melodika Notasını Aç', 'track-manager' ),
+				archive_url: '',
+				archive_label: __( 'Tüm Melodika & Flüt Notaları', 'track-manager' )
 			},
 			{
+				preset: 'karaoke',
 				icon: '🎤',
-				title: 'Sözsüz Altyapı',
+				title: __( 'Sözsüz Altyapı', 'track-manager' ),
 				type: 'audio',
-				desc: 'Sınıf koroları için sözsüz altyapı kaydı:',
+				desc: __( 'Sınıf koroları için sözsüz altyapı kaydı:', 'track-manager' ),
 				url: '',
-				btn_label: 'Altyapıyı Aç / İndir',
-				archive_url: DEFAULTS.defaultKaraokeUrl || '',
-				archive_label: 'Tüm Karaoke Altyapıları'
+				btn_label: __( 'Altyapıyı Aç / İndir', 'track-manager' ),
+				archive_url: '',
+				archive_label: __( 'Tüm Karaoke Altyapıları', 'track-manager' )
 			}
 		];
+	}
+
+	function archiveDefault( preset ) {
+		return preset ? DEFAULTS[ 'default' + preset.charAt( 0 ).toUpperCase() + preset.slice( 1 ) + 'Url' ] : '';
 	}
 
 	function MediaField( props ) {
@@ -109,7 +118,7 @@
 									variant: 'secondary',
 									onClick: obj.open
 								},
-								props.buttonLabel || 'Dosya Seç'
+								props.buttonLabel || __( 'Dosya Seç', 'track-manager' )
 							);
 						}
 					} )
@@ -125,6 +134,10 @@
 			var modeState = useState( 'edit' );
 			var mode = modeState[ 0 ];
 			var setMode = modeState[ 1 ];
+
+			var metaHook = useEntityProp( 'postType', 'tm_track', 'meta' );
+			var meta = metaHook[ 0 ] || {};
+			var setMeta = metaHook[ 1 ];
 
 			var editorInfo = useSelect( function ( select ) {
 				var editor = select( 'core/editor' );
@@ -147,9 +160,9 @@
 						null,
 						el(
 							PanelBody,
-							{ title: 'Şarkı Kartı Ayarları', initialOpen: true },
+							{ title: __( 'Şarkı Kartı Ayarları', 'track-manager' ), initialOpen: true },
 							el( TextControl, {
-								label: 'Şarkı ID',
+								label: __( 'Şarkı ID', 'track-manager' ),
 								type: 'number',
 								value: attributes.trackId || 0,
 								onChange: function ( val ) {
@@ -157,8 +170,8 @@
 								}
 							} ),
 							el( ToggleControl, {
-								label: 'Görüş Formunu Göster',
-								checked: !! attributes.showFeedback,
+								label: __( 'Görüş Formunu Göster', 'track-manager' ),
+								checked: attributes.showFeedback === undefined ? !! DEFAULTS.showFeedback : attributes.showFeedback,
 								onChange: function ( val ) {
 									setAttributes( { showFeedback: val } );
 								}
@@ -172,9 +185,6 @@
 				);
 			}
 
-			var metaHook = useEntityProp( 'postType', 'tm_track', 'meta' );
-			var meta = metaHook[ 0 ] || {};
-			var setMeta = metaHook[ 1 ];
 
 			function updateMeta( key, value ) {
 				var next = Object.assign( {}, meta );
@@ -182,52 +192,6 @@
 				setMeta( next );
 			}
 
-			// Initialize default slots on first load if empty
-			useEffect( function () {
-				var patch = {};
-				var changed = false;
-
-				if ( ! meta._tm_hero_bg && DEFAULTS.defaultHeroBg ) {
-					patch._tm_hero_bg = DEFAULTS.defaultHeroBg;
-					changed = true;
-				}
-				if ( ! Array.isArray( meta._tm_videos ) || meta._tm_videos.length === 0 ) {
-					patch._tm_videos = DEFAULT_VIDEOS;
-					changed = true;
-				}
-				if ( ! Array.isArray( meta._tm_materials ) || meta._tm_materials.length === 0 ) {
-					patch._tm_materials = buildDefaultMaterials();
-					changed = true;
-				}
-				if ( ! meta._tm_materials_title && DEFAULTS.defaultMaterialsTitle ) {
-					patch._tm_materials_title = DEFAULTS.defaultMaterialsTitle;
-					changed = true;
-				}
-				if ( ! meta._tm_book_title ) {
-					patch._tm_book_title = 'Hikaye kitabı';
-					changed = true;
-				}
-				if ( ! meta._tm_book_desc ) {
-					patch._tm_book_desc = 'Bu şarkının hikaye kitabını iki sayfa yan yana olacak şekilde inceleyebilir, PDF olarak indirebilir veya edinebilirsiniz.';
-					changed = true;
-				}
-				if ( ! meta._tm_book_all && DEFAULTS.defaultBooksAllUrl ) {
-					patch._tm_book_all = DEFAULTS.defaultBooksAllUrl;
-					changed = true;
-				}
-				if ( ! meta._tm_game_title ) {
-					patch._tm_game_title = 'Etkileşimli Oyun';
-					changed = true;
-				}
-				if ( ! meta._tm_game_all && DEFAULTS.defaultGamesAllUrl ) {
-					patch._tm_game_all = DEFAULTS.defaultGamesAllUrl;
-					changed = true;
-				}
-
-				if ( changed ) {
-					setMeta( Object.assign( {}, meta, patch ) );
-				}
-			}, [] );
 
 			var videos = Array.isArray( meta._tm_videos ) && meta._tm_videos.length > 0 ? meta._tm_videos : DEFAULT_VIDEOS;
 			var materials = Array.isArray( meta._tm_materials ) && meta._tm_materials.length > 0 ? meta._tm_materials : buildDefaultMaterials();
@@ -276,10 +240,10 @@
 					null,
 					el(
 						PanelBody,
-						{ title: 'Sayfa Görünüm Ayarları', initialOpen: true },
+						{ title: __( 'Sayfa Görünüm Ayarları', 'track-manager' ), initialOpen: true },
 						el( ToggleControl, {
-							label: 'Görüş Bildirim Formunu Göster',
-							checked: !! attributes.showFeedback,
+							label: __( 'Görüş Bildirim Formunu Göster', 'track-manager' ),
+							checked: attributes.showFeedback === undefined ? !! DEFAULTS.showFeedback : attributes.showFeedback,
 							onChange: function ( val ) {
 								setAttributes( { showFeedback: val } );
 							}
@@ -296,7 +260,7 @@
 							'div',
 							{ className: 'tm-editor-badge' },
 							el( 'span', null, '🎵' ),
-							el( 'span', null, 'Şarkı Sayfası Şablonu' )
+							el( 'span', null, __( 'Şarkı Sayfası Şablonu', 'track-manager' ) )
 						),
 						el(
 							'div',
@@ -307,7 +271,7 @@
 									variant: mode === 'edit' ? 'primary' : 'secondary',
 									onClick: function () { setMode( 'edit' ); }
 								},
-								'✏️ Alanları Düzenle'
+								__( '✏️ Alanları Düzenle', 'track-manager' )
 							),
 							el(
 								Button,
@@ -315,7 +279,7 @@
 									variant: mode === 'preview' ? 'primary' : 'secondary',
 									onClick: function () { setMode( 'preview' ); }
 								},
-								'👁️ Canlı Önizleme'
+								__( '👁️ Canlı Önizleme', 'track-manager' )
 							)
 						)
 					),
@@ -333,15 +297,15 @@
 							el(
 								'div',
 								{ className: 'tm-editor-card' },
-								el( 'h3', { className: 'tm-editor-card-title' }, '1. Kapak Kartı, Ses Dosyası & Künye' ),
-								el( 'p', { className: 'tm-editor-help' }, 'Şarkı adını en üstteki Başlık alanına, kare kapak görselini sağdaki "Öne Çıkan Görsel" alanına, #etiketleri sağdaki "Müzik Etiketleri" kutusuna girin.' ),
+								el( 'h3', { className: 'tm-editor-card-title' }, __( '1. Kapak Kartı, Ses Dosyası & Künye', 'track-manager' ) ),
+								el( 'p', { className: 'tm-editor-help' }, __( 'Şarkı adını en üstteki Başlık alanına, kare kapak görselini sağdaki "Öne Çıkan Görsel" alanına, #etiketleri sağdaki "Müzik Etiketleri" kutusuna girin.', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-grid-3' },
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Üst Başlık Arka Plan Rengi' ),
+										el( 'label', null, __( 'Üst Başlık Arka Plan Rengi', 'track-manager' ) ),
 										el(
 											'div',
 											{ className: 'tm-ed-color-row' },
@@ -351,21 +315,23 @@
 												value: meta._tm_hero_bg || DEFAULTS.defaultHeroBg || '#b9b74a',
 												onChange: function ( e ) { updateMeta( '_tm_hero_bg', e.target.value ); }
 											} ),
-											el( 'span', null, meta._tm_hero_bg || DEFAULTS.defaultHeroBg || '#b9b74a' )
+											meta._tm_hero_bg
+												? el( Button, { variant: 'link', onClick: function () { updateMeta( '_tm_hero_bg', '' ); } }, __( 'Varsayılana dön', 'track-manager' ) )
+												: el( 'span', null, __( 'Genel ayar', 'track-manager' ) )
 										)
 									),
 									el( MediaField, {
-										label: 'Şarkı Ses Dosyası (MP3)',
+										label: __( 'Şarkı Ses Dosyası (MP3)', 'track-manager' ),
 										value: meta._tm_audio_url,
 										allowedTypes: [ 'audio' ],
-										buttonLabel: 'MP3 Seç',
+										buttonLabel: __( 'MP3 Seç', 'track-manager' ),
 										placeholder: 'https://.../sarki.mp3',
 										onChange: function ( val ) { updateMeta( '_tm_audio_url', val ); }
 									} ),
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Şarkı Süresi (Albüm listesi için)' ),
+										el( 'label', null, __( 'Şarkı Süresi (Albüm listesi için)', 'track-manager' ) ),
 										el( TextControl, {
 											value: meta._tm_duration || '',
 											placeholder: '02:45',
@@ -376,18 +342,18 @@
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Şarkı Hikayesi / Kısa Açıklama (Kapak görselinin altında görünür)' ),
+									el( 'label', null, __( 'Şarkı Hikayesi / Kısa Açıklama (Kapak görselinin altında görünür)', 'track-manager' ) ),
 									el( TextareaControl, {
 										rows: 3,
 										value: meta._tm_subtitle || '',
-										placeholder: "Örn: Uçurtma şarkısı, Şubadap'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır...",
+										placeholder: __( "Örn: Uçurtma şarkısı, Şubadap'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır...", 'track-manager' ),
 										onChange: function ( val ) { updateMeta( '_tm_subtitle', val ); }
 									} )
 								),
 								editorInfo.albums.length > 0 && el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Bağlı Olduğu Albümler (Tıklayarak seçin)' ),
+									el( 'label', null, __( 'Bağlı Olduğu Albümler (Tıklayarak seçin)', 'track-manager' ) ),
 									el(
 										'div',
 										{ className: 'tm-ed-chip-list' },
@@ -409,7 +375,7 @@
 								editorInfo.tours.length > 0 && el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Yer Aldığı Turneler (Tıklayarak seçin)' ),
+									el( 'label', null, __( 'Yer Aldığı Turneler (Tıklayarak seçin)', 'track-manager' ) ),
 									el(
 										'div',
 										{ className: 'tm-ed-chip-list' },
@@ -434,7 +400,7 @@
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Spotify Linki (Opsiyonel)' ),
+										el( 'label', null, __( 'Spotify Linki (Opsiyonel)', 'track-manager' ) ),
 										el( TextControl, {
 											value: streaming.spotify || '',
 											placeholder: 'https://open.spotify.com/...',
@@ -444,7 +410,7 @@
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'YouTube Music Linki (Opsiyonel)' ),
+										el( 'label', null, __( 'YouTube Music Linki (Opsiyonel)', 'track-manager' ) ),
 										el( TextControl, {
 											value: streaming.youtube || '',
 											placeholder: 'https://music.youtube.com/...',
@@ -454,7 +420,7 @@
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Bandcamp Linki (Opsiyonel)' ),
+										el( 'label', null, __( 'Bandcamp Linki (Opsiyonel)', 'track-manager' ) ),
 										el( TextControl, {
 											value: streaming.bandcamp || '',
 											placeholder: 'https://...bandcamp.com/...',
@@ -468,15 +434,15 @@
 							el(
 								'div',
 								{ className: 'tm-editor-card' },
-								el( 'h3', { className: 'tm-editor-card-title' }, '2. Şarkı Sözleri & Akorlar' ),
-								el( 'p', { className: 'tm-editor-help' }, 'Akorlu metinde kelimenin başına köşeli parantezle akor yazın: [C]Uç uç uçurtma. Düz sözler alanını boş bırakırsanız akorlar otomatik temizlenerek oluşturulur.' ),
+								el( 'h3', { className: 'tm-editor-card-title' }, __( '2. Şarkı Sözleri & Akorlar', 'track-manager' ) ),
+								el( 'p', { className: 'tm-editor-help' }, __( 'Akorlu metinde kelimenin başına köşeli parantezle akor yazın: [C]Uç uç uçurtma. Düz sözler alanını boş bırakırsanız akorlar otomatik temizlenerek oluşturulur.', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-grid-2' },
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Söz + Akor (ChordPro Formatı)' ),
+										el( 'label', null, __( 'Söz + Akor (ChordPro Formatı)', 'track-manager' ) ),
 										el( TextareaControl, {
 											rows: 11,
 											style: { fontFamily: 'monospace' },
@@ -488,11 +454,11 @@
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Düz Şarkı Sözleri (Opsiyonel)' ),
+										el( 'label', null, __( 'Düz Şarkı Sözleri (Opsiyonel)', 'track-manager' ) ),
 										el( TextareaControl, {
 											rows: 11,
 											value: meta._tm_plain_lyrics || '',
-											placeholder: 'Uç uç uçurtma\nUçur beni uçurtma\nGel bakalım renkli dünyaya',
+											placeholder: __( 'Uç uç uçurtma\nUçur beni uçurtma\nGel bakalım renkli dünyaya', 'track-manager' ),
 											onChange: function ( val ) { updateMeta( '_tm_plain_lyrics', val ); }
 										} )
 									)
@@ -503,8 +469,8 @@
 							el(
 								'div',
 								{ className: 'tm-editor-card is-white' },
-								el( 'h3', { className: 'tm-editor-card-title' }, '3. Videolar (Video Klip, Konser Kaydı, Karaoke, Piyano Çalım)' ),
-								el( 'p', { className: 'tm-editor-help' }, "Sadece YouTube bağlantısını veya 11 haneli video ID'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir." ),
+								el( 'h3', { className: 'tm-editor-card-title' }, __( '3. Videolar (Video Klip, Konser Kaydı, Karaoke, Piyano Çalım)', 'track-manager' ) ),
+								el( 'p', { className: 'tm-editor-help' }, __( "Sadece YouTube bağlantısını veya 11 haneli video ID'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir.", 'track-manager' ) ),
 								videos.map( function ( vid, idx ) {
 									return el(
 										'div',
@@ -515,7 +481,7 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, 'Sekme Adı' ),
+												el( 'label', null, __( 'Sekme Adı', 'track-manager' ) ),
 												el( TextControl, {
 													value: vid.label || '',
 													onChange: function ( val ) { updateVideo( idx, 'label', val ); }
@@ -524,10 +490,10 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, 'YouTube Video URL veya ID' ),
+												el( 'label', null, __( 'YouTube Video URL veya ID', 'track-manager' ) ),
 												el( TextControl, {
 													value: vid.youtube_id || '',
-													placeholder: 'p4JRXqkh2dc veya https://youtu.be/...',
+													placeholder: __( 'p4JRXqkh2dc veya https://youtu.be/...', 'track-manager' ),
 													onChange: function ( val ) { updateVideo( idx, 'youtube_id', val ); }
 												} )
 											)
@@ -539,10 +505,10 @@
 									{
 										variant: 'secondary',
 										onClick: function () {
-											updateMeta( '_tm_videos', videos.concat( [ { label: 'Yeni Video', youtube_id: '' } ] ) );
+											updateMeta( '_tm_videos', videos.concat( [ { label: __( 'Yeni Video', 'track-manager' ), youtube_id: '' } ] ) );
 										}
 									},
-									'+ Ekstra Video Sekmesi Ekle'
+									__( '+ Ekstra Video Sekmesi Ekle', 'track-manager' )
 								)
 							),
 
@@ -550,24 +516,25 @@
 							el(
 								'div',
 								{ className: 'tm-editor-card is-peach' },
-								el( 'h3', { className: 'tm-editor-card-title' }, '4. Hikaye Kitabı (Opsiyonel)' ),
-								el( 'p', { className: 'tm-editor-help' }, 'Canva Embed URL veya PDF dosyası girildiğinde hikaye kitabı bölümü sayfada görünür.' ),
+								el( 'h3', { className: 'tm-editor-card-title' }, __( '4. Hikaye Kitabı (Opsiyonel)', 'track-manager' ) ),
+								el( 'p', { className: 'tm-editor-help' }, __( 'Canva Embed URL veya PDF dosyası girildiğinde hikaye kitabı bölümü sayfada görünür.', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-grid-2' },
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Bölüm Başlığı' ),
+										el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
 										el( TextControl, {
-											value: meta._tm_book_title || 'Hikaye kitabı',
+											value: meta._tm_book_title || '',
+											placeholder: __( 'Hikaye kitabı', 'track-manager' ),
 											onChange: function ( val ) { updateMeta( '_tm_book_title', val ); }
 										} )
 									),
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Canva / Flipbook Embed URL' ),
+										el( 'label', null, __( 'Canva / Flipbook Embed URL', 'track-manager' ) ),
 										el( TextControl, {
 											value: meta._tm_book_embed || '',
 											placeholder: 'https://www.canva.com/design/.../view?embed',
@@ -578,10 +545,11 @@
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Açıklama Metni' ),
+									el( 'label', null, __( 'Açıklama Metni', 'track-manager' ) ),
 									el( TextareaControl, {
 										rows: 2,
 										value: meta._tm_book_desc || '',
+										placeholder: DEFAULTS.defaultBookDesc,
 										onChange: function ( val ) { updateMeta( '_tm_book_desc', val ); }
 									} )
 								),
@@ -589,16 +557,16 @@
 									'div',
 									{ className: 'tm-ed-grid-3' },
 									el( MediaField, {
-										label: 'İndir (PDF) URL',
+										label: __( 'İndir (PDF) URL', 'track-manager' ),
 										value: meta._tm_book_pdf,
 										allowedTypes: [ 'application/pdf' ],
-										buttonLabel: 'PDF Seç',
+										buttonLabel: __( 'PDF Seç', 'track-manager' ),
 										onChange: function ( val ) { updateMeta( '_tm_book_pdf', val ); }
 									} ),
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Kitabı Satın Al / Edin URL' ),
+										el( 'label', null, __( 'Kitabı Satın Al / Edin URL', 'track-manager' ) ),
 										el( TextControl, {
 											value: meta._tm_book_buy || '',
 											placeholder: 'https://...',
@@ -608,10 +576,10 @@
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Tüm Kitaplar URL' ),
+										el( 'label', null, __( 'Tüm Kitaplar URL', 'track-manager' ) ),
 										el( TextControl, {
 											value: meta._tm_book_all || '',
-											placeholder: 'https://subadapcocuk.org/tumkitaplar',
+											placeholder: DEFAULTS.defaultBooksAllUrl || 'https://...',
 											onChange: function ( val ) { updateMeta( '_tm_book_all', val ); }
 										} )
 									)
@@ -622,14 +590,15 @@
 							el(
 								'div',
 								{ className: 'tm-editor-card' },
-								el( 'h3', { className: 'tm-editor-card-title' }, '5. Öğretmenler İçin (Notalar, Etkinlikler, Altyapılar)' ),
-								el( 'p', { className: 'tm-editor-help' }, 'Sadece elinizde mevcut olan materyallerin dosyasını seçin veya YouTube bağlantısını girin. Dosyası boş bırakılan çekmeceler ön yüzde gizlenir.' ),
+								el( 'h3', { className: 'tm-editor-card-title' }, __( '5. Öğretmenler İçin (Notalar, Etkinlikler, Altyapılar)', 'track-manager' ) ),
+								el( 'p', { className: 'tm-editor-help' }, __( 'Sadece elinizde mevcut olan materyallerin dosyasını seçin veya YouTube bağlantısını girin. Dosyası boş bırakılan çekmeceler ön yüzde gizlenir.', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-field' },
-									el( 'label', null, 'Bölüm Başlığı' ),
+									el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
 									el( TextControl, {
-										value: meta._tm_materials_title || 'Öğretmenler İçin',
+										value: meta._tm_materials_title || '',
+											placeholder: DEFAULTS.defaultMaterialsTitle,
 										onChange: function ( val ) { updateMeta( '_tm_materials_title', val ); }
 									} )
 								),
@@ -640,7 +609,7 @@
 										el(
 											'div',
 											{ className: 'tm-ed-subbox-head' },
-											el( 'span', null, ( mat.icon || '📄' ) + ' ' + ( mat.title || 'Materyal #' + ( idx + 1 ) ) ),
+											el( 'span', null, ( mat.icon || '📄' ) + ' ' + ( mat.title || __( 'Materyal #', 'track-manager' ) + ( idx + 1 ) ) ),
 											materials.length > 1 && el(
 												Button,
 												{
@@ -650,7 +619,7 @@
 														updateMeta( '_tm_materials', materials.filter( function ( _, i ) { return i !== idx; } ) );
 													}
 												},
-												'Kaldır'
+												__( 'Kaldır', 'track-manager' )
 											)
 										),
 										el(
@@ -659,7 +628,7 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, 'Çekmece Başlığı' ),
+												el( 'label', null, __( 'Çekmece Başlığı', 'track-manager' ) ),
 												el( TextControl, {
 													value: mat.title || '',
 													onChange: function ( val ) { updateMaterial( idx, 'title', val ); }
@@ -668,23 +637,23 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, 'İçerik Türü' ),
+												el( 'label', null, __( 'İçerik Türü', 'track-manager' ) ),
 												el( SelectControl, {
 													value: mat.type || 'pdf',
 													options: [
-														{ label: 'PDF Görüntüleyici (A4)', value: 'pdf' },
-														{ label: 'Nota Görseli (A4 JPG/PNG)', value: 'image' },
-														{ label: 'YouTube Videosu', value: 'youtube' },
-														{ label: 'Ses / Altyapı (MP3)', value: 'audio' }
+														{ label: __( 'PDF Görüntüleyici (A4)', 'track-manager' ), value: 'pdf' },
+														{ label: __( 'Nota Görseli (A4 JPG/PNG)', 'track-manager' ), value: 'image' },
+														{ label: __( 'YouTube Videosu', 'track-manager' ), value: 'youtube' },
+														{ label: __( 'Ses / Altyapı (MP3)', 'track-manager' ), value: 'audio' }
 													],
 													onChange: function ( val ) { updateMaterial( idx, 'type', val ); }
 												} )
 											),
 											el( MediaField, {
-												label: mat.type === 'youtube' ? 'YouTube URL veya ID' : 'Dosya URL',
+												label: mat.type === 'youtube' ? __( 'YouTube URL veya ID', 'track-manager' ) : __( 'Dosya URL', 'track-manager' ),
 												value: mat.url,
-												buttonLabel: 'Dosya Seç',
-												placeholder: mat.type === 'youtube' ? 'YouTube ID veya link' : 'https://...',
+												buttonLabel: __( 'Dosya Seç', 'track-manager' ),
+												placeholder: mat.type === 'youtube' ? __( 'YouTube ID veya link', 'track-manager' ) : 'https://...',
 												onChange: function ( val ) { updateMaterial( idx, 'url', val ); }
 											} )
 										),
@@ -694,7 +663,7 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, 'Kısa Açıklama' ),
+												el( 'label', null, __( 'Kısa Açıklama', 'track-manager' ) ),
 												el( TextControl, {
 													value: mat.desc || '',
 													onChange: function ( val ) { updateMaterial( idx, 'desc', val ); }
@@ -703,7 +672,7 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, 'Ana Buton Metni' ),
+												el( 'label', null, __( 'Ana Buton Metni', 'track-manager' ) ),
 												el( TextControl, {
 													value: mat.btn_label || '',
 													onChange: function ( val ) { updateMaterial( idx, 'btn_label', val ); }
@@ -712,10 +681,10 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, 'Arşiv Linki (Tüm Notalar vb.)' ),
+												el( 'label', null, __( 'Arşiv Linki (Tüm Notalar vb.)', 'track-manager' ) ),
 												el( TextControl, {
 													value: mat.archive_url || '',
-													placeholder: 'https://...',
+													placeholder: archiveDefault( mat.preset ) || 'https://...',
 													onChange: function ( val ) { updateMaterial( idx, 'archive_url', val ); }
 												} )
 											)
@@ -729,17 +698,17 @@
 										onClick: function () {
 											updateMeta( '_tm_materials', materials.concat( [ {
 												icon: '📎',
-												title: 'Ek Materyal',
+												title: __( 'Ek Materyal', 'track-manager' ),
 												type: 'pdf',
 												desc: '',
 												url: '',
-												btn_label: 'Aç / İndir',
+												btn_label: __( 'Aç / İndir', 'track-manager' ),
 												archive_url: '',
 												archive_label: ''
 											} ] ) );
 										}
 									},
-									'+ Ekstra Materyal Çekmecesi Ekle'
+									__( '+ Ekstra Materyal Çekmecesi Ekle', 'track-manager' )
 								)
 							),
 
@@ -747,23 +716,24 @@
 							el(
 								'div',
 								{ className: 'tm-editor-card is-white', style: { marginBottom: 0 } },
-								el( 'h3', { className: 'tm-editor-card-title' }, '6. Etkileşimli Oyun (Opsiyonel)' ),
+								el( 'h3', { className: 'tm-editor-card-title' }, __( '6. Etkileşimli Oyun (Opsiyonel)', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-grid-3' },
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Bölüm Başlığı' ),
+										el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
 										el( TextControl, {
-											value: meta._tm_game_title || 'Etkileşimli Oyun',
+											value: meta._tm_game_title || '',
+											placeholder: __( 'Etkileşimli Oyun', 'track-manager' ),
 											onChange: function ( val ) { updateMeta( '_tm_game_title', val ); }
 										} )
 									),
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Oyun Iframe URL' ),
+										el( 'label', null, __( 'Oyun Iframe URL', 'track-manager' ) ),
 										el( TextControl, {
 											value: meta._tm_game_embed || '',
 											placeholder: 'https://subadapcocuk.org/yasam-agaci-oyunu/',
@@ -773,10 +743,10 @@
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, 'Tüm Oyunlar Linki' ),
+										el( 'label', null, __( 'Tüm Oyunlar Linki', 'track-manager' ) ),
 										el( TextControl, {
 											value: meta._tm_game_all || '',
-											placeholder: 'https://subadapcocuk.org/tumoyunlar',
+											placeholder: DEFAULTS.defaultGamesAllUrl || 'https://...',
 											onChange: function ( val ) { updateMeta( '_tm_game_all', val ); }
 										} )
 									)

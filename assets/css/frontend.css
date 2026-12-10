@@ -264,6 +264,11 @@
 }
 .sb-chord-pane { display: none; }
 .sb-chord-pane.active { display: block; }
+.sb-lyrics-box.sb-chords-box { white-space: normal; font-size: 14px; }
+.ac-joined { display: inline-block; white-space: nowrap; }
+.ac-joined .ac-group { margin-right: 0; }
+.ac-joined .ac-chord { margin-right: 1px; }
+.tm-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .ac-group { display: inline-block; position: relative; margin-right: 1px; }
 .ac-chord {

@@ -63,6 +63,7 @@ final readonly class PostMeta {
 							],
 						],
 					],
+					'sanitize_callback' => [ Sanitizer::class, 'videos' ],
 					'auth_callback' => $auth_callback,
 				]
 			);
@@ -89,6 +90,7 @@ final readonly class PostMeta {
 							],
 						],
 					],
+					'sanitize_callback' => [ Sanitizer::class, 'streaming' ],
 					'auth_callback' => $auth_callback,
 				]
 			);
@@ -186,6 +188,7 @@ final readonly class PostMeta {
 						'items' => [ 'type' => 'integer' ],
 					],
 				],
+				'sanitize_callback' => [ Sanitizer::class, 'ids' ],
 				'auth_callback' => $auth_callback,
 			]
 		);
@@ -203,6 +206,7 @@ final readonly class PostMeta {
 						'items' => [ 'type' => 'integer' ],
 					],
 				],
+				'sanitize_callback' => [ Sanitizer::class, 'ids' ],
 				'auth_callback' => $auth_callback,
 			]
 		);
@@ -285,6 +289,7 @@ final readonly class PostMeta {
 						'items' => [
 							'type'       => 'object',
 							'properties' => [
+								'preset'        => [ 'type' => 'string' ],
 								'icon'          => [ 'type' => 'string' ],
 								'title'         => [ 'type' => 'string' ],
 								'type'          => [ 'type' => 'string' ],
@@ -297,6 +302,7 @@ final readonly class PostMeta {
 						],
 					],
 				],
+				'sanitize_callback' => [ Sanitizer::class, 'materials' ],
 				'auth_callback' => $auth_callback,
 			]
 		);
@@ -402,6 +408,7 @@ final readonly class PostMeta {
 						],
 					],
 				],
+				'sanitize_callback' => [ Sanitizer::class, 'tour_stops' ],
 				'auth_callback' => $auth_callback,
 			]
 		);

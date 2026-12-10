@@ -1,0 +1,98 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "en_US"
+   },
+   "+ Yeni Konser Durağı Ekle": [
+    "+ Add Tour Stop"
+   ],
+   "1. Turne Genel Bilgileri": [
+    "1. Tour Details"
+   ],
+   "15 Mayıs 2027, 14:00": [
+    "15 May 2027, 14:00"
+   ],
+   "2. Konser Durakları Takvimi": [
+    "2. Concert Stops"
+   ],
+   "3. Turne Videosu & Otomatik Repertuvar": [
+    "3. Tour Video & Automatic Setlist"
+   ],
+   "Bilet / Etkinlik Linki": [
+    "Ticket / Event Link"
+   ],
+   "Genel ayar": [
+    "Global setting"
+   ],
+   "Kaldır": [
+    "Remove"
+   ],
+   "Konser": [
+    "Concert"
+   ],
+   "Mekan": [
+    "Venue"
+   ],
+   "Tarih & Saat": [
+    "Date & Time"
+   ],
+   "Turne Açıklaması": [
+    "Tour Description"
+   ],
+   "Turne Dönemi / Tarih Aralığı": [
+    "Tour Period / Date Range"
+   ],
+   "Turne ID": [
+    "Tour ID"
+   ],
+   "Turne Kartı Ayarları": [
+    "Tour Card Settings"
+   ],
+   "Turne Repertuvarı: Şarkı düzenleme ekranında bu turneyi seçtiğiniz şarkılar sayfada otomatik listelenir. Şarkı sayısı:": [
+    "Tour setlist: tracks that have this tour selected are listed on the page automatically. Number of tracks:"
+   ],
+   "Turne Sayfası Şablonu": [
+    "Tour Page Template"
+   ],
+   "Turne Videosu": [
+    "Tour Video"
+   ],
+   "Turne adını yukarıdaki Başlık alanına, turne afişini ise sağ paneldeki \"Öne Çıkan Görsel\" alanına ekleyin.": [
+    "Enter the tour name in the title field above and the poster in \"Featured image\" in the right panel."
+   ],
+   "Turne hakkında kısa açıklama...": [
+    "A short description of the tour..."
+   ],
+   "Varsayılana dön": [
+    "Reset to default"
+   ],
+   "Video Sekme Adı": [
+    "Video Tab Name"
+   ],
+   "YouTube Video URL veya ID": [
+    "YouTube Video URL or ID"
+   ],
+   "Örn: Bahar 2027 veya 10–25 Mayıs 2027": [
+    "e.g. Spring 2027 or 10–25 May 2027"
+   ],
+   "Üst Başlık Arka Plan Rengi": [
+    "Header Background Colour"
+   ],
+   "İzmir": [
+    "İzmir"
+   ],
+   "Şehir": [
+    "City"
+   ],
+   "✏️ Turne Bilgileri": [
+    "✏️ Tour Details"
+   ],
+   "👁️ Canlı Önizleme": [
+    "👁️ Live Preview"
+   ]
+  }
+ }
+}

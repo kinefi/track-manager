@@ -1,0 +1,80 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "en_US"
+   },
+   "Albüm Hakkında Kısa Yazı (Opsiyonel)": [
+    "About the Album (Optional)"
+   ],
+   "Albüm ID": [
+    "Album ID"
+   ],
+   "Albüm Kartı Ayarları": [
+    "Album Card Settings"
+   ],
+   "Albüm Sayfası Şablonu": [
+    "Album Page Template"
+   ],
+   "Albüm Temel Bilgileri": [
+    "Album Basics"
+   ],
+   "Albüm adını yukarıdaki Başlık alanına, albüm kapağını ise sağ paneldeki \"Öne Çıkan Görsel\" alanına ekleyin.": [
+    "Enter the album name in the title field above and the cover in \"Featured image\" in the right panel."
+   ],
+   "Albüme Bağlı Şarkılar": [
+    "Linked Tracks"
+   ],
+   "Albümün hikayesi veya kısa tanıtım metni...": [
+    "The album's story or a short introduction..."
+   ],
+   "Bandcamp Linki (Opsiyonel)": [
+    "Bandcamp Link (Optional)"
+   ],
+   "Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir.": [
+    "This list is automatic: select this album while editing a track and the track appears here."
+   ],
+   "Genel ayar": [
+    "Global setting"
+   ],
+   "Henüz bu albüme bağlanmış bir şarkı yok.": [
+    "No tracks are linked to this album yet."
+   ],
+   "Spotify Albüm Linki (Opsiyonel)": [
+    "Spotify Album Link (Optional)"
+   ],
+   "Varsayılana dön": [
+    "Reset to default"
+   ],
+   "Yapım / Etiket (Opsiyonel)": [
+    "Production / Label (Optional)"
+   ],
+   "YouTube Music Linki (Opsiyonel)": [
+    "YouTube Music Link (Optional)"
+   ],
+   "Çıkış Yılı": [
+    "Release Year"
+   ],
+   "Örn: 2017": [
+    "e.g. 2017"
+   ],
+   "Örn: Bağımsız": [
+    "e.g. Independent"
+   ],
+   "Üst Başlık Arka Plan Rengi": [
+    "Header Background Colour"
+   ],
+   "Şarkı": [
+    "Song"
+   ],
+   "✏️ Albüm Bilgileri": [
+    "✏️ Album Details"
+   ],
+   "👁️ Canlı Önizleme": [
+    "👁️ Live Preview"
+   ]
+  }
+ }
+}
