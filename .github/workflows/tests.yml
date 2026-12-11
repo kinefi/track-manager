@@ -53,7 +53,7 @@ jobs:
           done
 
       - name: Run front-end tests
-        run: node tests/frontend.test.js && node tests/chords.test.js
+        run: node tests/frontend.test.js && node tests/chords.test.js && node tests/catalog.test.js
 
   i18n:
     name: Translation template is up to date

@@ -12,7 +12,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANG = os.path.join(ROOT, 'languages')
-BLOCKS = ('track-card', 'album-card', 'tour-card')
+BLOCKS = ('track-card', 'album-card', 'tour-card', 'catalog')
 
 
 def unquote(s):

@@ -49,7 +49,11 @@ function get_post_stati() { return array( 'publish' => 'publish', 'draft' => 'dr
 function get_posts( $args = array() ) {
 	$types = (array) ( $args['post_type'] ?? 'post' );
 	$posts = array_filter( $GLOBALS['wp']['posts'], static fn( $p ) => in_array( $p['post_type'], $types, true ) );
-	return 'ids' === ( $args['fields'] ?? '' ) ? array_keys( $posts ) : array();
+	if ( 'ids' === ( $args['fields'] ?? '' ) ) {
+		return array_keys( $posts );
+	}
+	$posts = array_filter( $posts, static fn( $p ) => ( $args['post_status'] ?? 'publish' ) === ( $p['post_status'] ?? '' ) && empty( $p['post_password'] ) );
+	return array_map( static fn( $id ) => (object) array( 'ID' => $id ), array_keys( $posts ) );
 }
 function get_post_type( $id ) { return $GLOBALS['wp']['posts'][ $id ]['post_type'] ?? false; }
 function get_post_status( $id ) { return $GLOBALS['wp']['posts'][ $id ]['post_status'] ?? false; }
@@ -94,6 +98,10 @@ function get_permalink( $id ) { return "https://example.org/?p=$id"; }
 function get_term_link( $t ) { return 'https://example.org/etiket/'; }
 function term_exists( $name ) { return in_array( $name, $GLOBALS['wp']['terms'] ?? array(), true ); }
 function wp_insert_term( $name ) { $GLOBALS['wp']['terms'][] = $name; }
+function sanitize_key( $k ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) ); }
+function wp_is_serving_rest_request() { return $GLOBALS['wp']['rest'] ?? false; }
+function current_user_can( $cap ) { return in_array( $cap, $GLOBALS['wp']['can'] ?? array(), true ); }
+class WP_Error { public function __construct( public string $code = '', public string $message = '', public array $data = array() ) {} }
 
 require dirname( __DIR__ ) . '/track-manager.php';
 
