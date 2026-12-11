@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] - 2026-12-11
+
+### Added
+- **Song Catalogue** block: card and list views, material icons (MP3, chords, book, sheet music, game), instant search in titles and lyrics (works without Turkish characters), one-click topic filter, and sorting by album release year or alphabetically.
+- When **Settings → All Songs URL** points to a page with the catalogue, the hashtags on song pages open it filtered.
+
 ## [1.5.0] - 2026-12-11
 
 ### Upgrading

@@ -15,6 +15,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 - **Interactive Embeds**: Built-in responsive containers for interactive storybooks (Canva, etc.) and web games/apps.
 - **Safe Feedback Inbox**: Messages are stored under Track Manager → Görüşler and e-mailed to the site admin, with spam protection.
 - **Song page details**: section colours tinted from the main colour, topic hashtags, illustrator credit, narration video, per-section show/hide, editable section headings, and sharing via WhatsApp, Telegram, Signal or copied link.
+- **Song catalogue block**: card/list views, material icons, search in titles and lyrics, topic filter, sorting by year or title.
 - **Plain page template**: song, album and tour pages without theme title, author or date (can be switched off).
 - **Turkish and English** interface.
 - **Print-Ready**: Dedicated `@media print` stylesheet for printing lyrics, chords, and sheet music cleanly.
@@ -26,12 +27,13 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Installation
 
-1. Upload `track-manager-1.5.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
+1. Upload `track-manager-1.6.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
 2. Activate **Track Manager**.
 3. Open **Track Manager → Ayarlar** to configure your default palette, section titles, and archive URLs, then create **Albums**, **Tracks**, or **Tours**.
 
 ## Good to know
 
+- For the catalogue, add the **Song Catalogue** block to a page and enter that page's address under **Settings → All Songs URL**. It lists songs created under Track Manager, not older hand-made posts. A song's year comes from its album.
 - Song pages live under `/sarkilar/…`. Add redirects for older hand-made pages you replace.
 - Sheet music and image fields need the direct file URL (`….jpg`), not a wiki file page.
 - Deleting the plugin keeps your content unless you switch on removal in the settings.
@@ -46,7 +48,7 @@ php tools/extract-strings.php    # refresh languages/track-manager.pot
 python3 tools/build-catalog.py   # rebuild the English files from tools/en_US.py
 ```
 
-To release, update the version and CHANGELOG, then push a `v1.5.0` style tag.
+To release, update the version and CHANGELOG, then push a `v1.6.0` style tag.
 
 ## License
 

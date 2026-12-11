@@ -67,6 +67,10 @@ msgstr "Your name"
 msgid "Adınız Soyadınız"
 msgstr "Your full name"
 
+#: includes/Catalog.php
+msgid "Akor"
+msgstr "Chords"
+
 #: blocks/track-card/index.js
 msgid "Akoru değiştiği hecenin önüne köşeli parantezle yazın: [C]Uç uç uçur[G]tma. Akorları sözlerin üst satırında olan bir metni yapıştırıp aşağıdaki düğmeyle de çevirebilirsiniz."
 msgstr "Put each chord in square brackets before the syllable where it changes: [C]Uç uç uçur[G]tma. You can also paste a text with chords on the line above the words and convert it with the button below."
@@ -151,6 +155,10 @@ msgstr "Edit Album"
 msgid "Albümün hikayesi veya kısa tanıtım metni..."
 msgstr "The album's story or a short introduction..."
 
+#: blocks/catalog/render.php blocks/catalog/index.js
+msgid "Alfabetik"
+msgstr "Alphabetical"
+
 #: blocks/track-card/index.js
 msgid "Altyapıyı Aç / İndir"
 msgstr "Open / Download Backing Track"
@@ -158,6 +166,10 @@ msgstr "Open / Download Backing Track"
 #: blocks/track-card/index.js
 msgid "Ana Buton Metni"
 msgstr "Main Button Text"
+
+#: blocks/catalog/render.php
+msgid "Aramanıza uyan şarkı bulunamadı."
+msgstr "No song matches your search."
 
 #: blocks/track-card/index.js
 msgid "Arşiv Linki (Tüm Notalar vb.)"
@@ -178,6 +190,14 @@ msgstr "Open / Download"
 #: blocks/track-card/index.js
 msgid "Açıklama Metni"
 msgstr "Description"
+
+#: blocks/catalog/index.js
+msgid "Açılış görünümü"
+msgstr "Initial view"
+
+#: blocks/catalog/index.js
+msgid "Açılış sıralaması"
+msgstr "Initial order"
 
 #: blocks/album-card/index.js blocks/track-card/index.js
 msgid "Bandcamp Linki (Opsiyonel)"
@@ -271,6 +291,10 @@ msgstr "Add"
 msgid "Eklenti Silinirken"
 msgstr "When the Plugin is Deleted"
 
+#: blocks/catalog/render.php blocks/catalog/index.js
+msgid "Eskiden yeniye"
+msgstr "Oldest first"
+
 #: includes/PostTypes.php
 msgid "Etiket Ara"
 msgstr "Search Tags"
@@ -302,6 +326,10 @@ msgstr "From"
 #: includes/Assets.php includes/FeedbackHandler.php
 msgid "Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin."
 msgstr "Something went wrong while sending. Please try again."
+
+#: blocks/catalog/render.php
+msgid "Görünüm"
+msgstr "View"
 
 #: includes/AdminMenu.php
 msgid "Görünüm & Renk Paleti"
@@ -347,6 +375,10 @@ msgstr "Thank you for your feedback!"
 msgid "Henüz bu albüme bağlanmış bir şarkı yok."
 msgstr "No tracks are linked to this album yet."
 
+#: blocks/catalog/render.php
+msgid "Henüz yayınlanmış şarkı yok."
+msgstr "No songs published yet."
+
 #: includes/Lists.php blocks/track-card/render.php blocks/track-card/index.js
 msgid "Hikaye kitabı"
 msgstr "Story book"
@@ -367,6 +399,14 @@ msgstr "Close"
 msgid "Karaoke"
 msgstr "Karaoke"
 
+#: blocks/catalog/render.php blocks/catalog/index.js
+msgid "Kart"
+msgstr "Cards"
+
+#: blocks/catalog/index.js
+msgid "Katalog Ayarları"
+msgstr "Catalogue Settings"
+
 #: blocks/track-card/render.php
 msgid "Kitabı Satın Al / Edin"
 msgstr "Buy / Get the Book"
@@ -374,6 +414,10 @@ msgstr "Buy / Get the Book"
 #: blocks/track-card/index.js
 msgid "Kitabı Satın Al / Edin URL"
 msgstr "Buy / Get the Book URL"
+
+#: includes/Catalog.php
+msgid "Kitap"
+msgstr "Book"
 
 #: blocks/tour-card/render.php blocks/tour-card/index.js
 msgid "Konser"
@@ -395,6 +439,10 @@ msgstr "Short Description"
 msgid "Linki kopyala"
 msgstr "Copy link"
 
+#: blocks/catalog/render.php blocks/catalog/index.js
+msgid "Liste"
+msgstr "List"
+
 #: blocks/track-card/index.js
 msgid "Liste kaydedilemedi."
 msgstr "The list could not be saved."
@@ -402,6 +450,10 @@ msgstr "The list could not be saved."
 #: includes/FeedbackHandler.php
 msgid "Lütfen tüm alanları geçerli şekilde doldurun."
 msgstr "Please fill in all fields correctly."
+
+#: includes/Catalog.php
+msgid "MP3"
+msgstr "MP3"
 
 #: blocks/track-card/index.js
 msgid "MP3 Seç"
@@ -439,6 +491,10 @@ msgstr "Music Tag"
 msgid "Müzik Etiketleri"
 msgstr "Music Tags"
 
+#: includes/Catalog.php
+msgid "Nota"
+msgstr "Sheet music"
+
 #: blocks/track-card/index.js
 msgid "Nota Görseli (A4 JPG/PNG)"
 msgstr "Sheet Music Image (A4 JPG/PNG)"
@@ -446,6 +502,10 @@ msgstr "Sheet Music Image (A4 JPG/PNG)"
 #: includes/FeedbackHandler.php
 msgid "Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin."
 msgstr "Could not verify your session. Please reload the page and try again."
+
+#: includes/Catalog.php
+msgid "Oyun"
+msgstr "Game"
 
 #: blocks/track-card/index.js
 msgid "Oyun Iframe URL"
@@ -578,6 +638,10 @@ msgstr "View the classroom activities and worksheets in A4, or open them full sc
 #: blocks/track-card/index.js
 msgid "Sınıf koroları için sözsüz altyapı kaydı:"
 msgstr "Instrumental recording for class choirs:"
+
+#: blocks/catalog/render.php
+msgid "Sıralama"
+msgstr "Sort order"
 
 #: blocks/track-card/index.js
 msgid "Tam Ekran Aç / İndir (PDF)"
@@ -751,7 +815,7 @@ msgstr "All Songs URL"
 msgid "Tüm şarkı, albüm, turne, görüş ve ayarları kalıcı olarak sil"
 msgstr "Permanently delete all songs, albums, tours, feedback and settings"
 
-#: blocks/track-card/render.php
+#: blocks/catalog/render.php blocks/track-card/render.php
 msgid "Tümü"
 msgstr "All"
 
@@ -893,6 +957,11 @@ msgctxt "block description"
 msgid "Turne afişi, konser durakları takvimi, turne repertuvarı ve videolarını gösterir."
 msgstr "Shows the tour poster, concert stops, setlist and videos."
 
+#: blocks/catalog/block.json
+msgctxt "block description"
+msgid "Tüm şarkıları kart veya liste olarak, arama ve etiket filtresiyle gösterir."
+msgstr "Shows all songs as cards or a list, with search and topic filter."
+
 #: blocks/track-card/block.json
 msgctxt "block description"
 msgid "Şarkı kapağı, oynatıcı, söz/akor sekmeleri, videolar ve ek materyalleri gösterir."
@@ -912,6 +981,11 @@ msgstr "Tour Card"
 msgctxt "block title"
 msgid "Şarkı Kartı (Track Card)"
 msgstr "Track Card"
+
+#: blocks/catalog/block.json
+msgctxt "block title"
+msgid "Şarkı Kataloğu (Catalog)"
+msgstr "Song Catalogue"
 
 #: blocks/track-card/index.js
 msgid "p4JRXqkh2dc veya https://youtu.be/..."
@@ -1021,6 +1095,10 @@ msgstr "Track Card Settings"
 msgid "Şarkı Kartı Önizlemesi: Lütfen sağ panelden bir Şarkı ID seçin veya Şarkı bilgilerini doldurup kaydedin."
 msgstr "Track Card preview: choose a Song ID in the right panel or fill in the song details and save."
 
+#: includes/AdminMenu.php
+msgid "Şarkı Kataloğu bloğunu koyduğunuz sayfanın adresini girerseniz şarkılardaki etiketler de o sayfaya filtreli gider."
+msgstr "If you enter the address of the page with the Song Catalogue block, hashtags on songs open that page filtered."
+
 #: blocks/track-card/index.js
 msgid "Şarkı Notasını Aç"
 msgstr "Open Sheet Music"
@@ -1040,6 +1118,10 @@ msgstr "Lyrics"
 #: blocks/track-card/index.js
 msgid "Şarkı Süresi (Albüm listesi için)"
 msgstr "Song Duration (for the album list)"
+
+#: blocks/catalog/render.php
+msgid "Şarkı adı veya sözlerinde ara…"
+msgstr "Search titles and lyrics…"
 
 #: blocks/track-card/index.js
 msgid "Şarkı adını en üstteki Başlık alanına, kare kapak görselini sağdaki \"Öne Çıkan Görsel\" alanına, #etiketleri sağdaki \"Müzik Etiketleri\" kutusuna girin."

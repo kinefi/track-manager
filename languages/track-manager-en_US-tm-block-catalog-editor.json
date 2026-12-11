@@ -1,0 +1,32 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "en_US"
+   },
+   "Alfabetik": [
+    "Alphabetical"
+   ],
+   "Açılış görünümü": [
+    "Initial view"
+   ],
+   "Açılış sıralaması": [
+    "Initial order"
+   ],
+   "Eskiden yeniye": [
+    "Oldest first"
+   ],
+   "Kart": [
+    "Cards"
+   ],
+   "Katalog Ayarları": [
+    "Catalogue Settings"
+   ],
+   "Liste": [
+    "List"
+   ]
+  }
+ }
+}

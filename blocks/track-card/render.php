@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 use TrackManager\AdminMenu;
+use TrackManager\Catalog;
 use TrackManager\ChordParser;
 use TrackManager\TemplateHelper;
 use TrackManager\ThemeTitle;
@@ -114,7 +115,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 			<?php if ( is_array( $tags ) && [] !== $tags ) : ?>
 				<div class="sb-tags">
 					<?php foreach ( $tags as $tag ) : ?>
-						<a href="<?php echo esc_url( get_term_link( $tag ) ); ?>" class="sb-tag">#<?php echo esc_html( $tag->name ); ?></a>
+						<a href="<?php echo esc_url( Catalog::tag_url( $tag ) ); ?>" class="sb-tag">#<?php echo esc_html( $tag->name ); ?></a>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>

@@ -28,7 +28,7 @@ final readonly class BlockRegistrar {
 	public function register_blocks(): void {
 		$settings = AdminMenu::get_settings();
 
-		// Data shared by the three editor scripts.
+		// Data shared by the editor scripts.
 		wp_register_script( 'tm-editor-shared', false, [], TM_VERSION, true );
 		wp_add_inline_script(
 			'tm-editor-shared',
@@ -66,7 +66,7 @@ final readonly class BlockRegistrar {
 			'wp-server-side-render',
 		];
 
-		foreach ( [ 'track-card', 'album-card', 'tour-card' ] as $block ) {
+		foreach ( [ 'track-card', 'album-card', 'tour-card', 'catalog' ] as $block ) {
 			$handle = 'tm-block-' . $block . '-editor';
 
 			wp_register_script( $handle, TM_PLUGIN_URL . 'blocks/' . $block . '/index.js', $deps, TM_VERSION, true );

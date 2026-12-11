@@ -25,6 +25,7 @@ final readonly class Assets {
 		wp_register_style( 'tm-editor', TM_PLUGIN_URL . 'assets/css/editor.css', [ 'tm-frontend' ], TM_VERSION );
 
 		wp_register_script( 'tm-frontend', TM_PLUGIN_URL . 'assets/js/frontend.js', [], TM_VERSION, true );
+		wp_register_script( 'tm-catalog', TM_PLUGIN_URL . 'assets/js/catalog.js', [], TM_VERSION, true );
 		wp_localize_script(
 			'tm-frontend',
 			'tmConfig',

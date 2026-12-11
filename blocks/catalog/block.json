@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "track-manager/catalog",
+  "version": "1.6.0",
+  "title": "Şarkı Kataloğu (Catalog)",
+  "category": "track-manager",
+  "icon": "grid-view",
+  "description": "Tüm şarkıları kart veya liste olarak, arama ve etiket filtresiyle gösterir.",
+  "attributes": {
+    "view": {
+      "type": "string",
+      "default": "cards"
+    },
+    "sort": {
+      "type": "string",
+      "default": "oldest"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false,
+    "multiple": false
+  },
+  "textdomain": "track-manager",
+  "style": "tm-frontend",
+  "editorStyle": "tm-editor",
+  "viewScript": "tm-catalog",
+  "render": "file:./render.php"
+}

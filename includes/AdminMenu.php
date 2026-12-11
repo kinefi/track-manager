@@ -198,7 +198,8 @@ final readonly class AdminMenu {
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row"><label for="tm_default_tracks_all_url"><?php esc_html_e( 'Tüm Şarkılar URL', 'track-manager' ); ?></label></th>
-						<td><input type="url" id="tm_default_tracks_all_url" name="tm_settings[default_tracks_all_url]" value="<?php echo esc_attr( $settings['default_tracks_all_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumsarkilar"></td>
+						<td><input type="url" id="tm_default_tracks_all_url" name="tm_settings[default_tracks_all_url]" value="<?php echo esc_attr( $settings['default_tracks_all_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumsarkilar">
+							<p class="description"><?php esc_html_e( 'Şarkı Kataloğu bloğunu koyduğunuz sayfanın adresini girerseniz şarkılardaki etiketler de o sayfaya filtreli gider.', 'track-manager' ); ?></p></td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="tm_default_books_all_url"><?php esc_html_e( 'Tüm Kitaplar URL', 'track-manager' ); ?></label></th>
