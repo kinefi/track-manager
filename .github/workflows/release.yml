@@ -49,7 +49,7 @@ jobs:
           # Whitelist: only the files WordPress needs at runtime (plus docs). Anything new in the repo stays out of the zip.
           mkdir -p build/track-manager
           cp track-manager.php uninstall.php LICENSE README.md CHANGELOG.md build/track-manager/
-          cp -r includes assets blocks languages build/track-manager/
+          cp -r includes assets blocks templates languages build/track-manager/
           (cd build && zip -r "../track-manager-${VERSION}.zip" track-manager)
           unzip -l "track-manager-${VERSION}.zip" | tail -n 20
 

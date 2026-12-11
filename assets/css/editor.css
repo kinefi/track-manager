@@ -150,3 +150,7 @@
     grid-template-columns: 1fr;
   }
 }
+.tm-ed-error {
+  color: #b32d2e;
+  font-size: 12.5px;
+}

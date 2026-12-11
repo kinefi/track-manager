@@ -85,6 +85,18 @@ final class Sanitizer {
 		return $out;
 	}
 
+	public const SECTIONS = [ 'lyrics', 'videos', 'book', 'materials', 'game', 'share' ];
+
+	public static function sections( mixed $value ): array {
+		return is_array( $value ) ? array_values( array_intersect( self::SECTIONS, $value ) ) : [];
+	}
+
+	/** Frame height in pixels, or '' for automatic. */
+	public static function height( mixed $value ): string {
+		$px = is_scalar( $value ) ? absint( $value ) : 0;
+		return $px > 0 ? (string) max( 300, min( 2000, $px ) ) : '';
+	}
+
 	public static function ids( mixed $value ): array {
 		return is_array( $value ) ? array_values( array_unique( array_filter( array_map( 'absint', $value ) ) ) ) : [];
 	}

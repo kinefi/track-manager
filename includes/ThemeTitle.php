@@ -9,10 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Keeps a single <h1> on song, album and tour pages.
- *
- * "auto": block themes lose their Post Title block (the hero is the h1); classic themes keep their own h1 and
- * the hero becomes an h2. "h1": for templates that print no title at all.
+ * Keeps a single <h1> on song, album and tour pages. With the plugin template (the default) the hero is the
+ * h1. With the theme's template, block themes lose their Post Title block and classic themes keep their own.
  */
 final readonly class ThemeTitle {
 	public function register(): void {
@@ -23,7 +21,7 @@ final readonly class ThemeTitle {
 		if ( ! is_singular() || get_queried_object_id() !== $post_id ) {
 			return 'h2'; // Embedded in another page, which has its own h1.
 		}
-		return 'h1' === AdminMenu::get_settings()['hero_heading'] || wp_is_block_theme() ? 'h1' : 'h2';
+		return PageTemplate::enabled() || wp_is_block_theme() ? 'h1' : 'h2';
 	}
 
 	public function hide_post_title( string $content, array $block, ?object $instance = null ): string {

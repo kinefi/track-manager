@@ -31,7 +31,8 @@ final readonly class Assets {
 			[
 				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 				'copiedText'    => __( 'Kopyalandı!', 'track-manager' ),
-				'igCopied'      => __( "Sayfa bağlantısı kopyalandı, Instagram'da paylaşabilirsiniz!", 'track-manager' ),
+				'linkCopied'    => __( 'Bağlantı kopyalandı!', 'track-manager' ),
+				'signalCopied'  => __( "Bağlantı kopyalandı, Signal'de yapıştırabilirsiniz.", 'track-manager' ),
 				'feedbackSaved' => __( 'Görüşünüz için teşekkür ederiz!', 'track-manager' ),
 				'feedbackError' => __( 'Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin.', 'track-manager' ),
 			]

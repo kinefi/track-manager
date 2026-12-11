@@ -16,6 +16,10 @@ msgid "+ Yeni Konser Durağı Ekle"
 msgstr ""
 
 #: blocks/track-card/index.js
+msgid "+ Yeni albüm ekle"
+msgstr ""
+
+#: blocks/track-card/index.js
 msgid "1. Kapak Kartı, Ses Dosyası & Künye"
 msgstr ""
 
@@ -64,10 +68,10 @@ msgid "Adınız Soyadınız"
 msgstr ""
 
 #: blocks/track-card/index.js
-msgid "Akorlu metinde kelimenin başına köşeli parantezle akor yazın: [C]Uç uç uçurtma. Düz sözler alanını boş bırakırsanız akorlar otomatik temizlenerek oluşturulur."
+msgid "Akoru değiştiği hecenin önüne köşeli parantezle yazın: [C]Uç uç uçur[G]tma. Akorları sözlerin üst satırında olan bir metni yapıştırıp aşağıdaki düğmeyle de çevirebilirsiniz."
 msgstr ""
 
-#: includes/PostTypes.php
+#: includes/PostTypes.php blocks/track-card/index.js
 msgid "Albüm"
 msgstr ""
 
@@ -99,8 +103,32 @@ msgstr ""
 msgid "Albüm Temel Bilgileri"
 msgstr ""
 
+#: blocks/track-card/index.js
+msgid "Albüm adı"
+msgstr ""
+
 #: blocks/album-card/index.js
 msgid "Albüm adını yukarıdaki Başlık alanına, albüm kapağını ise sağ paneldeki \"Öne Çıkan Görsel\" alanına ekleyin."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Albüm oluşturulamadı."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Albüm seçin…"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Albüm/Turne Kart Rengi (Krem)"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Albüm/Turne İkincil Rengi (Şeftali)"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Albüm:"
 msgstr ""
 
 #: blocks/album-card/render.php
@@ -131,10 +159,6 @@ msgstr ""
 msgid "Ana Buton Metni"
 msgstr ""
 
-#: includes/AdminMenu.php
-msgid "Ana Kart Arka Plan Rengi (Krem)"
-msgstr ""
-
 #: blocks/track-card/index.js
 msgid "Arşiv Linki (Tüm Notalar vb.)"
 msgstr ""
@@ -159,8 +183,12 @@ msgstr ""
 msgid "Bandcamp Linki (Opsiyonel)"
 msgstr ""
 
-#: blocks/track-card/index.js
-msgid "Bağlı Olduğu Albümler (Tıklayarak seçin)"
+#: includes/Assets.php
+msgid "Bağlantı kopyalandı!"
+msgstr ""
+
+#: includes/Assets.php
+msgid "Bağlantı kopyalandı, Signal'de yapıştırabilirsiniz."
 msgstr ""
 
 #: blocks/tour-card/render.php
@@ -175,8 +203,16 @@ msgstr ""
 msgid "Bu albüme henüz şarkı bağlanmamış. Şarkı düzenleme sayfasından bu albümü seçtiğinizde şarkılar burada otomatik sıralanır."
 msgstr ""
 
+#: blocks/track-card/index.js
+msgid "Bu bölümü sayfada göster"
+msgstr ""
+
 #: blocks/album-card/index.js
 msgid "Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Bu çizer listeden ve tüm şarkılardan silinsin mi?"
 msgstr ""
 
 #: includes/AdminMenu.php
@@ -211,6 +247,10 @@ msgstr ""
 msgid "Düz Şarkı Sözleri (Opsiyonel)"
 msgstr ""
 
+#: blocks/track-card/index.js
+msgid "Düzenlemeyi bitir"
+msgstr ""
+
 #: includes/TemplateHelper.php
 msgid "Düşünceleriniz..."
 msgstr ""
@@ -221,6 +261,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Ek Materyal"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Ekle"
 msgstr ""
 
 #: includes/AdminMenu.php
@@ -235,7 +279,7 @@ msgstr ""
 msgid "Etiketi Düzenle"
 msgstr ""
 
-#: blocks/track-card/render.php blocks/track-card/index.js
+#: includes/Lists.php blocks/track-card/render.php blocks/track-card/index.js
 msgid "Etkileşimli Oyun"
 msgstr ""
 
@@ -303,7 +347,7 @@ msgstr ""
 msgid "Henüz bu albüme bağlanmış bir şarkı yok."
 msgstr ""
 
-#: blocks/track-card/render.php blocks/track-card/index.js
+#: includes/Lists.php blocks/track-card/render.php blocks/track-card/index.js
 msgid "Hikaye kitabı"
 msgstr ""
 
@@ -315,12 +359,12 @@ msgstr ""
 msgid "Kapalıyken (varsayılan) eklenti silinse bile içerik korunur."
 msgstr ""
 
-#: blocks/track-card/index.js
-msgid "Karaoke"
+#: blocks/track-card/render.php
+msgid "Kapat"
 msgstr ""
 
-#: includes/AdminMenu.php
-msgid "Kart başlığı her zaman H1 (şablon başlık basmıyorsa)"
+#: blocks/track-card/index.js
+msgid "Karaoke"
 msgstr ""
 
 #: blocks/track-card/render.php
@@ -339,16 +383,20 @@ msgstr ""
 msgid "Konser Kaydı"
 msgstr ""
 
-#: blocks/track-card/render.php
-msgid "Kopyala"
-msgstr ""
-
 #: includes/Assets.php
 msgid "Kopyalandı!"
 msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Kısa Açıklama"
+msgstr ""
+
+#: includes/TemplateHelper.php
+msgid "Linki kopyala"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Liste kaydedilemedi."
 msgstr ""
 
 #: includes/FeedbackHandler.php
@@ -379,6 +427,10 @@ msgstr ""
 msgid "Melodika ve flüt için kolay nota yazımı (A4):"
 msgstr ""
 
+#: blocks/track-card/render.php
+msgid "Metni kopyala"
+msgstr ""
+
 #: includes/PostTypes.php
 msgid "Müzik Etiketi"
 msgstr ""
@@ -391,16 +443,20 @@ msgstr ""
 msgid "Nota Görseli (A4 JPG/PNG)"
 msgstr ""
 
-#: includes/AdminMenu.php
-msgid "Otomatik (tema başlığıyla çakışmasın)"
-msgstr ""
-
 #: includes/FeedbackHandler.php
 msgid "Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin."
 msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Oyun Iframe URL"
+msgstr ""
+
+#: includes/Lists.php
+msgid "Oyun Zamanı"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Oyun yüksekliği (piksel, boş: otomatik)"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -412,7 +468,15 @@ msgid "PDF Seç"
 msgstr ""
 
 #: blocks/track-card/render.php
+msgid "PDF indir"
+msgstr ""
+
+#: blocks/track-card/render.php
 msgid "Paylaş"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Paylaşım çubuğunu göster"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -427,8 +491,16 @@ msgstr ""
 msgid "Piyano Çalım"
 msgstr ""
 
+#: includes/Lists.php
+msgid "Resimli Hikaye"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Ritmik Eşlik Videosu"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Sade (tema başlığı, yazar ve tarih görünmez)"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -439,16 +511,8 @@ msgstr ""
 msgid "Sadece elinizde mevcut olan materyallerin dosyasını seçin veya YouTube bağlantısını girin. Dosyası boş bırakılan çekmeceler ön yüzde gizlenir."
 msgstr ""
 
-#: includes/AdminMenu.php
-msgid "Sayfa Başlığı (H1)"
-msgstr ""
-
 #: blocks/track-card/index.js
 msgid "Sayfa Görünüm Ayarları"
-msgstr ""
-
-#: includes/Assets.php
-msgid "Sayfa bağlantısı kopyalandı, Instagram'da paylaşabilirsiniz!"
 msgstr ""
 
 #: includes/AdminMenu.php
@@ -461,6 +525,18 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Ses / Altyapı (MP3)"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Seslendirme Videosu"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Seslendirme Videosu (YouTube)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Seçenekleri düzenle"
 msgstr ""
 
 #: includes/TemplateHelper.php
@@ -491,6 +567,10 @@ msgstr ""
 msgid "Sözsüz Altyapı"
 msgstr ""
 
+#: includes/Lists.php
+msgid "Sınıf Materyalleri"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz."
 msgstr ""
@@ -503,8 +583,16 @@ msgstr ""
 msgid "Tam Ekran Aç / İndir (PDF)"
 msgstr ""
 
+#: blocks/track-card/render.php
+msgid "Tam ekran"
+msgstr ""
+
 #: blocks/tour-card/index.js
 msgid "Tarih & Saat"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Temanın şablonu"
 msgstr ""
 
 #: includes/AdminMenu.php includes/BlockRegistrar.php
@@ -671,6 +759,10 @@ msgstr ""
 msgid "Uç uç uçurtma\nUçur beni uçurtma\nGel bakalım renkli dünyaya"
 msgstr ""
 
+#: blocks/track-card/index.js
+msgid "Varsayılan"
+msgstr ""
+
 #: includes/AdminMenu.php
 msgid "Varsayılan Arşiv Buton Bağlantıları (Opsiyonel)"
 msgstr ""
@@ -711,6 +803,10 @@ msgstr ""
 msgid "Vurgu & Buton Rengi (Accent)"
 msgstr ""
 
+#: blocks/track-card/render.php
+msgid "WhatsApp'ta paylaş"
+msgstr ""
+
 #: blocks/tour-card/render.php
 msgid "Yakında yeni turne tarihleri açıklanacak."
 msgstr ""
@@ -737,6 +833,18 @@ msgstr ""
 
 #: includes/AdminMenu.php
 msgid "Yeni oluşturulan şarkı, albüm ve turnelerde özel renk seçilmezse kullanılacak başlık kutusu rengi."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Yeni seçenek"
+msgstr ""
+
+#: includes/Lists.php
+msgid "Yeni Çizer Ekle"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Yeni çizer adı"
 msgstr ""
 
 #: includes/PostTypes.php
@@ -813,11 +921,35 @@ msgstr ""
 msgid "Çekmece Başlığı"
 msgstr ""
 
+#: includes/Lists.php
+msgid "Çizer"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Çizer (kapak görselinin altında görünür)"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Çizer eklenemedi. Aynı ad listede olabilir."
+msgstr ""
+
+#: includes/Lists.php
+msgid "Çizeri Düzenle"
+msgstr ""
+
+#: includes/AdminMenu.php includes/Lists.php
+msgid "Çizerler"
+msgstr ""
+
+#: blocks/track-card/render.php
+msgid "Çizim:"
+msgstr ""
+
 #: includes/FeedbackHandler.php
 msgid "Çok sık gönderim yaptınız. Lütfen daha sonra tekrar deneyin."
 msgstr ""
 
-#: blocks/album-card/index.js
+#: blocks/album-card/index.js blocks/track-card/index.js
 msgid "Çıkış Yılı"
 msgstr ""
 
@@ -837,7 +969,7 @@ msgstr ""
 msgid "Örn: Uçurtma şarkısı, Şubadap'ın Dersler Uzun Teneffüsler Çok Kısa (2017) albümünde yer alan bir şarkıdır..."
 msgstr ""
 
-#: includes/AdminMenu.php
+#: includes/AdminMenu.php includes/Lists.php
 msgid "Öğretmenler İçin"
 msgstr ""
 
@@ -845,8 +977,8 @@ msgstr ""
 msgid "Üst Başlık Arka Plan Rengi"
 msgstr ""
 
-#: includes/AdminMenu.php
-msgid "İkincil Kart / Akordeon Rengi (Şeftali)"
+#: blocks/track-card/index.js
+msgid "Üstteki akorları ChordPro'ya çevir"
 msgstr ""
 
 #: blocks/album-card/render.php blocks/track-card/render.php
@@ -919,6 +1051,10 @@ msgstr ""
 
 #: includes/AdminMenu.php
 msgid "Şarkı sayfalarında alt kısımdaki \"Görüşlerinizi Bize İletin\" formunu varsayılan olarak göster"
+msgstr ""
+
+#: includes/AdminMenu.php
+msgid "Şarkı, Albüm ve Turne Sayfa Şablonu"
 msgstr ""
 
 #: includes/AdminMenu.php

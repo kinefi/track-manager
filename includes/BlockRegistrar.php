@@ -45,12 +45,17 @@ final readonly class BlockRegistrar {
 					'defaultMelodicaUrl'    => $settings['default_melodica_url'],
 					'defaultKaraokeUrl'     => $settings['default_karaoke_url'],
 					'showFeedback'          => (bool) $settings['show_feedback_default'],
+					'sectionTitles'         => Lists::titles(),
 				]
 			) . ';'
 		);
 
+		wp_register_script( 'tm-chord-convert', TM_PLUGIN_URL . 'assets/js/chord-convert.js', [], TM_VERSION, true );
+
 		$deps = [
 			'tm-editor-shared',
+			'tm-chord-convert',
+			'wp-api-fetch',
 			'wp-blocks',
 			'wp-element',
 			'wp-block-editor',

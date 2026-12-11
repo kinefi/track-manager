@@ -9,11 +9,13 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 - **In-Editor Visual Card Builders**: Edit Tracks, Albums, and Tours directly inside the Gutenberg block editor with pre-populated template cards and one-click **Live Preview** switching — no bottom meta boxes required.
 - **Unified Admin Menu & Global Settings**: Manage Tracks, Albums, Tours, Tags, and global theme colors/archive defaults from a single **Track Manager** menu.
 - **Native Gutenberg Blocks (`apiVersion: 3`)**: No shortcodes required. Dedicated `Track Card` (`track-manager/track-card`), `Album Card` (`track-manager/album-card`), and `Tour Card` (`track-manager/tour-card`) blocks that auto-populate on single CPT pages and can also be embedded into any standard post or page.
-- **Interactive Lyrics & Chords**: Supports ChordPro syntax (`[Am]Word`) with instant tab switching between plain lyrics and chord-annotated lyrics, plus one-click copy.
+- **Interactive Lyrics & Chords**: Supports ChordPro syntax (`[Am]Word`) with instant tab switching between plain lyrics and chord-annotated lyrics, plus a share menu (copy, PDF, WhatsApp) and a converter from chords-above-words.
 - **Multi-Tab Video Player**: Embed multiple videos per track/album/tour (Official Video, Live Session, Karaoke, Tutorial) in a single tabbed player.
 - **Expandable Materials Accordion**: Attach PDFs (activity sheets, booklets), A4 sheet music images, rhythm accompaniment videos, and instrumental backing tracks.
 - **Interactive Embeds**: Built-in responsive containers for interactive storybooks (Canva, etc.) and web games/apps.
 - **Safe Feedback Inbox**: Messages are stored under Track Manager → Görüşler and e-mailed to the site admin, with spam protection.
+- **Song page details**: section colours tinted from the main colour, topic hashtags, illustrator credit, narration video, per-section show/hide, editable section headings, and sharing via WhatsApp, Telegram, Signal or copied link.
+- **Plain page template**: song, album and tour pages without theme title, author or date (can be switched off).
 - **Turkish and English** interface.
 - **Print-Ready**: Dedicated `@media print` stylesheet for printing lyrics, chords, and sheet music cleanly.
 
@@ -24,7 +26,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Installation
 
-1. Upload `track-manager-1.4.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
+1. Upload `track-manager-1.5.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
 2. Activate **Track Manager**.
 3. Open **Track Manager → Ayarlar** to configure your default palette, section titles, and archive URLs, then create **Albums**, **Tracks**, or **Tours**.
 
@@ -33,7 +35,8 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 - Song pages live under `/sarkilar/…`. Add redirects for older hand-made pages you replace.
 - Sheet music and image fields need the direct file URL (`….jpg`), not a wiki file page.
 - Deleting the plugin keeps your content unless you switch on removal in the settings.
-- Classic themes print their own page title above the card; hide it in the theme's page settings if it looks doubled.
+- With the theme's template selected instead of the plain one, classic themes print their own title above the card.
+- Games: enter the address of a page on this site (it is shown without theme header and footer) or of a hosted HTML file. WordPress does not accept `.html` uploads in the media library by default.
 
 ## Development
 
@@ -43,7 +46,7 @@ php tools/extract-strings.php    # refresh languages/track-manager.pot
 python3 tools/build-catalog.py   # rebuild the English files from tools/en_US.py
 ```
 
-To release, update the version and CHANGELOG, then push a `v1.4.0` style tag.
+To release, update the version and CHANGELOG, then push a `v1.5.0` style tag.
 
 ## License
 

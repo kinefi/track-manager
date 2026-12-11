@@ -28,20 +28,24 @@ foreach ( $tm_posts as $tm_post_id ) {
 	wp_delete_post( (int) $tm_post_id, true );
 }
 
-// The plugin is not loaded during uninstall, so the taxonomy has to be registered to reach its terms.
-register_taxonomy( 'tm_tag', [] );
-$tm_terms = get_terms(
-	[
-		'taxonomy'   => 'tm_tag',
-		'hide_empty' => false,
-		'fields'     => 'ids',
-	]
-);
-if ( is_array( $tm_terms ) ) {
-	foreach ( $tm_terms as $tm_term_id ) {
-		wp_delete_term( (int) $tm_term_id, 'tm_tag' );
+// The plugin is not loaded during uninstall, so the taxonomies have to be registered to reach their terms.
+foreach ( [ 'tm_tag', 'tm_illustrator' ] as $tm_taxonomy ) {
+	register_taxonomy( $tm_taxonomy, [] );
+	$tm_terms = get_terms(
+		[
+			'taxonomy'   => $tm_taxonomy,
+			'hide_empty' => false,
+			'fields'     => 'ids',
+		]
+	);
+	if ( is_array( $tm_terms ) ) {
+		foreach ( $tm_terms as $tm_term_id ) {
+			wp_delete_term( (int) $tm_term_id, $tm_taxonomy );
+		}
 	}
 }
 
+delete_option( 'tm_section_titles' );
+delete_option( 'tm_illustrators_seeded' );
 delete_option( 'tm_settings' );
 delete_option( 'tm_db_version' );

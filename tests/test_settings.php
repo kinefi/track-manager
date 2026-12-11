@@ -37,7 +37,9 @@ check( 1 === substr_count( $html, '<h1' ), 'block theme: hero is the h1' );
 $title = ( new ThemeTitle() )->hide_post_title( '<h1>x</h1>', array(), (object) array( 'context' => array( 'postId' => 5 ) ) );
 check( '' === $title, 'theme post title removed' );
 $GLOBALS['wp']['block_theme'] = false;
-check( 0 === substr_count( $render(), '<h1' ), 'classic theme: hero is an h2' );
+check( 1 === substr_count( $render(), '<h1' ), 'classic theme with the plugin template: hero is the h1' );
+$GLOBALS['wp']['options']['tm_settings']['page_template'] = 'theme';
+check( 0 === substr_count( $render(), '<h1' ), 'classic theme template: hero is an h2' );
 
 // Uninstall keeps content unless explicitly told otherwise.
 define( 'WP_UNINSTALL_PLUGIN', true );
@@ -46,4 +48,4 @@ $uninstall();
 check( array() === $GLOBALS['wp']['deleted'] && isset( $GLOBALS['wp']['options']['tm_settings'] ), 'uninstall keeps everything' );
 $GLOBALS['wp']['options']['tm_settings']['delete_content_on_uninstall'] = 1;
 $uninstall();
-check( array( 5 ) === $GLOBALS['wp']['deleted'] && array( 7 ) === $GLOBALS['wp']['terms_deleted'], 'opt-in uninstall removes posts and tags' );
+check( array( 5 ) === $GLOBALS['wp']['deleted'] && array( 7, 7 ) === $GLOBALS['wp']['terms_deleted'], 'opt-in uninstall removes posts and tags' );

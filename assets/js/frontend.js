@@ -36,18 +36,110 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  document.querySelectorAll('.tm-copy-lyrics').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const section = btn.closest('section');
-      // Always the plain lyrics: the chord view would paste chords glued to the words.
-      const activePane = section.querySelector('[data-pane-name="lyrics"]');
-      if (!activePane) return;
+  const openTab = (url) => window.open(url, '_blank', 'noopener,noreferrer');
 
-      const orig = btn.textContent;
-      copyText(activePane.textContent.trim(), function () {
-        btn.textContent = cfg.copiedText || 'Kopyalandı!';
-        setTimeout(() => { btn.textContent = orig; }, 1800);
+  function flash(el, text) {
+    if (!el) return;
+    const orig = el.textContent;
+    el.textContent = text;
+    setTimeout(() => { el.textContent = orig; }, 1800);
+  }
+
+  // Prints only the lyrics; "Save as PDF" in the print dialog gives the file.
+  function printLyrics(title, pane) {
+    const sheet = document.createElement('div');
+    sheet.id = 'tm-print';
+    sheet.className = 'sb-song-page';
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    sheet.appendChild(heading);
+    sheet.appendChild(pane.cloneNode(true));
+    document.body.appendChild(sheet);
+    document.body.classList.add('tm-printing');
+    const done = () => {
+      document.body.classList.remove('tm-printing');
+      sheet.remove();
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    window.print();
+  }
+
+  document.querySelectorAll('.tm-menu').forEach(function (menu) {
+    const toggle = menu.querySelector('.tm-menu-toggle');
+    const list = menu.querySelector('.tm-menu-list');
+    const setOpen = (open) => {
+      list.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(list.hidden));
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+    menu.querySelectorAll('[data-lyrics-action]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        const section = menu.closest('section');
+        const plain = section.querySelector('[data-pane-name="lyrics"]');
+        const title = menu.getAttribute('data-share-title') || document.title;
+        const action = item.getAttribute('data-lyrics-action');
+        if (!plain) return;
+        setOpen(false);
+
+        if (action === 'copy') {
+          // Always the plain lyrics: chords would paste glued to the words.
+          copyText(plain.textContent.trim(), () => flash(toggle, cfg.copiedText || 'Kopyalandı!'));
+        } else if (action === 'pdf') {
+          // The visible view, so teachers can print the chords.
+          printLyrics(title, section.querySelector('.sb-chord-pane.active') || plain);
+        } else {
+          openTab('https://api.whatsapp.com/send?text=' + encodeURIComponent(title + '\n\n' + plain.textContent.trim() + '\n\n' + window.location.href));
+        }
       });
+    });
+  });
+
+  document.querySelectorAll('.tm-narration-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const box = btn.closest('section').querySelector('.tm-narration');
+      const open = box.hidden;
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      const frame = box.querySelector('iframe');
+      if (open) {
+        frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(btn.getAttribute('data-video-id')) + '?autoplay=1';
+      } else {
+        frame.removeAttribute('src'); // Stops playback.
+      }
+    });
+  });
+
+  document.querySelectorAll('.sb-game-wrap').forEach(function (wrap) {
+    const frame = wrap.querySelector('iframe');
+    const exit = wrap.querySelector('.tm-game-exit');
+    const button = wrap.closest('section').querySelector('.tm-game-full');
+
+    // Grow once to the game's own height. Only possible for games on this site.
+    const fit = function () {
+      if (wrap.getAttribute('data-fixed')) return;
+      try {
+        const height = frame.contentDocument.documentElement.scrollHeight;
+        if (height > frame.clientHeight + 4) wrap.style.height = Math.min(height, 1600) + 'px';
+      } catch (e) {} // Another domain: keep the default height.
+    };
+    frame.addEventListener('load', fit, { once: true });
+
+    // iPhones cannot make an element full screen, so cover the window instead.
+    const cover = (on) => {
+      wrap.classList.toggle('tm-full', on);
+      exit.hidden = !on;
+    };
+    exit.addEventListener('click', () => cover(false));
+    button.addEventListener('click', function () {
+      if (wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(() => cover(true));
+      } else {
+        cover(true);
+      }
     });
   });
 
@@ -84,23 +176,28 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.sb-share-icon-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const bar = btn.closest('.sb-top-share-bar');
-      const toast = bar ? bar.querySelector('.sb-share-toast') : null;
-      const title = bar ? bar.getAttribute('data-share-title') || document.title : document.title;
+      const toast = bar.querySelector('.sb-share-toast');
+      const title = bar.getAttribute('data-share-title') || document.title;
       const platform = btn.getAttribute('data-platform');
-      const url = encodeURIComponent(window.location.href);
-      const text = encodeURIComponent(title);
+      const link = window.location.href;
+      const copyLink = (message) => copyText(link, () => {
+        toast.textContent = message;
+        setTimeout(() => { toast.textContent = ''; }, 4000);
+      });
 
       if (platform === 'whatsapp') {
-        window.open('https://api.whatsapp.com/send?text=' + text + '%20' + url, '_blank', 'noopener,noreferrer');
-      } else if (platform === 'facebook') {
-        window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'noopener,noreferrer');
-      } else if (platform === 'instagram') {
-        copyText(window.location.href, function () {
-          if (toast) {
-            toast.textContent = cfg.igCopied || 'Bağlantı kopyalandı!';
-            setTimeout(() => { toast.textContent = ''; }, 3000);
-          }
-        });
+        openTab('https://api.whatsapp.com/send?text=' + encodeURIComponent(title + ' ' + link));
+      } else if (platform === 'telegram') {
+        openTab('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(title));
+      } else if (platform === 'signal') {
+        // Signal has no web share link: use the system share sheet, else copy.
+        if (navigator.share) {
+          navigator.share({ title: title, url: link }).catch(() => {});
+        } else {
+          copyLink(cfg.signalCopied || 'Bağlantı kopyalandı!');
+        }
+      } else {
+        copyLink(cfg.linkCopied || 'Bağlantı kopyalandı!');
       }
     });
   });

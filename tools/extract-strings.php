@@ -17,7 +17,7 @@ function tm_unquote( string $literal, bool $js = false ): string {
 	return "'" === $literal[0] && ! $js ? str_replace( array( "\\'", '\\\\' ), array( "'", '\\' ), $body ) : stripcslashes( $body );
 }
 
-$php = array_merge( array( $root . '/track-manager.php' ), glob( $root . '/includes/*.php' ), glob( $root . '/blocks/*/render.php' ) );
+$php = array_merge( array( $root . '/track-manager.php' ), glob( $root . '/includes/*.php' ), glob( $root . '/blocks/*/render.php' ), glob( $root . '/templates/*.php' ) );
 $js  = glob( $root . '/blocks/*/index.js' );
 $string = '(\'(?:[^\'\\\\\n]|\\\\.)*\'|"(?:[^"\\\\\n]|\\\\.)*")';
 $call   = '/(?<![\w$])(?:__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*' . $string . '\s*,\s*[\'"]track-manager[\'"]\s*\)/u';

@@ -3,6 +3,28 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-11
+
+### Upgrading
+- Song, album and tour pages now use the plugin's plain page template (no theme title, author or date). To keep the theme's template, change **Settings → Song, Album and Tour Page Template**.
+- The "page heading" setting of 1.4.0 is replaced by that setting.
+- Section backgrounds on song pages are now tinted from the song's main colour; the two card colour settings apply to albums and tours only.
+
+### Added
+- Illustrator list with a credit line under the cover, prefilled with ten names.
+- Editable dropdowns for the story book, teacher materials and game headings.
+- Album dropdown in the song editor, with adding a new album in place.
+- Show/hide switch for each section of a song page.
+- Narration video button in the story book section.
+- "Share" menu on the lyrics: copy text, download PDF (print dialogue), WhatsApp.
+- Converter from chords-above-words to ChordPro.
+- Full screen button and optional fixed height for games; pages of this site are embedded without theme header and footer.
+
+### Changed
+- Song pages show topic hashtags instead of the album button; the album name in the description is the link.
+- Sharing offers WhatsApp, Telegram, Signal and copy link. Instagram and Facebook were removed.
+- Chords and the syllables where they change are bold.
+
 ## [1.4.0] - 2026-12-10
 
 ### Upgrading

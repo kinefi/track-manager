@@ -14,5 +14,6 @@ for f in tests/test_*.php; do echo "-- $f"; php "$f"; done
 
 echo "== JS tests =="
 node tests/frontend.test.js
+node tests/chords.test.js
 
 echo "All tests passed."

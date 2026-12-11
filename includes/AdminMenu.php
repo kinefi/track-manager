@@ -29,7 +29,7 @@ final readonly class AdminMenu {
 			'default_karaoke_url'     => '',
 			'show_feedback_default'   => 1,
 			'default_book_desc'       => __( 'Bu şarkının hikaye kitabını iki sayfa yan yana olacak şekilde inceleyebilir, PDF olarak indirebilir veya edinebilirsiniz.', 'track-manager' ),
-			'hero_heading'            => 'auto',
+			'page_template'           => 'plugin',
 			'delete_content_on_uninstall' => 0,
 		];
 
@@ -65,6 +65,14 @@ final readonly class AdminMenu {
 
 		add_submenu_page(
 			self::MENU_SLUG,
+			__( 'Çizerler', 'track-manager' ),
+			__( 'Çizerler', 'track-manager' ),
+			'manage_categories',
+			'edit-tags.php?taxonomy=tm_illustrator&post_type=tm_track'
+		);
+
+		add_submenu_page(
+			self::MENU_SLUG,
 			__( 'Track Manager Ayarları', 'track-manager' ),
 			__( 'Ayarlar', 'track-manager' ),
 			'manage_options',
@@ -73,9 +81,11 @@ final readonly class AdminMenu {
 		);
 	}
 
+	private const TAXONOMIES = [ 'tm_tag', 'tm_illustrator' ];
+
 	public function fix_taxonomy_parent_menu( string $parent_file ): string {
 		global $current_screen;
-		if ( $current_screen && 'tm_tag' === $current_screen->taxonomy ) {
+		if ( $current_screen && in_array( $current_screen->taxonomy, self::TAXONOMIES, true ) ) {
 			return self::MENU_SLUG;
 		}
 		return $parent_file;
@@ -83,8 +93,8 @@ final readonly class AdminMenu {
 
 	public function fix_taxonomy_submenu_file( ?string $submenu_file ): ?string {
 		global $current_screen;
-		if ( $current_screen && 'tm_tag' === $current_screen->taxonomy ) {
-			return 'edit-tags.php?taxonomy=tm_tag&post_type=tm_track';
+		if ( $current_screen && in_array( $current_screen->taxonomy, self::TAXONOMIES, true ) ) {
+			return 'edit-tags.php?taxonomy=' . $current_screen->taxonomy . '&post_type=tm_track';
 		}
 		return $submenu_file;
 	}
@@ -119,7 +129,7 @@ final readonly class AdminMenu {
 			'default_karaoke_url'     => esc_url_raw( $data['default_karaoke_url'] ?? '' ),
 			'show_feedback_default'   => ! empty( $data['show_feedback_default'] ) ? 1 : 0,
 			'default_book_desc'       => sanitize_textarea_field( $data['default_book_desc'] ?? '' ),
-			'hero_heading'            => 'h1' === ( $data['hero_heading'] ?? '' ) ? 'h1' : 'auto',
+			'page_template'           => 'theme' === ( $data['page_template'] ?? '' ) ? 'theme' : 'plugin',
 			'delete_content_on_uninstall' => ! empty( $data['delete_content_on_uninstall'] ) ? 1 : 0,
 		];
 	}
@@ -154,13 +164,13 @@ final readonly class AdminMenu {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="tm_surface_cream"><?php esc_html_e( 'Ana Kart Arka Plan Rengi (Krem)', 'track-manager' ); ?></label></th>
+						<th scope="row"><label for="tm_surface_cream"><?php esc_html_e( 'Albüm/Turne Kart Rengi (Krem)', 'track-manager' ); ?></label></th>
 						<td>
 							<input type="color" id="tm_surface_cream" name="tm_settings[surface_cream]" value="<?php echo esc_attr( $settings['surface_cream'] ); ?>">
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="tm_surface_peach"><?php esc_html_e( 'İkincil Kart / Akordeon Rengi (Şeftali)', 'track-manager' ); ?></label></th>
+						<th scope="row"><label for="tm_surface_peach"><?php esc_html_e( 'Albüm/Turne İkincil Rengi (Şeftali)', 'track-manager' ); ?></label></th>
 						<td>
 							<input type="color" id="tm_surface_peach" name="tm_settings[surface_peach]" value="<?php echo esc_attr( $settings['surface_peach'] ); ?>">
 						</td>
@@ -228,12 +238,13 @@ final readonly class AdminMenu {
 						<td><textarea id="tm_default_book_desc" name="tm_settings[default_book_desc]" rows="3" class="large-text"><?php echo esc_textarea( $settings['default_book_desc'] ); ?></textarea></td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="tm_hero_heading"><?php esc_html_e( 'Sayfa Başlığı (H1)', 'track-manager' ); ?></label></th>
+						<th scope="row"><label for="tm_page_template"><?php esc_html_e( 'Şarkı, Albüm ve Turne Sayfa Şablonu', 'track-manager' ); ?></label></th>
 						<td>
-							<select id="tm_hero_heading" name="tm_settings[hero_heading]">
-								<option value="auto" <?php selected( 'auto', $settings['hero_heading'] ); ?>><?php esc_html_e( 'Otomatik (tema başlığıyla çakışmasın)', 'track-manager' ); ?></option>
-								<option value="h1" <?php selected( 'h1', $settings['hero_heading'] ); ?>><?php esc_html_e( 'Kart başlığı her zaman H1 (şablon başlık basmıyorsa)', 'track-manager' ); ?></option>
+							<select id="tm_page_template" name="tm_settings[page_template]">
+								<option value="plugin" <?php selected( 'plugin', $settings['page_template'] ); ?>><?php esc_html_e( 'Sade (tema başlığı, yazar ve tarih görünmez)', 'track-manager' ); ?></option>
+								<option value="theme" <?php selected( 'theme', $settings['page_template'] ); ?>><?php esc_html_e( 'Temanın şablonu', 'track-manager' ); ?></option>
 							</select>
+						
 						</td>
 					</tr>
 					<tr>

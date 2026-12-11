@@ -9,6 +9,7 @@ use TrackManager\AdminMenu;
 use TrackManager\ChordParser;
 use TrackManager\TemplateHelper;
 use TrackManager\ThemeTitle;
+use TrackManager\PageTemplate;
 use TrackManager\Sanitizer;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -42,6 +43,10 @@ $book_title      = (string) get_post_meta( $post_id, '_tm_book_title', true ) ?:
 $book_desc       = (string) get_post_meta( $post_id, '_tm_book_desc', true ) ?: $settings['default_book_desc'];
 $book_embed      = (string) get_post_meta( $post_id, '_tm_book_embed', true );
 $book_pdf        = (string) get_post_meta( $post_id, '_tm_book_pdf', true );
+// The default text talks about reading and downloading, which a video-only section does not offer.
+if ( '' === $book_embed && '' === $book_pdf && '' === (string) get_post_meta( $post_id, '_tm_book_desc', true ) ) {
+	$book_desc = '';
+}
 $book_buy        = (string) get_post_meta( $post_id, '_tm_book_buy', true );
 $book_all        = (string) get_post_meta( $post_id, '_tm_book_all', true ) ?: ( $settings['default_books_all_url'] ?? '' );
 $materials_title = (string) get_post_meta( $post_id, '_tm_materials_title', true ) ?: $settings['default_materials_title'];
@@ -66,9 +71,24 @@ if ( '' === $plain_lyrics && '' !== $lyrics_chords ) {
 $has_chords    = '' !== trim( $lyrics_chords );
 $has_lyrics    = '' !== trim( $plain_lyrics ) || $has_chords;
 $archive_url   = ! empty( $settings['default_tracks_all_url'] ) ? $settings['default_tracks_all_url'] : get_post_type_archive_link( 'tm_track' );
+$hidden        = Sanitizer::sections( get_post_meta( $post_id, '_tm_hidden_sections', true ) );
+$shows         = static fn( string $section ): bool => ! in_array( $section, $hidden, true );
+$has_lyrics    = $has_lyrics && $shows( 'lyrics' );
+$book_video    = TemplateHelper::extract_youtube_id( (string) get_post_meta( $post_id, '_tm_book_video', true ) );
+$game_height   = Sanitizer::height( get_post_meta( $post_id, '_tm_game_height', true ) );
+$illustrators  = get_the_terms( $post_id, 'tm_illustrator' );
+$albums        = [];
+foreach ( $album_ids as $album_id ) {
+	if ( 'publish' === get_post_status( $album_id ) ) {
+		$albums[] = [
+			'title' => wp_specialchars_decode( get_the_title( $album_id ), ENT_QUOTES ),
+			'url'   => (string) get_permalink( $album_id ),
+		];
+	}
+}
 $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['showFeedback'] : (bool) $settings['show_feedback_default'];
 ?>
-<div class="sb-song-page" style="<?php echo TemplateHelper::get_wrapper_style_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
+<div class="sb-song-page sb-tinted" style="<?php echo esc_attr( '--sb-main: ' . ( sanitize_hex_color( $hero_bg ) ?: '#b9b74a' ) . '; --sb-accent: ' . $settings['accent_color'] . ';' ); ?>">
 
 	<header class="sb-kite-hero" style="background-color: <?php echo esc_attr( $hero_bg ); ?>;">
 		<<?php echo tag_escape( $hero_tag ); ?> class="sb-kite-mega-title"><?php echo esc_html( $title ); ?></<?php echo tag_escape( $hero_tag ); ?>>
@@ -79,6 +99,9 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 			<?php if ( $cover_url ) : ?>
 				<img class="sb-cover" src="<?php echo esc_url( $cover_url ); ?>" alt="<?php echo esc_attr( $title ); ?>">
 			<?php endif; ?>
+			<?php if ( is_array( $illustrators ) && [] !== $illustrators ) : ?>
+				<p class="sb-illustrator"><em><?php echo esc_html( __( 'Çizim:', 'track-manager' ) . ' ' . implode( ', ', array_column( $illustrators, 'name' ) ) ); ?></em></p>
+			<?php endif; ?>
 
 			<?php if ( '' !== $audio_url ) : ?>
 				<div class="sb-audio-box">
@@ -88,24 +111,16 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 				</div>
 			<?php endif; ?>
 
-			<?php if ( ! empty( $album_ids ) || ( is_array( $tags ) && ! empty( $tags ) ) ) : ?>
+			<?php if ( is_array( $tags ) && [] !== $tags ) : ?>
 				<div class="sb-tags">
-					<?php foreach ( $album_ids as $alb_id ) : ?>
-						<?php if ( get_post_status( $alb_id ) ) : ?>
-							<a href="<?php echo esc_url( get_permalink( $alb_id ) ); ?>" class="sb-tag">💿 <?php echo esc_html( get_the_title( $alb_id ) ); ?></a>
-						<?php endif; ?>
+					<?php foreach ( $tags as $tag ) : ?>
+						<a href="<?php echo esc_url( get_term_link( $tag ) ); ?>" class="sb-tag">#<?php echo esc_html( $tag->name ); ?></a>
 					<?php endforeach; ?>
-
-					<?php if ( is_array( $tags ) ) : ?>
-						<?php foreach ( $tags as $tag ) : ?>
-							<a href="<?php echo esc_url( get_term_link( $tag ) ); ?>" class="sb-tag">#<?php echo esc_html( $tag->name ); ?></a>
-						<?php endforeach; ?>
-					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 
-			<?php if ( '' !== $subtitle ) : ?>
-				<p class="sb-subtitle"><?php echo wp_kses_post( nl2br( esc_html( $subtitle ) ) ); ?></p>
+			<?php if ( '' !== $subtitle || [] !== $albums ) : ?>
+				<p class="sb-subtitle"><?php echo TemplateHelper::subtitle_with_album_links( $subtitle, $albums ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 			<?php endif; ?>
 
 			<?php echo TemplateHelper::render_streaming_buttons( $streaming ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -122,7 +137,14 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 								<button type="button" class="sb-tab-btn" data-pane="chords"><?php esc_html_e( 'Söz + Akor', 'track-manager' ); ?></button>
 							</div>
 						<?php endif; ?>
-						<button type="button" class="sb-tab-btn tm-copy-lyrics"><?php esc_html_e( 'Kopyala', 'track-manager' ); ?></button>
+						<div class="tm-menu" data-share-title="<?php echo esc_attr( $title ); ?>">
+							<button type="button" class="sb-tab-btn tm-menu-toggle" aria-expanded="false" aria-haspopup="true"><?php esc_html_e( 'Paylaş', 'track-manager' ); ?></button>
+							<div class="tm-menu-list" hidden>
+								<button type="button" data-lyrics-action="copy"><?php esc_html_e( 'Metni kopyala', 'track-manager' ); ?></button>
+								<button type="button" data-lyrics-action="pdf"><?php esc_html_e( 'PDF indir', 'track-manager' ); ?></button>
+								<button type="button" data-lyrics-action="whatsapp"><?php esc_html_e( 'WhatsApp\'ta paylaş', 'track-manager' ); ?></button>
+							</div>
+						</div>
 					</div>
 				</h2>
 
@@ -135,9 +157,9 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 		<?php endif; ?>
 	</div>
 
-	<?php echo TemplateHelper::render_videos_section( $videos, $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	<?php echo $shows( 'videos' ) ? TemplateHelper::render_videos_section( $videos, $title ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-	<?php if ( '' !== $book_embed || '' !== $book_pdf ) : ?>
+	<?php if ( $shows( 'book' ) && ( '' !== $book_embed || '' !== $book_pdf || '' !== $book_video ) ) : ?>
 		<section class="sb-card sb-card-peach">
 			<h2 class="sb-section-title sb-serif"><?php echo esc_html( $book_title ); ?></h2>
 			<?php if ( '' !== $book_desc ) : ?>
@@ -151,6 +173,9 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 			<?php endif; ?>
 
 			<div class="sb-btn-group">
+				<?php if ( '' !== $book_video ) : ?>
+					<button type="button" class="sb-btn tm-narration-toggle" aria-expanded="false" data-video-id="<?php echo esc_attr( $book_video ); ?>">▶ <?php esc_html_e( 'Seslendirme Videosu', 'track-manager' ); ?></button>
+				<?php endif; ?>
 				<?php if ( '' !== $book_pdf ) : ?>
 					<a href="<?php echo esc_url( $book_pdf ); ?>" target="_blank" rel="noopener noreferrer" class="sb-btn sb-btn-primary"><?php esc_html_e( 'İndir (PDF)', 'track-manager' ); ?></a>
 				<?php endif; ?>
@@ -161,10 +186,15 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 					<a href="<?php echo esc_url( $book_all ); ?>" target="_blank" rel="noopener noreferrer" class="sb-btn"><?php esc_html_e( 'Tüm Kitaplar', 'track-manager' ); ?></a>
 				<?php endif; ?>
 			</div>
+			<?php if ( '' !== $book_video ) : ?>
+				<div class="sb-rhythm-video-wrap tm-narration" hidden>
+					<iframe title="<?php esc_attr_e( 'Seslendirme Videosu', 'track-manager' ); ?>" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+				</div>
+			<?php endif; ?>
 		</section>
 	<?php endif; ?>
 
-	<?php if ( ! empty( $materials ) ) : ?>
+	<?php if ( $shows( 'materials' ) && ! empty( $materials ) ) : ?>
 		<section class="sb-card sb-materials-section">
 			<h2 class="sb-section-title sb-serif"><?php echo esc_html( $materials_title ); ?></h2>
 
@@ -239,11 +269,16 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 		</section>
 	<?php endif; ?>
 
-	<?php if ( '' !== $game_embed ) : ?>
+	<?php if ( $shows( 'game' ) && '' !== $game_embed ) : ?>
+		<?php $game_src = PageTemplate::embed_url( $game_embed ); ?>
 		<section class="sb-card sb-card-white sb-no-print">
-			<h2 class="sb-section-title sb-serif"><?php echo esc_html( $game_title ); ?></h2>
-			<div class="sb-game-wrap">
-				<iframe loading="lazy" scrolling="no" src="<?php echo esc_url( $game_embed ); ?>" title="<?php echo esc_attr( $game_title ); ?>" allowfullscreen></iframe>
+			<h2 class="sb-section-title sb-serif">
+				<span><?php echo esc_html( $game_title ); ?></span>
+				<button type="button" class="sb-tab-btn tm-game-full">⛶ <?php esc_html_e( 'Tam ekran', 'track-manager' ); ?></button>
+			</h2>
+			<div class="sb-game-wrap"<?php echo '' !== $game_height ? ' style="height: ' . esc_attr( $game_height ) . 'px" data-fixed="1"' : ''; ?>>
+				<iframe loading="lazy" src="<?php echo esc_url( $game_src ); ?>" title="<?php echo esc_attr( $game_title ); ?>" allow="fullscreen; autoplay" allowfullscreen></iframe>
+				<button type="button" class="tm-game-exit" hidden>✕ <?php esc_html_e( 'Kapat', 'track-manager' ); ?></button>
 			</div>
 			<?php if ( '' !== $game_all ) : ?>
 				<div class="sb-btn-group">
@@ -253,7 +288,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 		</section>
 	<?php endif; ?>
 
-	<?php echo TemplateHelper::render_share_bar( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	<?php echo $shows( 'share' ) ? TemplateHelper::render_share_bar( $title ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 	<?php if ( $show_feedback ) : ?>
 		<?php echo TemplateHelper::render_feedback_section( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

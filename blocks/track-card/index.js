@@ -127,6 +127,223 @@
 		);
 	}
 
+	var useDispatch = data.useDispatch;
+	var apiFetch = window.wp.apiFetch;
+
+	function titleOf( record ) {
+		return record.title && ( record.title.raw || record.title.rendered ) ? record.title.raw || record.title.rendered : '#' + record.id;
+	}
+
+	// Heading chosen from a shared list; administrators can edit the list in place.
+	function SectionTitle( props ) {
+		var all = useState( DEFAULTS.sectionTitles || {} );
+		var open = useState( false );
+		var draft = useState( '' );
+		var error = useState( '' );
+		var canEdit = useSelect( function ( select ) {
+			return select( 'core' ).canUser( 'update', 'settings' );
+		}, [] );
+		var list = all[ 0 ][ props.section ] || [];
+		var options = [ { value: '', label: __( 'Varsayılan', 'track-manager' ) + ( props.fallback ? ': ' + props.fallback : '' ) } ]
+			.concat( list.map( function ( name ) { return { value: name, label: name }; } ) );
+		if ( props.value && list.indexOf( props.value ) === -1 ) {
+			options.push( { value: props.value, label: props.value } );
+		}
+
+		function save( names ) {
+			// Start from the shared copy: another heading box may have saved in the meantime.
+			var next = Object.assign( {}, DEFAULTS.sectionTitles );
+			next[ props.section ] = names;
+			error[ 1 ]( '' );
+			apiFetch( { path: '/wp/v2/settings', method: 'POST', data: { tm_section_titles: next } } )
+				.then( function () {
+					// Shared by all three heading boxes.
+					DEFAULTS.sectionTitles = next;
+					all[ 1 ]( next );
+				} )
+				.catch( function () { error[ 1 ]( __( 'Liste kaydedilemedi.', 'track-manager' ) ); } );
+		}
+
+		return el(
+			'div',
+			{ className: 'tm-ed-field' },
+			el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
+			el( SelectControl, { value: props.value || '', options: options, onChange: props.onChange } ),
+			canEdit && el( Button, { variant: 'link', onClick: function () { open[ 1 ]( ! open[ 0 ] ); } }, __( 'Seçenekleri düzenle', 'track-manager' ) ),
+			open[ 0 ] && el(
+				'div',
+				{ className: 'tm-ed-subbox' },
+				list.map( function ( name ) {
+					return el(
+						'div',
+						{ key: name, className: 'tm-ed-subbox-head' },
+						el( 'span', null, name ),
+						el( Button, { variant: 'tertiary', isDestructive: true, onClick: function () { save( list.filter( function ( n ) { return n !== name; } ) ); } }, __( 'Kaldır', 'track-manager' ) )
+					);
+				} ),
+				el(
+					'div',
+					{ className: 'tm-ed-media-row' },
+					el( TextControl, { value: draft[ 0 ], placeholder: __( 'Yeni seçenek', 'track-manager' ), onChange: draft[ 1 ] } ),
+					el( Button, {
+						variant: 'secondary',
+						onClick: function () {
+							var name = draft[ 0 ].trim();
+							if ( name && list.indexOf( name ) === -1 ) {
+								save( list.concat( [ name ] ) );
+								draft[ 1 ]( '' );
+							}
+						}
+					}, __( 'Ekle', 'track-manager' ) )
+				),
+				error[ 0 ] && el( 'p', { className: 'tm-ed-error' }, error[ 0 ] )
+			)
+		);
+	}
+
+	function AlbumPicker( props ) {
+		var adding = useState( false );
+		var name = useState( '' );
+		var year = useState( '' );
+		var busy = useState( false );
+		var error = useState( '' );
+		var saveRecord = useDispatch( 'core' ).saveEntityRecord;
+
+		function label( album ) {
+			var released = album.meta && album.meta._tm_release_year;
+			return titleOf( album ) + ( released ? ' (' + released + ')' : '' );
+		}
+
+		function create() {
+			busy[ 1 ]( true );
+			error[ 1 ]( '' );
+			saveRecord( 'postType', 'tm_album', {
+				title: name[ 0 ].trim(),
+				status: 'publish',
+				content: '<!-- wp:track-manager/album-card /-->',
+				meta: { _tm_release_year: year[ 0 ].trim() }
+			}, { throwOnError: true } ).then( function ( album ) {
+				props.onChange( props.selected.concat( [ album.id ] ) );
+				adding[ 1 ]( false );
+				name[ 1 ]( '' );
+				year[ 1 ]( '' );
+			} ).catch( function () {
+				error[ 1 ]( __( 'Albüm oluşturulamadı.', 'track-manager' ) );
+			} ).then( function () {
+				busy[ 1 ]( false );
+			} );
+		}
+
+		var chosen = props.albums.filter( function ( a ) { return props.selected.indexOf( a.id ) !== -1; } );
+		var options = [ { value: '', label: __( 'Albüm seçin…', 'track-manager' ) } ]
+			.concat( props.albums.filter( function ( a ) { return props.selected.indexOf( a.id ) === -1; } ).map( function ( a ) {
+				return { value: String( a.id ), label: label( a ) };
+			} ) )
+			.concat( [ { value: 'new', label: __( '+ Yeni albüm ekle', 'track-manager' ) } ] );
+
+		return el(
+			'div',
+			{ className: 'tm-ed-field' },
+			el( 'label', null, __( 'Albüm', 'track-manager' ) ),
+			chosen.length > 0 && el(
+				'div',
+				{ className: 'tm-ed-chip-list' },
+				chosen.map( function ( a ) {
+					return el( 'button', {
+						key: a.id,
+						type: 'button',
+						className: 'tm-ed-chip is-selected',
+						onClick: function () { props.onChange( props.selected.filter( function ( id ) { return id !== a.id; } ) ); }
+					}, label( a ) + ' ✕' );
+				} )
+			),
+			el( SelectControl, {
+				value: '',
+				options: options,
+				onChange: function ( val ) {
+					if ( val === 'new' ) {
+						adding[ 1 ]( true );
+					} else if ( val ) {
+						props.onChange( props.selected.concat( [ parseInt( val, 10 ) ] ) );
+					}
+				}
+			} ),
+			adding[ 0 ] && el(
+				'div',
+				{ className: 'tm-ed-media-row' },
+				el( TextControl, { value: name[ 0 ], placeholder: __( 'Albüm adı', 'track-manager' ), onChange: name[ 1 ] } ),
+				el( TextControl, { value: year[ 0 ], placeholder: __( 'Çıkış Yılı', 'track-manager' ), onChange: year[ 1 ] } ),
+				el( Button, { variant: 'primary', disabled: busy[ 0 ] || ! name[ 0 ].trim(), onClick: create }, __( 'Ekle', 'track-manager' ) )
+			),
+			error[ 0 ] && el( 'p', { className: 'tm-ed-error' }, error[ 0 ] )
+		);
+	}
+
+	function IllustratorPicker() {
+		var hook = useEntityProp( 'postType', 'tm_track', 'tm_illustrator' );
+		var selected = hook[ 0 ] || [];
+		var setSelected = hook[ 1 ];
+		var draft = useState( '' );
+		var editing = useState( false );
+		var error = useState( '' );
+		var dispatch = useDispatch( 'core' );
+		var terms = useSelect( function ( select ) {
+			return select( 'core' ).getEntityRecords( 'taxonomy', 'tm_illustrator', { per_page: 100, orderby: 'name' } ) || [];
+		}, [] );
+
+		function add() {
+			error[ 1 ]( '' );
+			dispatch.saveEntityRecord( 'taxonomy', 'tm_illustrator', { name: draft[ 0 ].trim() }, { throwOnError: true } )
+				.then( function ( term ) {
+					setSelected( selected.concat( [ term.id ] ) );
+					draft[ 1 ]( '' );
+				} )
+				.catch( function () { error[ 1 ]( __( 'Çizer eklenemedi. Aynı ad listede olabilir.', 'track-manager' ) ); } );
+		}
+
+		function remove( term ) {
+			// eslint-disable-next-line no-alert
+			if ( ! window.confirm( __( 'Bu çizer listeden ve tüm şarkılardan silinsin mi?', 'track-manager' ) + ' ' + term.name ) ) {
+				return;
+			}
+			setSelected( selected.filter( function ( id ) { return id !== term.id; } ) );
+			dispatch.deleteEntityRecord( 'taxonomy', 'tm_illustrator', term.id, { force: true } );
+		}
+
+		return el(
+			'div',
+			{ className: 'tm-ed-field' },
+			el( 'label', null, __( 'Çizer (kapak görselinin altında görünür)', 'track-manager' ) ),
+			el(
+				'div',
+				{ className: 'tm-ed-chip-list' },
+				terms.map( function ( term ) {
+					var on = selected.indexOf( term.id ) !== -1;
+					return el( 'button', {
+						key: term.id,
+						type: 'button',
+						className: 'tm-ed-chip' + ( on ? ' is-selected' : '' ),
+						onClick: function () {
+							if ( editing[ 0 ] ) {
+								remove( term );
+							} else {
+								setSelected( on ? selected.filter( function ( id ) { return id !== term.id; } ) : selected.concat( [ term.id ] ) );
+							}
+						}
+					}, ( editing[ 0 ] ? '🗑 ' : on ? '✓ ' : '+ ' ) + term.name );
+				} )
+			),
+			el( Button, { variant: 'link', onClick: function () { editing[ 1 ]( ! editing[ 0 ] ); } }, editing[ 0 ] ? __( 'Düzenlemeyi bitir', 'track-manager' ) : __( 'Seçenekleri düzenle', 'track-manager' ) ),
+			editing[ 0 ] && el(
+				'div',
+				{ className: 'tm-ed-media-row' },
+				el( TextControl, { value: draft[ 0 ], placeholder: __( 'Yeni çizer adı', 'track-manager' ), onChange: draft[ 1 ] } ),
+				el( Button, { variant: 'secondary', disabled: ! draft[ 0 ].trim(), onClick: add }, __( 'Ekle', 'track-manager' ) )
+			),
+			error[ 0 ] && el( 'p', { className: 'tm-ed-error' }, error[ 0 ] )
+		);
+	}
+
 	blocks.registerBlockType( 'track-manager/track-card', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
@@ -193,6 +410,19 @@
 			}
 
 
+			var hidden = Array.isArray( meta._tm_hidden_sections ) ? meta._tm_hidden_sections : [];
+			function sectionToggle( key, label ) {
+				return el( ToggleControl, {
+					label: label,
+					checked: hidden.indexOf( key ) === -1,
+					onChange: function ( show ) {
+						updateMeta( '_tm_hidden_sections', show
+							? hidden.filter( function ( item ) { return item !== key; } )
+							: hidden.concat( [ key ] ) );
+					}
+				} );
+			}
+
 			var videos = Array.isArray( meta._tm_videos ) && meta._tm_videos.length > 0 ? meta._tm_videos : DEFAULT_VIDEOS;
 			var materials = Array.isArray( meta._tm_materials ) && meta._tm_materials.length > 0 ? meta._tm_materials : buildDefaultMaterials();
 			var streaming = meta._tm_streaming && typeof meta._tm_streaming === 'object' ? meta._tm_streaming : {};
@@ -241,6 +471,7 @@
 					el(
 						PanelBody,
 						{ title: __( 'Sayfa Görünüm Ayarları', 'track-manager' ), initialOpen: true },
+						sectionToggle( 'share', __( 'Paylaşım çubuğunu göster', 'track-manager' ) ),
 						el( ToggleControl, {
 							label: __( 'Görüş Bildirim Formunu Göster', 'track-manager' ),
 							checked: attributes.showFeedback === undefined ? !! DEFAULTS.showFeedback : attributes.showFeedback,
@@ -350,28 +581,12 @@
 										onChange: function ( val ) { updateMeta( '_tm_subtitle', val ); }
 									} )
 								),
-								editorInfo.albums.length > 0 && el(
-									'div',
-									{ className: 'tm-ed-field' },
-									el( 'label', null, __( 'Bağlı Olduğu Albümler (Tıklayarak seçin)', 'track-manager' ) ),
-									el(
-										'div',
-										{ className: 'tm-ed-chip-list' },
-										editorInfo.albums.map( function ( alb ) {
-											var isSel = albumIds.indexOf( alb.id ) !== -1;
-											return el(
-												'button',
-												{
-													key: alb.id,
-													type: 'button',
-													className: 'tm-ed-chip' + ( isSel ? ' is-selected' : '' ),
-													onClick: function () { updateMeta( '_tm_album_ids', toggleId( albumIds, alb.id ) ); }
-												},
-												( isSel ? '✓ ' : '+ ' ) + ( alb.title && alb.title.rendered ? alb.title.rendered : '#' + alb.id )
-											);
-										} )
-									)
-								),
+								el( AlbumPicker, {
+									albums: editorInfo.albums,
+									selected: albumIds,
+									onChange: function ( ids ) { updateMeta( '_tm_album_ids', ids ); }
+								} ),
+								el( IllustratorPicker ),
 								editorInfo.tours.length > 0 && el(
 									'div',
 									{ className: 'tm-ed-field' },
@@ -435,7 +650,8 @@
 								'div',
 								{ className: 'tm-editor-card' },
 								el( 'h3', { className: 'tm-editor-card-title' }, __( '2. Şarkı Sözleri & Akorlar', 'track-manager' ) ),
-								el( 'p', { className: 'tm-editor-help' }, __( 'Akorlu metinde kelimenin başına köşeli parantezle akor yazın: [C]Uç uç uçurtma. Düz sözler alanını boş bırakırsanız akorlar otomatik temizlenerek oluşturulur.', 'track-manager' ) ),
+								sectionToggle( 'lyrics', __( 'Bu bölümü sayfada göster', 'track-manager' ) ),
+								el( 'p', { className: 'tm-editor-help' }, __( 'Akoru değiştiği hecenin önüne köşeli parantezle yazın: [C]Uç uç uçur[G]tma. Akorları sözlerin üst satırında olan bir metni yapıştırıp aşağıdaki düğmeyle de çevirebilirsiniz.', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-grid-2' },
@@ -449,7 +665,12 @@
 											value: meta._tm_lyrics_chords || '',
 											placeholder: '[C]Uç uç uçurtma [G]Uçur beni uçurtma [Am]Gel [F]bakalım renkli dünyaya',
 											onChange: function ( val ) { updateMeta( '_tm_lyrics_chords', val ); }
-										} )
+										} ),
+										el( Button, {
+											variant: 'secondary',
+											disabled: ! meta._tm_lyrics_chords,
+											onClick: function () { updateMeta( '_tm_lyrics_chords', window.tmConvertChords( meta._tm_lyrics_chords ) ); }
+										}, __( 'Üstteki akorları ChordPro\'ya çevir', 'track-manager' ) )
 									),
 									el(
 										'div',
@@ -470,6 +691,7 @@
 								'div',
 								{ className: 'tm-editor-card is-white' },
 								el( 'h3', { className: 'tm-editor-card-title' }, __( '3. Videolar (Video Klip, Konser Kaydı, Karaoke, Piyano Çalım)', 'track-manager' ) ),
+								sectionToggle( 'videos', __( 'Bu bölümü sayfada göster', 'track-manager' ) ),
 								el( 'p', { className: 'tm-editor-help' }, __( "Sadece YouTube bağlantısını veya 11 haneli video ID'sini yapıştırın. Boş bırakılan sekmeler sayfada otomatik gizlenir.", 'track-manager' ) ),
 								videos.map( function ( vid, idx ) {
 									return el(
@@ -517,20 +739,17 @@
 								'div',
 								{ className: 'tm-editor-card is-peach' },
 								el( 'h3', { className: 'tm-editor-card-title' }, __( '4. Hikaye Kitabı (Opsiyonel)', 'track-manager' ) ),
+								sectionToggle( 'book', __( 'Bu bölümü sayfada göster', 'track-manager' ) ),
 								el( 'p', { className: 'tm-editor-help' }, __( 'Canva Embed URL veya PDF dosyası girildiğinde hikaye kitabı bölümü sayfada görünür.', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-grid-2' },
-									el(
-										'div',
-										{ className: 'tm-ed-field' },
-										el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
-										el( TextControl, {
-											value: meta._tm_book_title || '',
-											placeholder: __( 'Hikaye kitabı', 'track-manager' ),
-											onChange: function ( val ) { updateMeta( '_tm_book_title', val ); }
-										} )
-									),
+									el( SectionTitle, {
+										section: 'book',
+										value: meta._tm_book_title,
+										fallback: __( 'Hikaye kitabı', 'track-manager' ),
+										onChange: function ( val ) { updateMeta( '_tm_book_title', val ); }
+									} ),
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
@@ -551,6 +770,16 @@
 										value: meta._tm_book_desc || '',
 										placeholder: DEFAULTS.defaultBookDesc,
 										onChange: function ( val ) { updateMeta( '_tm_book_desc', val ); }
+									} )
+								),
+								el(
+									'div',
+									{ className: 'tm-ed-field' },
+									el( 'label', null, __( 'Seslendirme Videosu (YouTube)', 'track-manager' ) ),
+									el( TextControl, {
+										value: meta._tm_book_video || '',
+										placeholder: 'https://youtu.be/...',
+										onChange: function ( val ) { updateMeta( '_tm_book_video', val ); }
 									} )
 								),
 								el(
@@ -591,17 +820,14 @@
 								'div',
 								{ className: 'tm-editor-card' },
 								el( 'h3', { className: 'tm-editor-card-title' }, __( '5. Öğretmenler İçin (Notalar, Etkinlikler, Altyapılar)', 'track-manager' ) ),
+								sectionToggle( 'materials', __( 'Bu bölümü sayfada göster', 'track-manager' ) ),
 								el( 'p', { className: 'tm-editor-help' }, __( 'Sadece elinizde mevcut olan materyallerin dosyasını seçin veya YouTube bağlantısını girin. Dosyası boş bırakılan çekmeceler ön yüzde gizlenir.', 'track-manager' ) ),
-								el(
-									'div',
-									{ className: 'tm-ed-field' },
-									el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
-									el( TextControl, {
-										value: meta._tm_materials_title || '',
-											placeholder: DEFAULTS.defaultMaterialsTitle,
-										onChange: function ( val ) { updateMeta( '_tm_materials_title', val ); }
-									} )
-								),
+								el( SectionTitle, {
+									section: 'materials',
+									value: meta._tm_materials_title,
+									fallback: DEFAULTS.defaultMaterialsTitle,
+									onChange: function ( val ) { updateMeta( '_tm_materials_title', val ); }
+								} ),
 								materials.map( function ( mat, idx ) {
 									return el(
 										'div',
@@ -717,27 +943,34 @@
 								'div',
 								{ className: 'tm-editor-card is-white', style: { marginBottom: 0 } },
 								el( 'h3', { className: 'tm-editor-card-title' }, __( '6. Etkileşimli Oyun (Opsiyonel)', 'track-manager' ) ),
+								sectionToggle( 'game', __( 'Bu bölümü sayfada göster', 'track-manager' ) ),
 								el(
 									'div',
 									{ className: 'tm-ed-grid-3' },
-									el(
-										'div',
-										{ className: 'tm-ed-field' },
-										el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
-										el( TextControl, {
-											value: meta._tm_game_title || '',
-											placeholder: __( 'Etkileşimli Oyun', 'track-manager' ),
-											onChange: function ( val ) { updateMeta( '_tm_game_title', val ); }
-										} )
-									),
+									el( SectionTitle, {
+										section: 'game',
+										value: meta._tm_game_title,
+										fallback: __( 'Etkileşimli Oyun', 'track-manager' ),
+										onChange: function ( val ) { updateMeta( '_tm_game_title', val ); }
+									} ),
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
 										el( 'label', null, __( 'Oyun Iframe URL', 'track-manager' ) ),
 										el( TextControl, {
 											value: meta._tm_game_embed || '',
-											placeholder: 'https://subadapcocuk.org/yasam-agaci-oyunu/',
+											placeholder: 'https://.../oyun.html',
 											onChange: function ( val ) { updateMeta( '_tm_game_embed', val ); }
+										} )
+									),
+									el(
+										'div',
+										{ className: 'tm-ed-field' },
+										el( 'label', null, __( 'Oyun yüksekliği (piksel, boş: otomatik)', 'track-manager' ) ),
+										el( TextControl, {
+											type: 'number',
+											value: meta._tm_game_height || '',
+											onChange: function ( val ) { updateMeta( '_tm_game_height', val ); }
 										} )
 									),
 									el(

@@ -175,6 +175,39 @@ final readonly class PostMeta {
 		}
 
 		// Track-specific meta
+		foreach ( [ '_tm_book_video' => 'sanitize_text_field', '_tm_game_height' => [ Sanitizer::class, 'height' ] ] as $key => $sanitize ) {
+			register_post_meta(
+				'tm_track',
+				$key,
+				[
+					'type'              => 'string',
+					'single'            => true,
+					'default'           => '',
+					'show_in_rest'      => true,
+					'sanitize_callback' => $sanitize,
+					'auth_callback'     => $auth_callback,
+				]
+			);
+		}
+
+		register_post_meta(
+			'tm_track',
+			'_tm_hidden_sections',
+			[
+				'type'              => 'array',
+				'single'            => true,
+				'default'           => [],
+				'show_in_rest'      => [
+					'schema' => [
+						'type'  => 'array',
+						'items' => [ 'type' => 'string' ],
+					],
+				],
+				'sanitize_callback' => [ Sanitizer::class, 'sections' ],
+				'auth_callback'     => $auth_callback,
+			]
+		);
+
 		register_post_meta(
 			'tm_track',
 			'_tm_album_ids',

@@ -29,11 +29,14 @@ final readonly class TemplateHelper {
 					<button type="button" class="sb-share-icon-btn wp" data-platform="whatsapp" title="WhatsApp" aria-label="WhatsApp">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.453.797 3.094 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10.016-9.969-10.016zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.016-.328-1.75-.641-3.078-1.328-5.078-4.453-5.234-4.656-.156-.203-1.25-1.656-1.25-3.156s.781-2.234 1.063-2.547c.281-.313.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.281.297-.125.578.156.281.703 1.156 1.5 1.875 1.031.922 1.906 1.203 2.188 1.344.281.141.453.109.625-.078.172-.188.719-.844.906-1.125.188-.281.391-.234.656-.141.266.094 1.672.797 1.953.938.281.141.469.203.547.328.078.125.078.719-.172 1.422z"></path></svg>
 					</button>
-					<button type="button" class="sb-share-icon-btn ig" data-platform="instagram" title="Instagram" aria-label="Instagram">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+					<button type="button" class="sb-share-icon-btn tg" data-platform="telegram" title="Telegram" aria-label="Telegram">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.5z"></path></svg>
 					</button>
-					<button type="button" class="sb-share-icon-btn fb" data-platform="facebook" title="Facebook" aria-label="Facebook">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+					<button type="button" class="sb-share-icon-btn sg" data-platform="signal" title="Signal" aria-label="Signal">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 1.8.6 3.5 1.6 4.9L2.5 21l5.1-1.3c1.3.6 2.8.9 4.4.9 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm0 16.6c-1.4 0-2.8-.4-3.9-1l-.4-.2-2.6.7.6-2.5-.3-.4c-.9-1.2-1.4-2.6-1.4-4 0-4 3.6-7.2 8-7.2s8 3.2 8 7.2-3.6 7.400-8 7.400z"></path></svg>
+					</button>
+					<button type="button" class="sb-share-icon-btn ln" data-platform="copy" title="<?php esc_attr_e( 'Linki kopyala', 'track-manager' ); ?>" aria-label="<?php esc_attr_e( 'Linki kopyala', 'track-manager' ); ?>">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a1 1 0 1 1 1.4 1.4l-3 3a1 1 0 0 1-1.4 0zM8.5 19.9a4.5 4.5 0 0 1-4.4-7.6l2.8-2.8a1 1 0 0 1 1.4 1.4l-2.8 2.8a2.5 2.5 0 0 0 3.5 3.5l2.8-2.8a1 1 0 0 1 1.4 1.4l-2.8 2.8a4.5 4.5 0 0 1-2 1.3zm7.2-5.4a1 1 0 0 1 0-1.4l2.8-2.8a2.5 2.5 0 0 0-3.5-3.5l-2.8 2.8a1 1 0 0 1-1.4-1.4l2.8-2.8a4.5 4.5 0 0 1 6.3 6.3l-2.8 2.8a1 1 0 0 1-1.4 0z"></path></svg>
 					</button>
 				</div>
 			</div>
@@ -181,5 +184,38 @@ final readonly class TemplateHelper {
 			default      => '',
 		};
 		return '' === $key ? '' : (string) ( $settings[ $key ] ?? '' );
+	}
+
+	/**
+	 * Escaped description with each album name linked. Albums the text does not mention are listed below it.
+	 *
+	 * @param array<int, array{title: string, url: string}> $albums Linked albums.
+	 */
+	public static function subtitle_with_album_links( string $subtitle, array $albums ): string {
+		$html   = esc_html( $subtitle );
+		$links  = [];
+		$unused = [];
+
+		foreach ( $albums as $i => $album ) {
+			$needle  = esc_html( $album['title'] );
+			$pattern = '/' . preg_quote( $needle, '/' ) . '/iu';
+			if ( '' !== $needle && 1 === preg_match( $pattern, $html, $found ) ) {
+				$token           = "\x1A{$i}\x1A";
+				$links[ $token ] = self::album_link( $album, $found[0] );
+				$html            = (string) preg_replace( $pattern, $token, $html, 1 );
+			} else {
+				$unused[] = self::album_link( $album, $needle );
+			}
+		}
+
+		$html = nl2br( strtr( $html, $links ) );
+		if ( [] !== $unused ) {
+			$html .= ( '' !== $html ? '<br>' : '' ) . esc_html__( 'Albüm:', 'track-manager' ) . ' ' . implode( ', ', $unused );
+		}
+		return $html;
+	}
+
+	private static function album_link( array $album, string $text ): string {
+		return '<a class="sb-album-link" href="' . esc_url( $album['url'] ) . '">' . $text . '</a>';
 	}
 }

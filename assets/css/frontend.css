@@ -69,7 +69,7 @@
 }
 .sb-card-peach {
   background: var(--sb-mod-peach);
-  border-color: #E2C89B;
+  border-color: var(--sb-border-strong, #E2C89B);
 }
 .sb-card-white {
   background: var(--sb-mod-white);
@@ -83,7 +83,7 @@
   min-height: 110px;
   gap: 6px;
   background: var(--sb-mod-peach);
-  border: 1px solid #E2C89B;
+  border: 1px solid var(--sb-border-strong, #E2C89B);
   border-radius: 14px;
   padding: 18px 24px;
   margin-bottom: 20px;
@@ -136,8 +136,9 @@
 }
 .sb-share-icon-btn svg { width: 20px; height: 20px; display: block; fill: currentColor; }
 .sb-share-icon-btn.wp:hover { background: #25D366; border-color: #25D366; color: #fff; transform: translateY(-2px); }
-.sb-share-icon-btn.ig:hover { background: #E1306C; border-color: #E1306C; color: #fff; transform: translateY(-2px); }
-.sb-share-icon-btn.fb:hover { background: #1877F2; border-color: #1877F2; color: #fff; transform: translateY(-2px); }
+.sb-share-icon-btn.tg:hover { background: #229ED9; border-color: #229ED9; color: #fff; transform: translateY(-2px); }
+.sb-share-icon-btn.sg:hover { background: #3A76F0; border-color: #3A76F0; color: #fff; transform: translateY(-2px); }
+.sb-share-icon-btn.ln:hover { background: var(--sb-text); border-color: var(--sb-text); color: #fff; transform: translateY(-2px); }
 .sb-share-toast {
   font-size: 12px;
   font-weight: 600;
@@ -245,17 +246,23 @@
 .sb-game-wrap {
   position: relative;
   width: 100%;
-  max-width: 1120px;
-  aspect-ratio: 16 / 10;
-  min-height: 580px;
-  max-height: 760px;
+  height: min(80vh, 760px);
+  min-height: 420px;
   margin: 0 auto;
-  overflow: hidden;
   border-radius: 12px;
   border: 1px solid var(--sb-border);
   background: var(--sb-mod-white);
 }
-.sb-game-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+.sb-game-wrap[data-fixed] { min-height: 0; }
+.sb-game-wrap iframe { width: 100%; height: 100%; border: 0; display: block; border-radius: inherit; }
+.sb-game-wrap:fullscreen, .sb-game-wrap.tm-full {
+  height: 100vh !important; height: 100dvh !important; max-width: none; border: 0; border-radius: 0; background: #fff;
+}
+.sb-game-wrap.tm-full { position: fixed; inset: 0; width: 100vw; z-index: 100000; }
+.tm-game-exit {
+  position: absolute; top: 8px; right: 8px; padding: 8px 14px; border: 0; border-radius: 8px;
+  background: rgba(0, 0, 0, 0.7); color: #fff; font-weight: 700; cursor: pointer;
+}
 
 .sb-lyrics-box {
   white-space: pre-line; font-size: 15px; line-height: 2.2; background: var(--sb-mod-white);
@@ -272,11 +279,12 @@
 
 .ac-group { display: inline-block; position: relative; margin-right: 1px; }
 .ac-chord {
-  font-size: 12px; font-weight: 700; color: var(--sb-accent);
+  font-size: 13px; font-weight: 800; color: var(--sb-accent);
   background: var(--sb-accent-soft); padding: 1px 4px; border-radius: 4px; display: inline-block; margin-right: 4px; margin-bottom: 4px;
 }
-.ac-word { display: inline-block; transition: font-weight 0.1s ease; }
-.ac-group:hover .ac-word { font-weight: 700; }
+.ac-word { display: inline-block; }
+/* The syllable on which the chord changes. */
+.ac-chord + .ac-word { font-weight: 700; }
 
 .tm-tracklist {
   list-style: none;
@@ -358,7 +366,7 @@
 }
 
 .sb-accordion-item {
-  border: 1px solid #E2C89B; border-radius: 12px; background: var(--sb-mod-peach);
+  border: 1px solid var(--sb-border-strong, #E2C89B); border-radius: 12px; background: var(--sb-mod-peach);
   margin-bottom: 12px; overflow: hidden;
 }
 .sb-accordion-header {
@@ -372,7 +380,7 @@
 .sb-accordion-header[aria-expanded="true"] .sb-accordion-arrow { transform: rotate(180deg); }
 .sb-accordion-header:hover { background: rgba(255, 255, 255, 0.28); }
 .sb-accordion-content {
-  display: none; padding: 20px; border-top: 1px solid #E2C89B; background: var(--sb-mod-white);
+  display: none; padding: 20px; border-top: 1px solid var(--sb-border-strong, #E2C89B); background: var(--sb-mod-white);
 }
 .sb-accordion-content.open { display: block; }
 .sb-accordion-desc { font-size: 13px; color: var(--sb-muted); margin: 0 0 14px; line-height: 1.6; }
@@ -437,13 +445,38 @@
 }
 .sb-all-songs-link:hover { text-decoration: underline; }
 
+/* Song page: every background is a pale tint of the main colour (80-95% white). */
+.sb-song-page.sb-tinted {
+  --sb-bg: color-mix(in srgb, var(--sb-main) 10%, white);
+  --sb-mod-cream: color-mix(in srgb, var(--sb-main) 14%, white);
+  --sb-mod-peach: color-mix(in srgb, var(--sb-main) 20%, white);
+  --sb-mod-white: color-mix(in srgb, var(--sb-main) 4%, white);
+  --sb-border: color-mix(in srgb, var(--sb-main) 28%, white);
+  --sb-border-strong: color-mix(in srgb, var(--sb-main) 40%, white);
+}
+
+.sb-illustrator { margin: -10px 0 16px; font-size: 13px; color: var(--sb-muted); }
+.sb-album-link { color: var(--sb-accent); font-weight: 700; text-decoration: underline; }
+.tm-narration { margin-top: 16px; }
+.tm-narration[hidden], .tm-menu-list[hidden], .tm-game-exit[hidden] { display: none; }
+.tm-menu { position: relative; }
+.tm-menu-list {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; display: flex; flex-direction: column; min-width: 190px;
+  background: #fff; border: 1px solid var(--sb-border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); padding: 6px;
+}
+.tm-menu-list button {
+  background: none; border: 0; text-align: left; padding: 9px 12px; border-radius: 6px; font-size: 14px; font-weight: 600;
+  color: var(--sb-text); cursor: pointer;
+}
+.tm-menu-list button:hover { background: var(--sb-mod-peach); }
+#tm-print { display: none; }
+
 @media (max-width: 1100px) {
   .sb-top-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
   .sb-section-title { font-size: 22px; }
   .sb-canva-wrap { max-height: none; }
-  .sb-game-wrap { aspect-ratio: 4 / 3; min-height: 440px; max-height: none; }
   .sb-form-grid { grid-template-columns: 1fr; }
   .sb-accordion-content { padding: 14px; }
   .sb-a4-sheet { padding: 10px; }
@@ -452,4 +485,10 @@
   .sb-no-print { display: none !important; }
   .sb-song-page { background: #fff; padding: 0; }
   .sb-card, .sb-cover-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+@media print {
+  body.tm-printing > *:not(#tm-print) { display: none !important; }
+  body.tm-printing #tm-print { display: block; }
+  #tm-print .sb-lyrics-box { display: block; border: 0; background: none; padding: 0; line-height: 1.8; }
+  #tm-print .ac-chord { background: none; }
 }

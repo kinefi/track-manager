@@ -82,12 +82,18 @@ function wp_specialchars_decode( $s ) { return $s; }
 function wp_enqueue_style() {}
 function wp_enqueue_script() {}
 function get_the_post_thumbnail_url() { return false; }
-function get_the_terms() { return false; }
+function get_the_terms( $id, $taxonomy ) { return $GLOBALS['wp']['post_terms'][ $taxonomy ] ?? false; }
 function get_post_type_archive_link( $t ) { return "https://example.org/$t/"; }
 function is_singular() { return $GLOBALS['wp']['queried'] > 0; }
 function get_queried_object_id() { return $GLOBALS['wp']['queried']; }
 function wp_is_block_theme() { return $GLOBALS['wp']['block_theme']; }
 function has_block() { return true; }
+function url_to_postid( $url ) { return str_starts_with( $url, 'https://example.org/oyun' ) ? 9 : 0; }
+function add_query_arg( $key, $value, $url ) { return $url . ( str_contains( $url, '?' ) ? '&' : '?' ) . "$key=$value"; }
+function get_permalink( $id ) { return "https://example.org/?p=$id"; }
+function get_term_link( $t ) { return 'https://example.org/etiket/'; }
+function term_exists( $name ) { return in_array( $name, $GLOBALS['wp']['terms'] ?? array(), true ); }
+function wp_insert_term( $name ) { $GLOBALS['wp']['terms'][] = $name; }
 
 require dirname( __DIR__ ) . '/track-manager.php';
 
