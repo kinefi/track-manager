@@ -48,7 +48,7 @@ final readonly class AdminMenu {
 		add_menu_page(
 			__( 'Track Manager', 'track-manager' ),
 			__( 'Track Manager', 'track-manager' ),
-			'edit_posts',
+			'tm_access',
 			self::MENU_SLUG,
 			'',
 			'dashicons-album',
@@ -59,7 +59,7 @@ final readonly class AdminMenu {
 			self::MENU_SLUG,
 			__( 'Müzik Etiketleri', 'track-manager' ),
 			__( 'Müzik Etiketleri', 'track-manager' ),
-			'manage_categories',
+			'manage_tm_lists',
 			'edit-tags.php?taxonomy=tm_tag&post_type=tm_track'
 		);
 
@@ -67,7 +67,7 @@ final readonly class AdminMenu {
 			self::MENU_SLUG,
 			__( 'Çizerler', 'track-manager' ),
 			__( 'Çizerler', 'track-manager' ),
-			'manage_categories',
+			'manage_tm_lists',
 			'edit-tags.php?taxonomy=tm_illustrator&post_type=tm_track'
 		);
 
@@ -130,6 +130,10 @@ final readonly class AdminMenu {
 			'show_feedback_default'   => ! empty( $data['show_feedback_default'] ) ? 1 : 0,
 			'default_book_desc'       => sanitize_textarea_field( $data['default_book_desc'] ?? '' ),
 			'page_template'           => 'theme' === ( $data['page_template'] ?? '' ) ? 'theme' : 'plugin',
+			// Kept when the form did not send the table.
+			'permissions'             => isset( $data['permissions'] )
+				? Permissions::sanitize( $data['permissions'] )
+				: ( self::get_settings()['permissions'] ?? [] ),
 			'delete_content_on_uninstall' => ! empty( $data['delete_content_on_uninstall'] ) ? 1 : 0,
 		];
 	}
@@ -259,6 +263,9 @@ final readonly class AdminMenu {
 						</td>
 					</tr>
 				</table>
+
+				<hr>
+				<?php Permissions::render_table(); ?>
 
 				<?php submit_button( __( 'Ayarları Kaydet', 'track-manager' ) ); ?>
 			</form>

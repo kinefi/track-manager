@@ -143,7 +143,7 @@ msgstr "Tracks on this Album"
 msgid "Albüme Bağlı Şarkılar"
 msgstr "Linked Tracks"
 
-#: includes/PostTypes.php
+#: includes/Permissions.php includes/PostTypes.php
 msgid "Albümler"
 msgstr "Albums"
 
@@ -355,7 +355,7 @@ msgstr "Show Feedback Form"
 msgid "Görüş ve Önerileriniz"
 msgstr "Your comments and suggestions"
 
-#: includes/FeedbackHandler.php
+#: includes/FeedbackHandler.php includes/Permissions.php
 msgid "Görüşler"
 msgstr "Feedback"
 
@@ -446,6 +446,10 @@ msgstr "List"
 #: blocks/track-card/index.js
 msgid "Liste kaydedilemedi."
 msgstr "The list could not be saved."
+
+#: includes/Permissions.php
+msgid "Listeler (etiket, çizer, başlık)"
+msgstr "Lists (tags, illustrators, headings)"
 
 #: includes/FeedbackHandler.php
 msgid "Lütfen tüm alanları geçerli şekilde doldurun."
@@ -558,6 +562,10 @@ msgstr "Picture Story"
 #: blocks/track-card/index.js
 msgid "Ritmik Eşlik Videosu"
 msgstr "Rhythm Accompaniment Video"
+
+#: includes/Permissions.php
+msgid "Rol"
+msgstr "Role"
 
 #: includes/AdminMenu.php
 msgid "Sade (tema başlığı, yazar ve tarih görünmez)"
@@ -723,7 +731,7 @@ msgstr "Enter the tour name in the title field above and the poster in \"Feature
 msgid "Turne hakkında kısa açıklama..."
 msgstr "A short description of the tour..."
 
-#: includes/PostTypes.php
+#: includes/Permissions.php includes/PostTypes.php
 msgid "Turneler"
 msgstr "Tours"
 
@@ -939,6 +947,10 @@ msgstr "YouTube Video URL or ID"
 msgid "YouTube Videosu"
 msgstr "YouTube Video"
 
+#: includes/Permissions.php
+msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
+msgstr "Administrators can always do everything. In a ticked area a role can do what it can do with WordPress posts: for example an Author edits only their own songs and a Contributor cannot publish. Feedback contains personal data."
+
 #: includes/FeedbackHandler.php
 msgid "[Track Manager] Yeni Görüş: %1$s (%2$s)"
 msgstr "[Track Manager] New feedback: %1$s (%2$s)"
@@ -1007,6 +1019,10 @@ msgstr "Illustrator (shown below the cover)"
 msgid "Çizer eklenemedi. Aynı ad listede olabilir."
 msgstr "The illustrator could not be added. The name may already be listed."
 
+#: includes/Permissions.php
+msgid "Çizer listesini değiştirme izniniz yok."
+msgstr "You are not allowed to change the illustrator list."
+
 #: includes/Lists.php
 msgid "Çizeri Düzenle"
 msgstr "Edit Illustrator"
@@ -1062,6 +1078,10 @@ msgstr "Download (PDF)"
 #: blocks/track-card/index.js
 msgid "İndir (PDF) URL"
 msgstr "Download PDF URL"
+
+#: includes/Permissions.php
+msgid "İzinler"
+msgstr "Permissions"
 
 #: blocks/tour-card/index.js
 msgid "İzmir"
@@ -1143,7 +1163,7 @@ msgstr "Song, Album and Tour Page Template"
 msgid "Şarkı, Albüm ve Turne sayfaları için varsayılan renkleri, bölüm başlıklarını ve ortak arşiv buton linklerini buradan tanımlayabilirsiniz."
 msgstr "Set the default colours, section titles and shared archive button links for Song, Album and Tour pages here."
 
-#: includes/PostTypes.php
+#: includes/Permissions.php includes/PostTypes.php
 msgid "Şarkılar"
 msgstr "Songs"
 

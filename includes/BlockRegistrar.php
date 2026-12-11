@@ -46,6 +46,8 @@ final readonly class BlockRegistrar {
 					'defaultKaraokeUrl'     => $settings['default_karaoke_url'],
 					'showFeedback'          => (bool) $settings['show_feedback_default'],
 					'sectionTitles'         => Lists::titles(),
+					'canEditLists'          => current_user_can( 'manage_tm_lists' ),
+					'canAddAlbum'           => current_user_can( 'publish_tm_albums' ),
 				]
 			) . ';'
 		);

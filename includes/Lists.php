@@ -33,6 +33,26 @@ final class Lists {
 	public function register(): void {
 		add_action( 'init', [ $this, 'register_lists' ], 11 );
 		add_action( 'init', [ $this, 'seed_illustrators' ], 31 );
+		add_action( 'rest_api_init', [ $this, 'register_route' ] );
+	}
+
+	/** Saving the heading lists, for everyone allowed to manage lists. */
+	public function register_route(): void {
+		register_rest_route(
+			'track-manager/v1',
+			'/section-titles',
+			[
+				'methods'             => 'POST',
+				'permission_callback' => static fn(): bool => current_user_can( 'manage_tm_lists' ),
+				'callback'            => [ $this, 'save_titles' ],
+			]
+		);
+	}
+
+	public function save_titles( object $request ): array {
+		$titles = self::sanitize_titles( $request->get_json_params() );
+		update_option( self::TITLES_OPTION, $titles );
+		return $titles;
 	}
 
 	public function register_lists(): void {
@@ -51,6 +71,12 @@ final class Lists {
 				'show_in_menu'      => false,
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
+				'capabilities'      => [
+					'manage_terms' => 'manage_tm_lists',
+					'edit_terms'   => 'manage_tm_lists',
+					'delete_terms' => 'manage_tm_lists',
+					'assign_terms' => 'edit_posts',
+				],
 			]
 		);
 

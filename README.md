@@ -17,6 +17,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 - **Song page details**: section colours tinted from the main colour, topic hashtags, illustrator credit, narration video, per-section show/hide, editable section headings, and sharing via WhatsApp, Telegram, Signal or copied link.
 - **Song catalogue block**: card/list views, material icons, search in titles and lyrics, topic filter, sorting by year or title.
 - **Plain page template**: song, album and tour pages without theme title, author or date (can be switched off).
+- **Permissions table**: allow or block each non-administrator role per area; within an area WordPress role rules apply.
 - **Turkish and English** interface.
 - **Print-Ready**: Dedicated `@media print` stylesheet for printing lyrics, chords, and sheet music cleanly.
 
@@ -27,7 +28,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Installation
 
-1. Upload `track-manager-1.6.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
+1. Upload `track-manager-1.6.1.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
 2. Activate **Track Manager**.
 3. Open **Track Manager → Ayarlar** to configure your default palette, section titles, and archive URLs, then create **Albums**, **Tracks**, or **Tours**.
 
@@ -48,7 +49,7 @@ php tools/extract-strings.php    # refresh languages/track-manager.pot
 python3 tools/build-catalog.py   # rebuild the English files from tools/en_US.py
 ```
 
-To release, update the version and CHANGELOG, then push a `v1.6.0` style tag.
+To release, update the version and CHANGELOG, then push a `v1.6.1` style tag.
 
 ## License
 

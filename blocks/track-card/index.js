@@ -140,9 +140,7 @@
 		var open = useState( false );
 		var draft = useState( '' );
 		var error = useState( '' );
-		var canEdit = useSelect( function ( select ) {
-			return select( 'core' ).canUser( 'update', 'settings' );
-		}, [] );
+		var canEdit = DEFAULTS.canEditLists;
 		var list = all[ 0 ][ props.section ] || [];
 		var options = [ { value: '', label: __( 'Varsayılan', 'track-manager' ) + ( props.fallback ? ': ' + props.fallback : '' ) } ]
 			.concat( list.map( function ( name ) { return { value: name, label: name }; } ) );
@@ -155,7 +153,7 @@
 			var next = Object.assign( {}, DEFAULTS.sectionTitles );
 			next[ props.section ] = names;
 			error[ 1 ]( '' );
-			apiFetch( { path: '/wp/v2/settings', method: 'POST', data: { tm_section_titles: next } } )
+			apiFetch( { path: '/track-manager/v1/section-titles', method: 'POST', data: next } )
 				.then( function () {
 					// Shared by all three heading boxes.
 					DEFAULTS.sectionTitles = next;
@@ -239,7 +237,7 @@
 			.concat( props.albums.filter( function ( a ) { return props.selected.indexOf( a.id ) === -1; } ).map( function ( a ) {
 				return { value: String( a.id ), label: label( a ) };
 			} ) )
-			.concat( [ { value: 'new', label: __( '+ Yeni albüm ekle', 'track-manager' ) } ] );
+			.concat( DEFAULTS.canAddAlbum ? [ { value: 'new', label: __( '+ Yeni albüm ekle', 'track-manager' ) } ] : [] );
 
 		return el(
 			'div',
@@ -333,7 +331,7 @@
 					}, ( editing[ 0 ] ? '🗑 ' : on ? '✓ ' : '+ ' ) + term.name );
 				} )
 			),
-			el( Button, { variant: 'link', onClick: function () { editing[ 1 ]( ! editing[ 0 ] ); } }, editing[ 0 ] ? __( 'Düzenlemeyi bitir', 'track-manager' ) : __( 'Seçenekleri düzenle', 'track-manager' ) ),
+			DEFAULTS.canEditLists && el( Button, { variant: 'link', onClick: function () { editing[ 1 ]( ! editing[ 0 ] ); } }, editing[ 0 ] ? __( 'Düzenlemeyi bitir', 'track-manager' ) : __( 'Seçenekleri düzenle', 'track-manager' ) ),
 			editing[ 0 ] && el(
 				'div',
 				{ className: 'tm-ed-media-row' },

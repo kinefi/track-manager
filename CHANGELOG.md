@@ -3,6 +3,15 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.6.1] - 2026-12-11
+
+### Added
+- Permissions table in the settings: choose for each non-administrator role whether it may work with songs, albums, tours, lists (tags, illustrators, section headings) and feedback. No new roles; defaults match the previous behaviour.
+
+### Changed
+- Songs, albums and tours have their own capabilities, derived from the role's post capabilities.
+- Adding an illustrator and editing section headings in the song editor need the "lists" permission.
+
 ## [1.6.0] - 2026-12-11
 
 ### Added

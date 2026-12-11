@@ -3,7 +3,7 @@
  * Plugin Name:       Track Manager
  * Plugin URI:        https://github.com/kinefi/track-manager
  * Description:       Manage music catalogs with Tracks, Albums, and Tours using native Gutenberg blocks, chord-synced lyrics, multi-tab videos, and rich educational/press materials.
- * Version:           1.6.0
+ * Version:           1.6.1
  * Requires at least: 7.1
  * Requires PHP:      8.4
  * Author:            kinefi
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TM_VERSION', '1.6.0' );
+define( 'TM_VERSION', '1.6.1' );
 define( 'TM_PLUGIN_FILE', __FILE__ );
 define( 'TM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -64,6 +64,7 @@ final class Plugin {
 		( new ThemeTitle() )->register();
 		( new Lists() )->register();
 		( new PageTemplate() )->register();
+		( new Permissions() )->register();
 		( new Migration() )->register();
 	}
 }

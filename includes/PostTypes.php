@@ -38,6 +38,12 @@ final readonly class PostTypes {
 				'show_in_menu'      => false,
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
+				'capabilities'      => [
+					'manage_terms' => 'manage_tm_lists',
+					'edit_terms'   => 'manage_tm_lists',
+					'delete_terms' => 'manage_tm_lists',
+					'assign_terms' => 'edit_posts',
+				],
 				'rewrite'           => [ 'slug' => 'muzik-etiketi' ],
 			]
 		);
@@ -64,6 +70,8 @@ final readonly class PostTypes {
 				'template'     => [
 					[ 'track-manager/track-card' ],
 				],
+				'capability_type' => [ 'tm_track', 'tm_tracks' ],
+				'map_meta_cap'    => true,
 			]
 		);
 	}
@@ -89,6 +97,8 @@ final readonly class PostTypes {
 				'template'     => [
 					[ 'track-manager/album-card' ],
 				],
+				'capability_type' => [ 'tm_album', 'tm_albums' ],
+				'map_meta_cap'    => true,
 			]
 		);
 	}
@@ -114,6 +124,8 @@ final readonly class PostTypes {
 				'template'     => [
 					[ 'track-manager/tour-card' ],
 				],
+				'capability_type' => [ 'tm_tour', 'tm_tours' ],
+				'map_meta_cap'    => true,
 			]
 		);
 	}

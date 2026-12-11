@@ -1,0 +1,184 @@
+<?php
+
+declare(strict_types=1);
+
+namespace TrackManager;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Which non-administrator roles may work with which part of the plugin.
+ *
+ * No roles are added and nothing is written to them. The plugin's capabilities are worked out per request:
+ * inside an allowed area a user may do exactly what the WordPress role allows for posts (an author only
+ * their own songs, a contributor only drafts). Administrators may always do everything.
+ */
+final readonly class Permissions {
+	public const TYPES = [
+		'tracks' => 'tm_tracks',
+		'albums' => 'tm_albums',
+		'tours'  => 'tm_tours',
+	];
+
+	private const POST_CAPS = [
+		'edit_posts',
+		'edit_others_posts',
+		'edit_private_posts',
+		'edit_published_posts',
+		'publish_posts',
+		'read_private_posts',
+		'delete_posts',
+		'delete_others_posts',
+		'delete_private_posts',
+		'delete_published_posts',
+	];
+
+	public function register(): void {
+		add_filter( 'user_has_cap', [ $this, 'grant' ], 10, 4 );
+		add_filter( 'pre_insert_term', [ $this, 'guard_illustrators' ], 10, 2 );
+	}
+
+	/** Area => label, in the order of the settings table. */
+	public static function areas(): array {
+		return [
+			'tracks'   => __( 'Şarkılar', 'track-manager' ),
+			'albums'   => __( 'Albümler', 'track-manager' ),
+			'tours'    => __( 'Turneler', 'track-manager' ),
+			'lists'    => __( 'Listeler (etiket, çizer, başlık)', 'track-manager' ),
+			'feedback' => __( 'Görüşler', 'track-manager' ),
+		];
+	}
+
+	/**
+	 * The saved choice for a role, or the default: content like posts, lists for roles that manage
+	 * categories, feedback (personal data) for nobody.
+	 */
+	public static function role_allows( string $role, string $area, array $role_caps ): bool {
+		// Read the option directly: this runs on every capability check, possibly before translations load.
+		$saved = get_option( AdminMenu::OPTION_KEY, [] );
+		if ( isset( $saved['permissions'][ $role ] ) ) {
+			return ! empty( $saved['permissions'][ $role ][ $area ] );
+		}
+		return match ( $area ) {
+			'lists'    => ! empty( $role_caps['manage_categories'] ),
+			'feedback' => false,
+			default    => true,
+		};
+	}
+
+	/** Filter for "user_has_cap". */
+	public function grant( array $allcaps, array $caps, array $args, object $user ): array {
+		$admin   = ! empty( $allcaps['manage_options'] );
+		$allowed = static function ( string $area ) use ( $admin, $allcaps, $user ): bool {
+			if ( $admin ) {
+				return true;
+			}
+			foreach ( (array) $user->roles as $role ) {
+				if ( self::role_allows( $role, $area, $allcaps ) ) {
+					return true;
+				}
+			}
+			return false;
+		};
+		$writes  = $admin || ! empty( $allcaps['edit_posts'] );
+		$any     = false;
+
+		foreach ( self::TYPES as $area => $plural ) {
+			if ( ! $allowed( $area ) ) {
+				continue;
+			}
+			foreach ( self::POST_CAPS as $cap ) {
+				if ( ! empty( $allcaps[ $cap ] ) ) {
+					$allcaps[ str_replace( '_posts', '_' . $plural, $cap ) ] = true;
+					$any = true;
+				}
+			}
+		}
+		foreach ( [ 'lists' => 'manage_tm_lists', 'feedback' => 'manage_tm_feedback' ] as $area => $cap ) {
+			if ( $writes && $allowed( $area ) ) {
+				$allcaps[ $cap ] = true;
+				$any             = true;
+			}
+		}
+		if ( $any ) {
+			$allcaps['tm_access'] = true; // Shows the "Track Manager" menu.
+		}
+
+		return $allcaps;
+	}
+
+	/**
+	 * WordPress lets everyone who writes posts create terms of a flat taxonomy from the editor.
+	 * Illustrators are a fixed list, so adding one needs the "lists" permission.
+	 */
+	public function guard_illustrators( mixed $term, string $taxonomy ): mixed {
+		if ( Lists::ILLUSTRATOR === $taxonomy && wp_is_serving_rest_request() && ! current_user_can( 'manage_tm_lists' ) ) {
+			return new \WP_Error( 'tm_forbidden', __( 'Çizer listesini değiştirme izniniz yok.', 'track-manager' ), [ 'status' => 403 ] );
+		}
+		return $term;
+	}
+
+	/** Roles shown in the settings table: those that can write, except administrators. */
+	public static function configurable_roles(): array {
+		return array_filter(
+			wp_roles()->roles,
+			static fn( array $role ): bool => ! empty( $role['capabilities']['edit_posts'] ) && empty( $role['capabilities']['manage_options'] )
+		);
+	}
+
+	/** Cleans the submitted table. A role listed with no box ticked is allowed nothing. */
+	public static function sanitize( mixed $input ): array {
+		$clean = [];
+		foreach ( is_array( $input ) ? $input : [] as $role => $areas ) {
+			$role = sanitize_key( $role );
+			if ( '' === $role || ! is_array( $areas ) ) {
+				continue;
+			}
+			$clean[ $role ] = [];
+			foreach ( array_keys( self::areas() ) as $area ) {
+				if ( ! empty( $areas[ $area ] ) ) {
+					$clean[ $role ][ $area ] = 1;
+				}
+			}
+		}
+		return $clean;
+	}
+
+	public static function render_table(): void {
+		$areas = self::areas();
+		?>
+		<h2><?php esc_html_e( 'İzinler', 'track-manager' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir.', 'track-manager' ); ?></p>
+		<table class="widefat striped" style="max-width: 900px;">
+			<thead>
+				<tr>
+					<th scope="col"><?php esc_html_e( 'Rol', 'track-manager' ); ?></th>
+					<?php foreach ( $areas as $label ) : ?>
+						<th scope="col"><?php echo esc_html( $label ); ?></th>
+					<?php endforeach; ?>
+				</tr>
+			</thead>
+			<tbody>
+				<?php foreach ( self::configurable_roles() as $slug => $role ) : ?>
+					<?php $name = 'tm_settings[permissions][' . $slug . ']'; ?>
+					<tr>
+						<th scope="row">
+							<?php echo esc_html( translate_user_role( $role['name'] ) ); ?>
+							<input type="hidden" name="<?php echo esc_attr( $name . '[_]' ); ?>" value="1">
+						</th>
+						<?php foreach ( $areas as $area => $label ) : ?>
+							<td>
+								<input type="checkbox" name="<?php echo esc_attr( $name . '[' . $area . ']' ); ?>" value="1"
+									aria-label="<?php echo esc_attr( translate_user_role( $role['name'] ) . ': ' . $label ); ?>"
+									<?php checked( self::role_allows( $slug, $area, $role['capabilities'] ) ); ?>>
+							</td>
+						<?php endforeach; ?>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+		<?php
+	}
+}
