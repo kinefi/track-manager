@@ -227,6 +227,10 @@ msgstr ""
 msgid "Bu bölümü sayfada göster"
 msgstr ""
 
+#: includes/Updater.php
+msgid "Bu işlem için yetkiniz yok."
+msgstr ""
+
 #: blocks/album-card/index.js
 msgid "Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir."
 msgstr ""
@@ -315,6 +319,10 @@ msgstr ""
 msgid "Genel ayar"
 msgstr ""
 
+#: includes/Updater.php
+msgid "GitHub'a ulaşılamadı. Biraz sonra tekrar deneyin."
+msgstr ""
+
 #: includes/TemplateHelper.php
 msgid "Gönder"
 msgstr ""
@@ -369,6 +377,10 @@ msgstr ""
 
 #: includes/Assets.php includes/FeedbackHandler.php
 msgid "Görüşünüz için teşekkür ederiz!"
+msgstr ""
+
+#: includes/Updater.php
+msgid "Güncellemeyi şimdi denetle"
 msgstr ""
 
 #: blocks/album-card/index.js
@@ -429,6 +441,10 @@ msgstr ""
 
 #: includes/Assets.php
 msgid "Kopyalandı!"
+msgstr ""
+
+#: includes/Updater.php
+msgid "Kurulu sürüm %s güncel."
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -909,6 +925,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Yeni seçenek"
+msgstr ""
+
+#: includes/Updater.php
+msgid "Yeni sürüm var: %2$s (kurulu: %1$s). Eklentiler sayfasından güncelleyebilirsiniz."
 msgstr ""
 
 #: includes/Lists.php

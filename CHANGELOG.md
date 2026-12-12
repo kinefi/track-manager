@@ -3,6 +3,15 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] - 2026-12-12
+
+### Added
+- Update notices from GitHub releases, as in Konser Takvimi: once a day the plugin asks GitHub for the latest release and WordPress shows the usual update notice on the Plugins screen. Nothing is installed automatically. **Settings → Check for updates now** checks at once.
+- The plugin header carries `Update URI`, so WordPress never offers an unrelated wordpress.org plugin of the same name.
+
+### Privacy
+- The daily check contacts `api.github.com` and sends only the plugin version and the site address in the User-Agent header.
+
 ## [1.6.1] - 2026-12-11
 
 ### Added

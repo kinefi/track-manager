@@ -227,6 +227,10 @@ msgstr "No tracks are linked to this album yet. Select this album while editing 
 msgid "Bu bölümü sayfada göster"
 msgstr "Show this section on the page"
 
+#: includes/Updater.php
+msgid "Bu işlem için yetkiniz yok."
+msgstr "You are not allowed to do this."
+
 #: blocks/album-card/index.js
 msgid "Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir."
 msgstr "This list is automatic: select this album while editing a track and the track appears here."
@@ -315,6 +319,10 @@ msgstr "Activity Book"
 msgid "Genel ayar"
 msgstr "Global setting"
 
+#: includes/Updater.php
+msgid "GitHub'a ulaşılamadı. Biraz sonra tekrar deneyin."
+msgstr "GitHub could not be reached. Try again in a moment."
+
 #: includes/TemplateHelper.php
 msgid "Gönder"
 msgstr "Send"
@@ -370,6 +378,10 @@ msgstr "View Feedback"
 #: includes/Assets.php includes/FeedbackHandler.php
 msgid "Görüşünüz için teşekkür ederiz!"
 msgstr "Thank you for your feedback!"
+
+#: includes/Updater.php
+msgid "Güncellemeyi şimdi denetle"
+msgstr "Check for updates now"
 
 #: blocks/album-card/index.js
 msgid "Henüz bu albüme bağlanmış bir şarkı yok."
@@ -430,6 +442,10 @@ msgstr "Live Recording"
 #: includes/Assets.php
 msgid "Kopyalandı!"
 msgstr "Copied!"
+
+#: includes/Updater.php
+msgid "Kurulu sürüm %s güncel."
+msgstr "Installed version %s is up to date."
 
 #: blocks/track-card/index.js
 msgid "Kısa Açıklama"
@@ -910,6 +926,10 @@ msgstr "Header colour used for songs, albums and tours that have no colour of th
 #: blocks/track-card/index.js
 msgid "Yeni seçenek"
 msgstr "New option"
+
+#: includes/Updater.php
+msgid "Yeni sürüm var: %2$s (kurulu: %1$s). Eklentiler sayfasından güncelleyebilirsiniz."
+msgstr "A new version is available: %2$s (installed: %1$s). You can update it on the Plugins page."
 
 #: includes/Lists.php
 msgid "Yeni Çizer Ekle"

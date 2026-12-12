@@ -26,7 +26,7 @@ Müzisyenler, gruplar, eğitimciler ve bağımsız yapımlar için **Şarkı**, 
 
 ## Kurulum
 
-1. `track-manager-1.6.1.zip` dosyasını **Eklentiler → Yeni Ekle → Eklenti Yükle** ile yükleyin.
+1. `track-manager-1.7.0.zip` dosyasını **Eklentiler → Yeni Ekle → Eklenti Yükle** ile yükleyin.
 2. **Track Manager** eklentisini etkinleştirin.
 3. **Track Manager → Ayarlar** bölümünü doldurup albüm, şarkı veya turne oluşturun.
 
@@ -39,6 +39,10 @@ Müzisyenler, gruplar, eğitimciler ve bağımsız yapımlar için **Şarkı**, 
 - Sade şablon yerine temanın şablonu seçilirse klasik temalar kartın üstüne kendi başlığını basar.
 - Oyun: bu sitedeki bir sayfanın adresini (tema üstlüğü ve altlığı olmadan gösterilir) veya yayında olan bir HTML dosyasının adresini girin. WordPress ortam kütüphanesi varsayılan olarak `.html` yüklemeyi kabul etmez.
 
+## Güncellemeler
+
+Eklenti günde bir kez GitHub'dan `kinefi/track-manager` deposunun son sürümünü sorar. Kurulu sürümden yeniyse WordPress **Eklentiler** ekranında olağan güncelleme bildirimini gösterir ve tek tıkla güncellersiniz; hiçbir şey kendiliğinden kurulmaz. Yalnızca bu depodaki sürümün `track-manager-X.Y.Z.zip` dosyası kabul edilir. İstek, User-Agent başlığında eklenti sürümünü ve site adresini gönderir, başka bir şey göndermez. **Track Manager → Ayarlar** sayfasındaki düğme hemen denetler. Güncelleme yayınlamak için: sürümü artırın, CHANGELOG girişi ekleyin, sonra `git tag vX.Y.Z && git push origin vX.Y.Z` (sürüm akışı ZIP'i oluşturur).
+
 ## Geliştirme
 
 ```sh
@@ -47,7 +51,7 @@ php tools/extract-strings.php    # languages/track-manager.pot dosyasını yenil
 python3 tools/build-catalog.py   # tools/en_US.py'den İngilizce dosyaları üretir
 ```
 
-Sürüm yayımlamak için sürüm numarasını ve CHANGELOG'u güncelleyip `v1.6.1` biçiminde etiket gönderin.
+Sürüm yayımlamak için sürüm numarasını ve CHANGELOG'u güncelleyip `v1.7.0` biçiminde etiket gönderin.
 
 ## Lisans
 

@@ -72,7 +72,7 @@ function get_terms() { return array( 7 ); }
 function wp_delete_term( $id ) { $GLOBALS['wp']['terms_deleted'][] = $id; }
 function is_wp_error() { return false; }
 function get_transient( $k ) { return $GLOBALS['wp']['transients'][ $k ] ?? false; }
-function set_transient( $k, $v ) { $GLOBALS['wp']['transients'][ $k ] = $v; return true; }
+function set_transient( $k, $v, $ttl = 0 ) { $GLOBALS['wp']['transients'][ $k ] = $v; $GLOBALS['wp']['ttl'][ $k ] = $ttl; return true; }
 function apply_filters( $hook, $value ) { return $value; }
 function wp_salt() { return 'salt'; }
 function wp_mail( ...$args ) { $GLOBALS['wp']['mail'][] = $args; return false; } // A broken mail server.
@@ -97,6 +97,11 @@ function add_query_arg( $key, $value, $url ) { return $url . ( str_contains( $ur
 function get_permalink( $id ) { return "https://example.org/?p=$id"; }
 function get_term_link( $t ) { return 'https://example.org/etiket/'; }
 function term_exists( $name ) { return in_array( $name, $GLOBALS['wp']['terms'] ?? array(), true ); }
+define( 'DAY_IN_SECONDS', 86400 );
+function delete_transient( $k ) { unset( $GLOBALS['wp']['transients'][ $k ] ); return true; }
+function delete_site_transient( $k ) { $GLOBALS['wp']['site_deleted'][] = $k; return true; }
+function plugin_basename( $f ) { return 'track-manager/' . basename( $f ); }
+function home_url() { return 'https://example.org'; }
 function wp_insert_term( $name ) { $GLOBALS['wp']['terms'][] = $name; }
 function sanitize_key( $k ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) ); }
 function wp_is_serving_rest_request() { return $GLOBALS['wp']['rest'] ?? false; }

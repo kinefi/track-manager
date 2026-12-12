@@ -28,7 +28,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 
 ## Installation
 
-1. Upload `track-manager-1.6.1.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
+1. Upload `track-manager-1.7.0.zip` via **Plugins → Add New → Upload Plugin** in your WordPress admin dashboard.
 2. Activate **Track Manager**.
 3. Open **Track Manager → Ayarlar** to configure your default palette, section titles, and archive URLs, then create **Albums**, **Tracks**, or **Tours**.
 
@@ -41,6 +41,10 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 - With the theme's template selected instead of the plain one, classic themes print their own title above the card.
 - Games: enter the address of a page on this site (it is shown without theme header and footer) or of a hosted HTML file. WordPress does not accept `.html` uploads in the media library by default.
 
+## Updates
+
+Once a day the plugin asks GitHub for the latest release of `kinefi/track-manager`. When it is newer than the installed version, WordPress shows the usual update notice on the **Plugins** screen and you update with one click; nothing is installed automatically. Only the release's `track-manager-X.Y.Z.zip` of this repository is accepted. The request sends the plugin version and the site address in the User-Agent header and nothing else. **Track Manager → Settings** has a button to check at once. To publish an update: raise the version, add a CHANGELOG entry, then `git tag vX.Y.Z && git push origin vX.Y.Z` (the release workflow builds the zip).
+
 ## Development
 
 ```sh
@@ -49,7 +53,7 @@ php tools/extract-strings.php    # refresh languages/track-manager.pot
 python3 tools/build-catalog.py   # rebuild the English files from tools/en_US.py
 ```
 
-To release, update the version and CHANGELOG, then push a `v1.6.1` style tag.
+To release, update the version and CHANGELOG, then push a `v1.7.0` style tag.
 
 ## License
 

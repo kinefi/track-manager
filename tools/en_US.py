@@ -1,5 +1,10 @@
 # English translations, keyed by the Turkish source string.
 T = {
+    'Bu işlem için yetkiniz yok.': 'You are not allowed to do this.',
+    "GitHub'a ulaşılamadı. Biraz sonra tekrar deneyin.": 'GitHub could not be reached. Try again in a moment.',
+    'Güncellemeyi şimdi denetle': 'Check for updates now',
+    'Kurulu sürüm %s güncel.': 'Installed version %s is up to date.',
+    'Yeni sürüm var: %2$s (kurulu: %1$s). Eklentiler sayfasından güncelleyebilirsiniz.': 'A new version is available: %2$s (installed: %1$s). You can update it on the Plugins page.',
     'Listeler (etiket, çizer, başlık)': 'Lists (tags, illustrators, headings)',
     'Rol': 'Role',
     'Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir.': 'Administrators can always do everything. In a ticked area a role can do what it can do with WordPress posts: for example an Author edits only their own songs and a Contributor cannot publish. Feedback contains personal data.',

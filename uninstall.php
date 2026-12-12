@@ -49,3 +49,4 @@ delete_option( 'tm_section_titles' );
 delete_option( 'tm_illustrators_seeded' );
 delete_option( 'tm_settings' );
 delete_option( 'tm_db_version' );
+delete_transient( 'tm_update_release' );

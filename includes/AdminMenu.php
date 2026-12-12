@@ -148,6 +148,7 @@ final readonly class AdminMenu {
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Track Manager — Genel Ayarlar', 'track-manager' ); ?></h1>
 			<p class="description"><?php esc_html_e( 'Şarkı, Albüm ve Turne sayfaları için varsayılan renkleri, bölüm başlıklarını ve ortak arşiv buton linklerini buradan tanımlayabilirsiniz.', 'track-manager' ); ?></p>
+			<?php Updater::render_box(); ?>
 
 			<form method="post" action="options.php">
 				<?php settings_fields( 'tm_settings_group' ); ?>
