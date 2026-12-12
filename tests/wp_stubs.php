@@ -102,6 +102,10 @@ function delete_transient( $k ) { unset( $GLOBALS['wp']['transients'][ $k ] ); r
 function delete_site_transient( $k ) { $GLOBALS['wp']['site_deleted'][] = $k; return true; }
 function plugin_basename( $f ) { return 'track-manager/' . basename( $f ); }
 function home_url() { return 'https://example.org'; }
+function get_role( $r ) { return $GLOBALS['wp']['roles'][ $r ] ?? null; }
+function add_role( $r, $n, $caps ) { $GLOBALS['wp']['roles'][ $r ] = new class( $caps ) { public function __construct( public array $caps ) {} public function add_cap( $c, $g = true ) { $this->caps[ $c ] = $g; } }; return $GLOBALS['wp']['roles'][ $r ]; }
+function admin_url( $p = '' ) { return 'https://example.org/wp-admin/' . $p; }
+function remove_role( $r ) {}
 function wp_insert_term( $name ) { $GLOBALS['wp']['terms'][] = $name; }
 function sanitize_key( $k ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) ); }
 function wp_is_serving_rest_request() { return $GLOBALS['wp']['rest'] ?? false; }

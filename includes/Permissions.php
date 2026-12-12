@@ -35,9 +35,55 @@ final readonly class Permissions {
 		'delete_published_posts',
 	];
 
+	public const ROLE         = 'tm_song_editor';
+	public const ROLE_VERSION = '1';
+
 	public function register(): void {
+		add_action( 'init', [ $this, 'sync_role' ], 9 );
+		add_filter( 'login_redirect', [ $this, 'login_redirect' ], 10, 3 );
 		add_filter( 'user_has_cap', [ $this, 'grant' ], 10, 4 );
 		add_filter( 'pre_insert_term', [ $this, 'guard_illustrators' ], 10, 2 );
+	}
+
+	/** Capabilities of the song editor role: songs of their own and uploads, nothing else on the site. */
+	public static function role_caps(): array {
+		return array_fill_keys(
+			[
+				'read',
+				'upload_files',
+				'edit_tm_tracks',
+				'publish_tm_tracks',
+				'edit_published_tm_tracks',
+				'delete_tm_tracks',
+				'delete_published_tm_tracks',
+				'tm_access',
+			],
+			true
+		);
+	}
+
+	/** Creates the role, or brings an existing one up to date. Runs once per role version. */
+	public function sync_role(): void {
+		if ( self::ROLE_VERSION === get_option( 'tm_role_version' ) ) {
+			return;
+		}
+		$role = get_role( self::ROLE );
+		if ( null === $role ) {
+			add_role( self::ROLE, __( 'Şarkı Editörü', 'track-manager' ), self::role_caps() );
+		} else {
+			foreach ( self::role_caps() as $cap => $grant ) {
+				$role->add_cap( $cap, $grant );
+			}
+		}
+		update_option( 'tm_role_version', self::ROLE_VERSION );
+	}
+
+	/** After logging in, the song editor lands on the song list instead of the dashboard. */
+	public function login_redirect( string $redirect, string $requested, mixed $user ): string {
+		if ( is_object( $user ) && in_array( self::ROLE, (array) ( $user->roles ?? [] ), true ) && '' === $requested ) {
+			return admin_url( 'edit.php?post_type=tm_track' );
+		}
+		return $redirect;
 	}
 
 	/** Area => label, in the order of the settings table. */

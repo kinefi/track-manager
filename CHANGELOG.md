@@ -3,6 +3,15 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.7.1] - 2026-12-12
+
+### Added
+- **Song Editor** role (`tm_song_editor`) for people who should only enter songs: they can write, publish and delete their own songs and upload media, and nothing else on the site (no posts, pages, comments, albums or tours). After logging in they land on the song list. Existing roles are not touched. The role is removed on uninstall only when "delete all content" is switched on.
+
+### Changed
+- Assigning tags and illustrators needs the plugin's own access capability instead of `edit_posts`.
+- `block.json` files no longer carry a version, and the README no longer names one. A new release changes the version only in `track-manager.php` and the CHANGELOG.
+
 ## [1.7.0] - 2026-12-12
 
 ### Added

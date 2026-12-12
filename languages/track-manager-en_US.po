@@ -1119,6 +1119,10 @@ msgstr "Content Type"
 msgid "Şarkı"
 msgstr "Song"
 
+#: includes/Permissions.php
+msgid "Şarkı Editörü"
+msgstr "Song Editor"
+
 #: blocks/track-card/index.js
 msgid "Şarkı Hikayesi / Kısa Açıklama (Kapak görselinin altında görünür)"
 msgstr "Song Story / Short Description (shown under the cover)"

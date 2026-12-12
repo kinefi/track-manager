@@ -1119,6 +1119,10 @@ msgstr ""
 msgid "Şarkı"
 msgstr ""
 
+#: includes/Permissions.php
+msgid "Şarkı Editörü"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Şarkı Hikayesi / Kısa Açıklama (Kapak görselinin altında görünür)"
 msgstr ""

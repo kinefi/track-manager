@@ -1,5 +1,6 @@
 # English translations, keyed by the Turkish source string.
 T = {
+    'Şarkı Editörü': 'Song Editor',
     'Bu işlem için yetkiniz yok.': 'You are not allowed to do this.',
     "GitHub'a ulaşılamadı. Biraz sonra tekrar deneyin.": 'GitHub could not be reached. Try again in a moment.',
     'Güncellemeyi şimdi denetle': 'Check for updates now',

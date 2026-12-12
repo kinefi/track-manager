@@ -16,6 +16,7 @@ Müzisyenler, gruplar, eğitimciler ve bağımsız yapımlar için **Şarkı**, 
 - **Şarkı sayfası:** Ana renkten türetilen bölüm renkleri, konu etiketleri, çizer adı, seslendirme videosu, bölüm gösterme/gizleme, düzenlenebilir başlık listeleri; WhatsApp, Telegram, Signal ve link kopyalama.
 - **Şarkı kataloğu bloğu:** Kart/liste görünümü, materyal ikonları, ad ve sözlerde arama, etiket filtresi, yıla veya ada göre sıralama.
 - **Sade sayfa şablonu:** Şarkı, albüm ve turne sayfalarında tema başlığı, yazar ve tarih görünmez (kapatılabilir).
+- **Şarkı Editörü rolü:** Yalnız kendi şarkılarını girebilen ve medya yükleyebilen hazır rol.
 - **İzin tablosu:** Yönetici dışındaki her rol için bölüm bazında izin; bölüm içinde WordPress rol kuralları geçerlidir.
 - **Türkçe ve İngilizce** arayüz.
 
@@ -26,7 +27,7 @@ Müzisyenler, gruplar, eğitimciler ve bağımsız yapımlar için **Şarkı**, 
 
 ## Kurulum
 
-1. `track-manager-1.7.0.zip` dosyasını **Eklentiler → Yeni Ekle → Eklenti Yükle** ile yükleyin.
+1. [Son sürümden](https://github.com/kinefi/track-manager/releases/latest) (**Assets** bölümü) `track-manager-X.Y.Z.zip` dosyasını indirin ve **Eklentiler → Yeni Ekle → Eklenti Yükle** ile yükleyin.
 2. **Track Manager** eklentisini etkinleştirin.
 3. **Track Manager → Ayarlar** bölümünü doldurup albüm, şarkı veya turne oluşturun.
 
@@ -51,7 +52,7 @@ php tools/extract-strings.php    # languages/track-manager.pot dosyasını yenil
 python3 tools/build-catalog.py   # tools/en_US.py'den İngilizce dosyaları üretir
 ```
 
-Sürüm yayımlamak için sürüm numarasını ve CHANGELOG'u güncelleyip `v1.7.0` biçiminde etiket gönderin.
+Sürüm yayımlamak için sürüm numarasını ve CHANGELOG'u güncelleyip `vX.Y.Z` biçiminde etiket gönderin.
 
 ## Lisans
 

@@ -33,3 +33,22 @@ $GLOBALS['wp']['rest'] = true;
 check( $guard->guard_illustrators( 'x', 'tm_illustrator' ) instanceof WP_Error && 'x' === $guard->guard_illustrators( 'x', 'tm_tag' ), 'editor cannot add illustrators without permission' );
 $GLOBALS['wp']['can'] = array( 'manage_tm_lists' );
 check( 'x' === $guard->guard_illustrators( 'x', 'tm_illustrator' ), 'allowed with permission' );
+
+// Song editor role.
+$caps = Permissions::role_caps();
+foreach ( array( 'edit_posts', 'publish_posts', 'edit_pages', 'moderate_comments', 'manage_options', 'edit_tm_albums', 'edit_tm_tours', 'edit_others_tm_tracks', 'manage_tm_lists', 'manage_tm_feedback' ) as $cap ) {
+	check( ! isset( $caps[ $cap ] ), "song editor has no $cap" );
+}
+check( isset( $caps['edit_tm_tracks'], $caps['publish_tm_tracks'], $caps['upload_files'], $caps['tm_access'] ), 'song editor can enter songs and upload' );
+$perm = new Permissions();
+$perm->sync_role();
+check( isset( $GLOBALS['wp']['roles']['tm_song_editor'] ) && '1' === get_option( 'tm_role_version' ), 'role created once' );
+$GLOBALS['wp']['roles']['tm_song_editor']->caps = array( 'read' => true );
+$perm->sync_role();
+check( array( 'read' => true ) === $GLOBALS['wp']['roles']['tm_song_editor']->caps, 'not rewritten on every request' );
+$GLOBALS['wp']['options']['tm_role_version'] = '0';
+$perm->sync_role();
+check( isset( $GLOBALS['wp']['roles']['tm_song_editor']->caps['publish_tm_tracks'] ), 'existing role brought up to date' );
+$editor_user = (object) array( 'roles' => array( 'tm_song_editor' ) );
+check( 'https://example.org/wp-admin/edit.php?post_type=tm_track' === $perm->login_redirect( 'x', '', $editor_user ), 'lands on the song list' );
+check( 'x' === $perm->login_redirect( 'x', '', (object) array( 'roles' => array( 'editor' ) ) ) && 'x' === $perm->login_redirect( 'x', 'back', $editor_user ), 'others and explicit targets untouched' );

@@ -75,7 +75,7 @@ final class Lists {
 					'manage_terms' => 'manage_tm_lists',
 					'edit_terms'   => 'manage_tm_lists',
 					'delete_terms' => 'manage_tm_lists',
-					'assign_terms' => 'edit_posts',
+					'assign_terms' => 'tm_access',
 				],
 			]
 		);

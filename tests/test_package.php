@@ -4,7 +4,7 @@ require __DIR__ . '/wp_stubs.php';
 $root = dirname( __DIR__ );
 foreach ( glob( $root . '/blocks/*/block.json' ) as $file ) {
 	$block = json_decode( file_get_contents( $file ), true );
-	check( TM_VERSION === $block['version'], basename( dirname( $file ) ) . ' version' );
+	check( ! isset( $block['version'] ), basename( dirname( $file ) ) . ' has no version to keep in sync' );
 	check( 'tm-editor' === $block['editorStyle'] && 'tm-frontend' === $block['style'], 'styles reach the editor iframe' );
 	check( ! isset( $block['attributes']['showFeedback']['default'] ), 'no attribute default hides the setting' );
 }

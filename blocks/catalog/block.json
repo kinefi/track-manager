@@ -2,7 +2,6 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "track-manager/catalog",
-  "version": "1.7.0",
   "title": "Şarkı Kataloğu (Catalog)",
   "category": "track-manager",
   "icon": "grid-view",
