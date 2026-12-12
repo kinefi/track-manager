@@ -161,7 +161,7 @@ final readonly class Updater {
 		}
 		check_admin_referer( self::ACTION );
 		$result = self::check_now();
-		wp_safe_redirect( add_query_arg( 'tm_update', $result['status'] . ':' . $result['version'], admin_url( 'admin.php?page=' . AdminMenu::MENU_SLUG ) ) );
+		wp_safe_redirect( add_query_arg( 'tm_update', $result['status'] . ':' . $result['version'], admin_url( 'admin.php?page=' . AdminMenu::SETTINGS_SLUG ) ) );
 		exit;
 	}
 

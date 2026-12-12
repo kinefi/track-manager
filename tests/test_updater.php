@@ -74,3 +74,9 @@ $respond( $release( 'v' . TM_VERSION ) );
 check( 'current' === Updater::check_now()['status'], 'check now: current' );
 $respond( array(), 404 );
 check( 'error' === Updater::check_now()['status'], 'check now: error' );
+
+// The redirect after "check now" must land on the registered settings page, not on the menu parent.
+$menu = file_get_contents( dirname( __DIR__ ) . '/includes/AdminMenu.php' );
+check( str_contains( $menu, "self::SETTINGS_SLUG,\n\t\t\t[ \$this, 'render_settings_page' ]" ), 'settings page uses the shared slug' );
+check( str_contains( file_get_contents( dirname( __DIR__ ) . '/includes/Updater.php' ), 'AdminMenu::SETTINGS_SLUG' ), 'check now returns to the settings page' );
+check( 'tm-settings' === \TrackManager\AdminMenu::SETTINGS_SLUG, 'settings slug unchanged' );

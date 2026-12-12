@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final readonly class AdminMenu {
 	public const MENU_SLUG  = 'track-manager';
 	public const OPTION_KEY = 'tm_settings';
+	public const SETTINGS_SLUG = 'tm-settings';
 
 	public static function get_settings(): array {
 		$defaults = [
@@ -76,7 +77,7 @@ final readonly class AdminMenu {
 			__( 'Track Manager Ayarları', 'track-manager' ),
 			__( 'Ayarlar', 'track-manager' ),
 			'manage_options',
-			'tm-settings',
+			self::SETTINGS_SLUG,
 			[ $this, 'render_settings_page' ]
 		);
 	}
