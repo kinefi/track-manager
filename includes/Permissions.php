@@ -40,6 +40,7 @@ final readonly class Permissions {
 
 	public function register(): void {
 		add_action( 'init', [ $this, 'sync_role' ], 9 );
+		add_action( 'admin_menu', [ $this, 'allow_new_item_page' ], 999 );
 		add_filter( 'login_redirect', [ $this, 'login_redirect' ], 10, 3 );
 		add_filter( 'user_has_cap', [ $this, 'grant' ], 10, 4 );
 		add_filter( 'pre_insert_term', [ $this, 'guard_illustrators' ], 10, 2 );
@@ -76,6 +77,28 @@ final readonly class Permissions {
 			}
 		}
 		update_option( 'tm_role_version', self::ROLE_VERSION );
+	}
+
+	/**
+	 * A WordPress core flaw: a post type placed in a custom menu (ours) has its "Add New" page refused with
+	 * "not allowed to access this page" for users without the plain "edit_posts" capability, because the core
+	 * Posts menu marks post-new.php as forbidden for them. Taking that one entry out of the menu for this
+	 * request lets the real capability check (create_posts of the song, album or tour) decide.
+	 * See https://core.trac.wordpress.org/ticket/16808.
+	 */
+	public function allow_new_item_page(): void {
+		global $pagenow;
+		if ( 'post-new.php' !== ( $pagenow ?? '' ) || current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+		$type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( (string) $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads which page is being opened.
+		if ( ! in_array( $type, [ 'tm_track', 'tm_album', 'tm_tour' ], true ) ) {
+			return;
+		}
+		$object = get_post_type_object( $type );
+		if ( $object && current_user_can( $object->cap->create_posts ) ) {
+			remove_submenu_page( 'edit.php', 'post-new.php' );
+		}
 	}
 
 	/** After logging in, the song editor lands on the song list instead of the dashboard. */

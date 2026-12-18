@@ -106,6 +106,8 @@ function get_role( $r ) { return $GLOBALS['wp']['roles'][ $r ] ?? null; }
 function add_role( $r, $n, $caps ) { $GLOBALS['wp']['roles'][ $r ] = new class( $caps ) { public function __construct( public array $caps ) {} public function add_cap( $c, $g = true ) { $this->caps[ $c ] = $g; } }; return $GLOBALS['wp']['roles'][ $r ]; }
 function admin_url( $p = '' ) { return 'https://example.org/wp-admin/' . $p; }
 function remove_role( $r ) {}
+function get_post_type_object( $t ) { return (object) array( 'cap' => (object) array( 'create_posts' => 'edit_' . $t . 's' ) ); }
+function remove_submenu_page( $p, $s ) { $GLOBALS['wp']['removed_submenu'][] = array( $p, $s ); }
 function wp_insert_term( $name ) { $GLOBALS['wp']['terms'][] = $name; }
 function sanitize_key( $k ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) ); }
 function wp_is_serving_rest_request() { return $GLOBALS['wp']['rest'] ?? false; }

@@ -3,6 +3,14 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.7.2] - 2026-12-18
+
+### Fixed
+- Song Editor (and any role without the plain post capability) got "not allowed to access this page" when opening **New Song**. This is a WordPress core flaw for post types placed in a custom menu; the plugin now works around it for its own post types.
+
+### Changed
+- The permissions table shows the Song Editor role as a locked row (songs only).
+
 ## [1.7.1] - 2026-12-12
 
 ### Added
