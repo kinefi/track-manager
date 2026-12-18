@@ -1123,6 +1123,10 @@ msgstr "Song"
 msgid "Şarkı Editörü"
 msgstr "Song Editor"
 
+#: includes/Permissions.php
+msgid "Şarkı Editörü rolünün yetkileri sabittir: yalnız kendi şarkılarını girer ve medya yükler. Bu satır bilgi içindir, değiştirilemez."
+msgstr "The Song Editor role has fixed permissions: it can only enter its own songs and upload media. This row is for information and cannot be changed."
+
 #: blocks/track-card/index.js
 msgid "Şarkı Hikayesi / Kısa Açıklama (Kapak görselinin altında görünür)"
 msgstr "Song Story / Short Description (shown under the cover)"

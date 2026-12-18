@@ -1,5 +1,6 @@
 # English translations, keyed by the Turkish source string.
 T = {
+    'Şarkı Editörü rolünün yetkileri sabittir: yalnız kendi şarkılarını girer ve medya yükler. Bu satır bilgi içindir, değiştirilemez.': 'The Song Editor role has fixed permissions: it can only enter its own songs and upload media. This row is for information and cannot be changed.',
     'Şarkı Editörü': 'Song Editor',
     'Bu işlem için yetkiniz yok.': 'You are not allowed to do this.',
     "GitHub'a ulaşılamadı. Biraz sonra tekrar deneyin.": 'GitHub could not be reached. Try again in a moment.',

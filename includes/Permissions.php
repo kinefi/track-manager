@@ -223,8 +223,22 @@ final readonly class Permissions {
 						<?php endforeach; ?>
 					</tr>
 				<?php endforeach; ?>
+				<?php $song_editor = get_role( self::ROLE ); ?>
+				<?php if ( null !== $song_editor ) : ?>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Şarkı Editörü', 'track-manager' ); ?></th>
+						<?php foreach ( $areas as $area => $label ) : ?>
+							<td>
+								<input type="checkbox" disabled
+									aria-label="<?php echo esc_attr( __( 'Şarkı Editörü', 'track-manager' ) . ': ' . $label ); ?>"
+									<?php checked( 'tracks' === $area ); ?>>
+							</td>
+						<?php endforeach; ?>
+					</tr>
+				<?php endif; ?>
 			</tbody>
 		</table>
+		<p class="description"><?php esc_html_e( 'Şarkı Editörü rolünün yetkileri sabittir: yalnız kendi şarkılarını girer ve medya yükler. Bu satır bilgi içindir, değiştirilemez.', 'track-manager' ); ?></p>
 		<?php
 	}
 }

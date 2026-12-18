@@ -52,3 +52,14 @@ check( isset( $GLOBALS['wp']['roles']['tm_song_editor']->caps['publish_tm_tracks
 $editor_user = (object) array( 'roles' => array( 'tm_song_editor' ) );
 check( 'https://example.org/wp-admin/edit.php?post_type=tm_track' === $perm->login_redirect( 'x', '', $editor_user ), 'lands on the song list' );
 check( 'x' === $perm->login_redirect( 'x', '', (object) array( 'roles' => array( 'editor' ) ) ) && 'x' === $perm->login_redirect( 'x', 'back', $editor_user ), 'others and explicit targets untouched' );
+
+// The table shows the song editor as a fixed row.
+function wp_roles() { return (object) array( 'roles' => array( 'author' => array( 'name' => 'Author', 'capabilities' => array( 'edit_posts' => true ) ), 'tm_song_editor' => array( 'name' => 'Song Editor', 'capabilities' => Permissions::role_caps() ) ) ); }
+function translate_user_role( $n ) { return $n; }
+function checked( $v ) { if ( $v ) { echo 'checked'; } }
+ob_start();
+Permissions::render_table();
+$table = (string) ob_get_clean();
+check( 1 === substr_count( $table, 'name="tm_settings[permissions][author]' ) / 6 && ! str_contains( $table, 'permissions][tm_song_editor' ), 'roles with post caps are editable, song editor is not submitted' );
+$row = substr( $table, (int) strpos( $table, 'Şarkı Editörü</th>' ) );
+check( str_contains( $table, 'Şarkı Editörü</th>' ) && 5 === substr_count( $row, ' disabled' ) && 1 === substr_count( $row, 'checked>' ), 'song editor row: only songs, locked' );
