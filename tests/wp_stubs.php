@@ -68,6 +68,7 @@ function wp_insert_post( $data ) {
 }
 function wp_delete_post( $id ) { $GLOBALS['wp']['deleted'][] = $id; unset( $GLOBALS['wp']['posts'][ $id ] ); }
 function register_taxonomy() {}
+function register_post_type( $t, $a = array() ) { $GLOBALS['wp']['cpt'][ $t ] = $a; }
 function get_terms() { return array( 7 ); }
 function wp_delete_term( $id ) { $GLOBALS['wp']['terms_deleted'][] = $id; }
 function is_wp_error() { return false; }

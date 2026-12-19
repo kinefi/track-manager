@@ -13,6 +13,16 @@ final readonly class PostTypes {
 		add_action( 'init', [ $this, 'register_types' ] );
 	}
 
+	/**
+	 * Songs, albums and tours sit under the "Track Manager" menu. WordPress refuses the "New" page of a post type
+	 * in a custom menu to users without the plain "edit_posts" capability, e.g. the Song Editor role, with "not
+	 * allowed to access this page" (core ticket 16808). Those users get each type as its own menu instead, which
+	 * works. Everyone else keeps the grouped menu.
+	 */
+	private static function menu_parent(): string|bool {
+		return current_user_can( 'edit_posts' ) ? AdminMenu::MENU_SLUG : true;
+	}
+
 	public function register_types(): void {
 		$this->register_taxonomy();
 		$this->register_track_cpt();
@@ -64,7 +74,7 @@ final readonly class PostTypes {
 				'public'       => true,
 				'has_archive'  => true,
 				'show_in_rest' => true,
-				'show_in_menu' => AdminMenu::MENU_SLUG,
+				'show_in_menu' => self::menu_parent(),
 				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ],
 				'rewrite'      => [ 'slug' => 'sarkilar' ],
 				'template'     => [
@@ -91,7 +101,7 @@ final readonly class PostTypes {
 				'public'       => true,
 				'has_archive'  => true,
 				'show_in_rest' => true,
-				'show_in_menu' => AdminMenu::MENU_SLUG,
+				'show_in_menu' => self::menu_parent(),
 				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ],
 				'rewrite'      => [ 'slug' => 'albumler' ],
 				'template'     => [
@@ -118,7 +128,7 @@ final readonly class PostTypes {
 				'public'       => true,
 				'has_archive'  => true,
 				'show_in_rest' => true,
-				'show_in_menu' => AdminMenu::MENU_SLUG,
+				'show_in_menu' => self::menu_parent(),
 				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ],
 				'rewrite'      => [ 'slug' => 'turneler' ],
 				'template'     => [

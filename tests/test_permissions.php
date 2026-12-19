@@ -64,23 +64,3 @@ check( 1 === substr_count( $table, 'name="tm_settings[permissions][author]' ) / 
 $row = substr( $table, (int) strpos( $table, 'Şarkı Editörü</th>' ) );
 check( str_contains( $table, 'Şarkı Editörü</th>' ) && 5 === substr_count( $row, ' disabled' ) && 1 === substr_count( $row, 'checked>' ), 'song editor row: only songs, locked' );
 
-// Core flaw: "Add New" of a post type in a custom menu is refused without edit_posts.
-$GLOBALS['pagenow'] = 'post-new.php';
-$_GET['post_type']  = 'tm_track';
-$GLOBALS['wp']['can'] = array( 'edit_tm_tracks' );
-$GLOBALS['wp']['removed_submenu'] = array();
-$perm->allow_new_item_page();
-check( array( array( 'edit.php', 'post-new.php' ) ) === $GLOBALS['wp']['removed_submenu'], 'new song page unblocked for the song editor' );
-$GLOBALS['wp']['removed_submenu'] = array();
-$GLOBALS['wp']['can'] = array();
-$perm->allow_new_item_page();
-check( array() === $GLOBALS['wp']['removed_submenu'], 'no create capability: left alone' );
-$GLOBALS['wp']['can'] = array( 'edit_tm_tracks' );
-$_GET['post_type'] = 'page';
-$perm->allow_new_item_page();
-$GLOBALS['pagenow'] = 'edit.php'; $_GET['post_type'] = 'tm_track';
-$perm->allow_new_item_page();
-$GLOBALS['wp']['can'] = array( 'edit_tm_tracks', 'edit_posts' );
-$GLOBALS['pagenow'] = 'post-new.php';
-$perm->allow_new_item_page();
-check( array() === $GLOBALS['wp']['removed_submenu'], 'other post types, other pages and normal editors untouched' );

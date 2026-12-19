@@ -3,6 +3,11 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.7.3] - 2026-12-19
+
+### Fixed
+- The Song Editor still got "not allowed to access this page" on **New Song**. Users without the plain post capability now get songs, albums and tours as their own menus instead of items under "Track Manager", which WordPress accepts. Other roles keep the grouped menu. This replaces the workaround of 1.7.2.
+
 ## [1.7.2] - 2026-12-18
 
 ### Fixed
