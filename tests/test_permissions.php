@@ -36,13 +36,14 @@ check( 'x' === $guard->guard_illustrators( 'x', 'tm_illustrator' ), 'allowed wit
 
 // Song editor role.
 $caps = Permissions::role_caps();
-foreach ( array( 'edit_posts', 'publish_posts', 'edit_pages', 'moderate_comments', 'manage_options', 'edit_tm_albums', 'edit_tm_tours', 'edit_others_tm_tracks', 'manage_tm_lists', 'manage_tm_feedback' ) as $cap ) {
+foreach ( array( 'edit_posts', 'publish_posts', 'edit_pages', 'moderate_comments', 'manage_options', 'manage_tm_feedback', 'delete_others_tm_tracks', 'delete_others_tm_albums' ) as $cap ) {
 	check( ! isset( $caps[ $cap ] ), "song editor has no $cap" );
 }
 check( isset( $caps['edit_tm_tracks'], $caps['publish_tm_tracks'], $caps['upload_files'], $caps['tm_access'] ), 'song editor can enter songs and upload' );
+check( isset( $caps['edit_tm_albums'], $caps['edit_tm_tours'], $caps['edit_others_tm_albums'], $caps['publish_tm_tours'], $caps['manage_tm_lists'] ), 'song editor reaches albums, tours and lists' );
 $perm = new Permissions();
 $perm->sync_role();
-check( isset( $GLOBALS['wp']['roles']['tm_song_editor'] ) && '1' === get_option( 'tm_role_version' ), 'role created once' );
+check( isset( $GLOBALS['wp']['roles']['tm_song_editor'] ) && '2' === get_option( 'tm_role_version' ), 'role created once' );
 $GLOBALS['wp']['roles']['tm_song_editor']->caps = array( 'read' => true );
 $perm->sync_role();
 check( array( 'read' => true ) === $GLOBALS['wp']['roles']['tm_song_editor']->caps, 'not rewritten on every request' );
@@ -62,5 +63,5 @@ Permissions::render_table();
 $table = (string) ob_get_clean();
 check( 1 === substr_count( $table, 'name="tm_settings[permissions][author]' ) / 6 && ! str_contains( $table, 'permissions][tm_song_editor' ), 'roles with post caps are editable, song editor is not submitted' );
 $row = substr( $table, (int) strpos( $table, 'Şarkı Editörü</th>' ) );
-check( str_contains( $table, 'Şarkı Editörü</th>' ) && 5 === substr_count( $row, ' disabled' ) && 1 === substr_count( $row, 'checked>' ), 'song editor row: only songs, locked' );
+check( str_contains( $table, 'Şarkı Editörü</th>' ) && 5 === substr_count( $row, ' disabled' ) && 4 === substr_count( $row, 'checked>' ), 'song editor row: all but feedback, locked' );
 

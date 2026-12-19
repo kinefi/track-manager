@@ -6,8 +6,65 @@
 	var MediaUpload = blockEditor.MediaUpload;
 	var MediaUploadCheck = blockEditor.MediaUploadCheck;
 	var PanelBody = components.PanelBody;
-	var TextControl = components.TextControl;
-	var TextareaControl = components.TextareaControl;
+	var useCleanup = element.useLayoutEffect;
+	var useRef = element.useRef;
+	var EMPTY = [];
+	var TERM_QUERY = { per_page: 100, orderby: 'name' };
+	var ALBUM_QUERY = { per_page: 100, status: 'any' };
+
+	// Text fields keep what is typed in their own state and hand it to the editor
+	// after a short pause or on blur. Writing the whole post meta on every
+	// keystroke re-rendered the entire editor and made typing sluggish.
+	function buffered( Base ) {
+		return function ( props ) {
+			var local = useState( props.value === undefined || props.value === null ? '' : props.value );
+			var focused = useRef( false );
+			var timer = useRef( null );
+			var latest = useRef( props.onChange );
+			var pending = useRef( null );
+			latest.current = props.onChange;
+
+			function flush() {
+				if ( timer.current ) {
+					clearTimeout( timer.current );
+					timer.current = null;
+				}
+				if ( pending.current !== null ) {
+					var val = pending.current;
+					pending.current = null;
+					latest.current( val );
+				}
+			}
+
+			// Only a cleanup: hands over a pending edit when the field goes away.
+			useCleanup( function () { return flush; }, [] );
+
+			var rest = Object.assign( {}, props, {
+				value: focused.current || pending.current !== null ? local[ 0 ] : ( props.value === undefined || props.value === null ? '' : props.value ),
+				onChange: function ( val ) {
+					local[ 1 ]( val );
+					pending.current = val;
+					if ( timer.current ) {
+						clearTimeout( timer.current );
+					}
+					timer.current = setTimeout( flush, 400 );
+				},
+				onFocus: function ( e ) {
+					focused.current = true;
+					if ( props.onFocus ) { props.onFocus( e ); }
+				},
+				onBlur: function ( e ) {
+					focused.current = false;
+					flush();
+					if ( props.onBlur ) { props.onBlur( e ); }
+				}
+			} );
+			return el( Base, rest );
+		};
+	}
+
+	var TextControl = buffered( components.TextControl );
+	var TextareaControl = buffered( components.TextareaControl );
 	var SelectControl = components.SelectControl;
 	var ToggleControl = components.ToggleControl;
 	var Button = components.Button;
@@ -18,10 +75,10 @@
 	var DEFAULTS = window.tmEditorDefaults || {};
 
 	var DEFAULT_VIDEOS = [
-		{ label: __( 'Video Klip', 'track-manager' ), youtube_id: '' },
-		{ label: __( 'Konser Kaydı', 'track-manager' ), youtube_id: '' },
-		{ label: __( 'Karaoke', 'track-manager' ), youtube_id: '' },
-		{ label: __( 'Piyano Çalım', 'track-manager' ), youtube_id: '' }
+		{ label: __( 'Video-Klip', 'track-manager' ), youtube_id: '' },
+		{ label: __( 'Konser Videosu', 'track-manager' ), youtube_id: '' },
+		{ label: __( 'Karaoke Videosu', 'track-manager' ), youtube_id: '' },
+		{ label: __( 'Piyano Çalım Videosu', 'track-manager' ), youtube_id: '' }
 	];
 
 	function buildDefaultMaterials() {
@@ -30,10 +87,11 @@
 				preset: 'activities',
 				icon: '📄',
 				title: __( 'Etkinlik Kitabı Çalışması', 'track-manager' ),
-				type: 'pdf',
-				desc: __( 'Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz.', 'track-manager' ),
+				type: 'canva',
+				desc: __( 'Sınıf içi etkinlikleri ve çalışma yapraklarını buradan inceleyebilir, Canva dosyasına giderek indirebilirsiniz.', 'track-manager' ),
 				url: '',
-				btn_label: __( 'Tam Ekran Aç / İndir (PDF)', 'track-manager' ),
+				download_url: '',
+				btn_label: __( 'İndir', 'track-manager' ),
 				archive_url: '',
 				archive_label: __( 'Tüm Etkinlikler', 'track-manager' )
 			},
@@ -142,7 +200,7 @@
 		var error = useState( '' );
 		var canEdit = DEFAULTS.canEditLists;
 		var list = all[ 0 ][ props.section ] || [];
-		var options = [ { value: '', label: __( 'Varsayılan', 'track-manager' ) + ( props.fallback ? ': ' + props.fallback : '' ) } ]
+		var options = [ { value: '', label: props.noDefault ? __( 'Seçin…', 'track-manager' ) : __( 'Varsayılan', 'track-manager' ) + ( props.fallback ? ': ' + props.fallback : '' ) } ]
 			.concat( list.map( function ( name ) { return { value: name, label: name }; } ) );
 		if ( props.value && list.indexOf( props.value ) === -1 ) {
 			options.push( { value: props.value, label: props.value } );
@@ -165,7 +223,7 @@
 		return el(
 			'div',
 			{ className: 'tm-ed-field' },
-			el( 'label', null, __( 'Bölüm Başlığı', 'track-manager' ) ),
+			el( 'label', null, props.label || __( 'Bölüm Başlığı', 'track-manager' ) ),
 			el( SelectControl, { value: props.value || '', options: options, onChange: props.onChange } ),
 			canEdit && el( Button, { variant: 'link', onClick: function () { open[ 1 ]( ! open[ 0 ] ); } }, __( 'Seçenekleri düzenle', 'track-manager' ) ),
 			open[ 0 ] && el(
@@ -286,7 +344,7 @@
 		var error = useState( '' );
 		var dispatch = useDispatch( 'core' );
 		var terms = useSelect( function ( select ) {
-			return select( 'core' ).getEntityRecords( 'taxonomy', 'tm_illustrator', { per_page: 100, orderby: 'name' } ) || [];
+			return select( 'core' ).getEntityRecords( 'taxonomy', 'tm_illustrator', TERM_QUERY ) || EMPTY;
 		}, [] );
 
 		function add() {
@@ -353,6 +411,8 @@
 			var metaHook = useEntityProp( 'postType', 'tm_track', 'meta' );
 			var meta = metaHook[ 0 ] || {};
 			var setMeta = metaHook[ 1 ];
+			var latestMeta = useRef( meta );
+			latestMeta.current = meta;
 
 			var editorInfo = useSelect( function ( select ) {
 				var editor = select( 'core/editor' );
@@ -360,8 +420,8 @@
 				return {
 					postType: editor ? editor.getCurrentPostType() : '',
 					postId: editor ? editor.getCurrentPostId() : 0,
-					albums: core.getEntityRecords( 'postType', 'tm_album', { per_page: 100, status: 'any' } ) || [],
-					tours: core.getEntityRecords( 'postType', 'tm_tour', { per_page: 100, status: 'any' } ) || []
+					albums: core.getEntityRecords( 'postType', 'tm_album', ALBUM_QUERY ) || EMPTY,
+					tours: core.getEntityRecords( 'postType', 'tm_tour', ALBUM_QUERY ) || EMPTY
 				};
 			}, [] );
 
@@ -405,6 +465,25 @@
 				var next = Object.assign( {}, meta );
 				next[ key ] = value;
 				setMeta( next );
+			}
+
+			// Song length from the MP3 itself, as mm:ss. Only runs when the audio changes or on request.
+			function fillDuration( url, force ) {
+				if ( ! url || ( ! force && meta._tm_duration ) ) {
+					return;
+				}
+				var audio = new window.Audio();
+				audio.preload = 'metadata';
+				audio.addEventListener( 'loadedmetadata', function () {
+					if ( isFinite( audio.duration ) && audio.duration > 0 ) {
+						var total = Math.round( audio.duration );
+						var text = ( '0' + Math.floor( total / 60 ) ).slice( -2 ) + ':' + ( '0' + ( total % 60 ) ).slice( -2 );
+						var next = Object.assign( {}, latestMeta.current );
+						next._tm_duration = text;
+						setMeta( next );
+					}
+				} );
+				audio.src = url;
 			}
 
 
@@ -555,7 +634,12 @@
 										allowedTypes: [ 'audio' ],
 										buttonLabel: __( 'MP3 Seç', 'track-manager' ),
 										placeholder: 'https://.../sarki.mp3',
-										onChange: function ( val ) { updateMeta( '_tm_audio_url', val ); }
+										onChange: function ( val ) {
+											var next = Object.assign( {}, meta );
+											next._tm_audio_url = val;
+											setMeta( next );
+											fillDuration( val, false );
+										}
 									} ),
 									el(
 										'div',
@@ -565,7 +649,13 @@
 											value: meta._tm_duration || '',
 											placeholder: '02:45',
 											onChange: function ( val ) { updateMeta( '_tm_duration', val ); }
-										} )
+										} ),
+										el( Button, {
+											variant: 'link',
+											disabled: ! meta._tm_audio_url,
+											onClick: function () { fillDuration( meta._tm_audio_url, true ); }
+										}, __( 'Süreyi MP3\'ten al', 'track-manager' ) ),
+										el( 'p', { className: 'tm-editor-help' }, __( 'Boş bırakırsanız MP3 seçtiğinizde otomatik doldurulur.', 'track-manager' ) )
 									)
 								),
 								el(
@@ -629,16 +719,6 @@
 											placeholder: 'https://music.youtube.com/...',
 											onChange: function ( val ) { updateStreaming( 'youtube', val ); }
 										} )
-									),
-									el(
-										'div',
-										{ className: 'tm-ed-field' },
-										el( 'label', null, __( 'Bandcamp Linki (Opsiyonel)', 'track-manager' ) ),
-										el( TextControl, {
-											value: streaming.bandcamp || '',
-											placeholder: 'https://...bandcamp.com/...',
-											onChange: function ( val ) { updateStreaming( 'bandcamp', val ); }
-										} )
 									)
 								)
 							),
@@ -701,9 +781,11 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, __( 'Sekme Adı', 'track-manager' ) ),
-												el( TextControl, {
-													value: vid.label || '',
+												el( SectionTitle, {
+													section: 'videos',
+													label: __( 'Sekme Adı', 'track-manager' ),
+													noDefault: true,
+													value: vid.label,
 													onChange: function ( val ) { updateVideo( idx, 'label', val ); }
 												} )
 											),
@@ -725,7 +807,7 @@
 									{
 										variant: 'secondary',
 										onClick: function () {
-											updateMeta( '_tm_videos', videos.concat( [ { label: __( 'Yeni Video', 'track-manager' ), youtube_id: '' } ] ) );
+											updateMeta( '_tm_videos', videos.concat( [ { label: '', youtube_id: '' } ] ) );
 										}
 									},
 									__( '+ Ekstra Video Sekmesi Ekle', 'track-manager' )
@@ -780,37 +862,14 @@
 										onChange: function ( val ) { updateMeta( '_tm_book_video', val ); }
 									} )
 								),
-								el(
-									'div',
-									{ className: 'tm-ed-grid-3' },
-									el( MediaField, {
-										label: __( 'İndir (PDF) URL', 'track-manager' ),
-										value: meta._tm_book_pdf,
-										allowedTypes: [ 'application/pdf' ],
-										buttonLabel: __( 'PDF Seç', 'track-manager' ),
-										onChange: function ( val ) { updateMeta( '_tm_book_pdf', val ); }
-									} ),
-									el(
-										'div',
-										{ className: 'tm-ed-field' },
-										el( 'label', null, __( 'Kitabı Satın Al / Edin URL', 'track-manager' ) ),
-										el( TextControl, {
-											value: meta._tm_book_buy || '',
-											placeholder: 'https://...',
-											onChange: function ( val ) { updateMeta( '_tm_book_buy', val ); }
-										} )
-									),
-									el(
-										'div',
-										{ className: 'tm-ed-field' },
-										el( 'label', null, __( 'Tüm Kitaplar URL', 'track-manager' ) ),
-										el( TextControl, {
-											value: meta._tm_book_all || '',
-											placeholder: DEFAULTS.defaultBooksAllUrl || 'https://...',
-											onChange: function ( val ) { updateMeta( '_tm_book_all', val ); }
-										} )
-									)
-								)
+								el( MediaField, {
+									label: __( 'İndir (PDF) URL', 'track-manager' ),
+									value: meta._tm_book_pdf,
+									allowedTypes: [ 'application/pdf' ],
+									buttonLabel: __( 'PDF Seç', 'track-manager' ),
+									onChange: function ( val ) { updateMeta( '_tm_book_pdf', val ); }
+								} ),
+								el( 'p', { className: 'tm-editor-help' }, __( '"Kitabı Satın Al" ve "Tüm Kitaplar" düğmeleri tüm şarkı sayfalarında aynıdır; Track Manager → Ayarlar sayfasından değiştirilir.', 'track-manager' ) )
 							),
 
 							// CARD 5: Öğretmenler İçin
@@ -852,9 +911,11 @@
 											el(
 												'div',
 												{ className: 'tm-ed-field' },
-												el( 'label', null, __( 'Çekmece Başlığı', 'track-manager' ) ),
-												el( TextControl, {
-													value: mat.title || '',
+												el( SectionTitle, {
+													section: 'drawers',
+													label: __( 'Çekmece Başlığı', 'track-manager' ),
+													noDefault: true,
+													value: mat.title,
 													onChange: function ( val ) { updateMaterial( idx, 'title', val ); }
 												} )
 											),
@@ -865,6 +926,7 @@
 												el( SelectControl, {
 													value: mat.type || 'pdf',
 													options: [
+														{ label: __( 'Canva Gömme (indirme bağlantılı)', 'track-manager' ), value: 'canva' },
 														{ label: __( 'PDF Görüntüleyici (A4)', 'track-manager' ), value: 'pdf' },
 														{ label: __( 'Nota Görseli (A4 JPG/PNG)', 'track-manager' ), value: 'image' },
 														{ label: __( 'YouTube Videosu', 'track-manager' ), value: 'youtube' },
@@ -874,11 +936,21 @@
 												} )
 											),
 											el( MediaField, {
-												label: mat.type === 'youtube' ? __( 'YouTube URL veya ID', 'track-manager' ) : __( 'Dosya URL', 'track-manager' ),
+												label: mat.type === 'youtube' ? __( 'YouTube URL veya ID', 'track-manager' ) : mat.type === 'canva' ? __( 'Canva Embed URL', 'track-manager' ) : __( 'Dosya URL', 'track-manager' ),
 												value: mat.url,
 												buttonLabel: __( 'Dosya Seç', 'track-manager' ),
-												placeholder: mat.type === 'youtube' ? __( 'YouTube ID veya link', 'track-manager' ) : 'https://...',
+												placeholder: mat.type === 'youtube' ? __( 'YouTube ID veya link', 'track-manager' ) : mat.type === 'canva' ? 'https://www.canva.com/design/.../view?embed' : 'https://...',
 												onChange: function ( val ) { updateMaterial( idx, 'url', val ); }
+											} )
+										),
+										mat.type === 'canva' && el(
+											'div',
+											{ className: 'tm-ed-field' },
+											el( 'label', null, __( 'İndir bağlantısı (boşsa embed adresinden üretilir)', 'track-manager' ) ),
+											el( TextControl, {
+												value: mat.download_url || '',
+												placeholder: 'https://www.canva.com/design/.../view',
+												onChange: function ( val ) { updateMaterial( idx, 'download_url', val ); }
 											} )
 										),
 										el(
@@ -964,12 +1036,24 @@
 									el(
 										'div',
 										{ className: 'tm-ed-field' },
-										el( 'label', null, __( 'Oyun yüksekliği (piksel, boş: otomatik)', 'track-manager' ) ),
-										el( TextControl, {
-											type: 'number',
-											value: meta._tm_game_height || '',
-											onChange: function ( val ) { updateMeta( '_tm_game_height', val ); }
-										} )
+										el( 'label', null, __( 'Oyun tasarım boyutu: genişlik × yükseklik (piksel, boşsa 1280 × 720)', 'track-manager' ) ),
+										el(
+											'div',
+											{ className: 'tm-ed-media-row' },
+											el( TextControl, {
+												type: 'number',
+												value: meta._tm_game_width || '',
+												placeholder: '1280',
+												onChange: function ( val ) { updateMeta( '_tm_game_width', val ); }
+											} ),
+											el( TextControl, {
+												type: 'number',
+												value: meta._tm_game_height || '',
+												placeholder: '720',
+												onChange: function ( val ) { updateMeta( '_tm_game_height', val ); }
+											} )
+										),
+										el( 'p', { className: 'tm-editor-help' }, __( 'Oyun bu boyutta çizilir, sayfaya sığacak şekilde küçültülür; kaydırma çubuğu çıkmaz.', 'track-manager' ) )
 									),
 									el(
 										'div',

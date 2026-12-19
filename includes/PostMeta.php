@@ -85,7 +85,6 @@ final readonly class PostMeta {
 								'spotify'     => [ 'type' => 'string' ],
 								'youtube'     => [ 'type' => 'string' ],
 								'apple_music' => [ 'type' => 'string' ],
-								'bandcamp'    => [ 'type' => 'string' ],
 								'deezer'      => [ 'type' => 'string' ],
 							],
 						],
@@ -175,7 +174,7 @@ final readonly class PostMeta {
 		}
 
 		// Track-specific meta
-		foreach ( [ '_tm_book_video' => 'sanitize_text_field', '_tm_game_height' => [ Sanitizer::class, 'height' ] ] as $key => $sanitize ) {
+		foreach ( [ '_tm_book_video' => 'sanitize_text_field', '_tm_game_height' => [ Sanitizer::class, 'height' ], '_tm_game_width' => [ Sanitizer::class, 'width' ] ] as $key => $sanitize ) {
 			register_post_meta(
 				'tm_track',
 				$key,

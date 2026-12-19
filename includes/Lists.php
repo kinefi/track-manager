@@ -15,7 +15,7 @@ final class Lists {
 	public const ILLUSTRATOR   = 'tm_illustrator';
 	public const TITLES_OPTION = 'tm_section_titles';
 	public const SEEDED_OPTION = 'tm_illustrators_seeded';
-	public const SECTIONS      = [ 'book', 'materials', 'game' ];
+	public const SECTIONS      = [ 'book', 'materials', 'game', 'videos', 'drawers' ];
 
 	private const ILLUSTRATORS = [
 		'Mina Ada Yancı',
@@ -68,7 +68,7 @@ final class Lists {
 				],
 				'public'            => false,
 				'show_ui'           => true,
-				'show_in_menu'      => false,
+				'show_in_menu'      => ! current_user_can( 'edit_posts' ),
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
 				'capabilities'      => [
@@ -121,6 +121,20 @@ final class Lists {
 			'book'      => [ __( 'Hikaye kitabı', 'track-manager' ), __( 'Resimli Hikaye', 'track-manager' ) ],
 			'materials' => [ __( 'Öğretmenler İçin', 'track-manager' ), __( 'Sınıf Materyalleri', 'track-manager' ) ],
 			'game'      => [ __( 'Etkileşimli Oyun', 'track-manager' ), __( 'Oyun Zamanı', 'track-manager' ) ],
+			'videos'    => [
+				__( 'Video-Klip', 'track-manager' ),
+				__( 'Konser Videosu', 'track-manager' ),
+				__( 'Karaoke Videosu', 'track-manager' ),
+				__( 'Piyano Çalım Videosu', 'track-manager' ),
+				__( 'Ritmik Eşlik Videosu', 'track-manager' ),
+			],
+			'drawers'   => [
+				__( 'Etkinlik Kitabı Çalışması', 'track-manager' ),
+				__( 'Ritmik Eşlik Videosu', 'track-manager' ),
+				__( 'Piyano Notaları', 'track-manager' ),
+				__( 'Melodika / Flüt Notaları', 'track-manager' ),
+				__( 'Sözsüz Altyapı', 'track-manager' ),
+			],
 		];
 	}
 

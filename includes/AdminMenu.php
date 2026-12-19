@@ -21,6 +21,7 @@ final readonly class AdminMenu {
 			'surface_peach'           => '#F4DFB8',
 			'default_materials_title' => __( 'Öğretmenler İçin', 'track-manager' ),
 			'default_books_all_url'   => '',
+			'default_book_buy_url'    => '',
 			'default_games_all_url'   => '',
 			'default_tracks_all_url'  => '',
 			'default_activities_url'  => '',
@@ -46,6 +47,11 @@ final readonly class AdminMenu {
 	}
 
 	public function register_menus(): void {
+		// Users without edit_posts (the song editor) have no group menu: their types and lists are menus of their own.
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+
 		add_menu_page(
 			__( 'Track Manager', 'track-manager' ),
 			__( 'Track Manager', 'track-manager' ),
@@ -121,6 +127,7 @@ final readonly class AdminMenu {
 			'surface_peach'           => sanitize_hex_color( $data['surface_peach'] ?? '' ) ?: '#F4DFB8',
 			'default_materials_title' => sanitize_text_field( $data['default_materials_title'] ?? '' ) ?: __( 'Öğretmenler İçin', 'track-manager' ),
 			'default_books_all_url'   => esc_url_raw( $data['default_books_all_url'] ?? '' ),
+			'default_book_buy_url'    => esc_url_raw( $data['default_book_buy_url'] ?? '' ),
 			'default_games_all_url'   => esc_url_raw( $data['default_games_all_url'] ?? '' ),
 			'default_tracks_all_url'  => esc_url_raw( $data['default_tracks_all_url'] ?? '' ),
 			'default_activities_url'  => esc_url_raw( $data['default_activities_url'] ?? '' ),
@@ -210,6 +217,11 @@ final readonly class AdminMenu {
 					<tr>
 						<th scope="row"><label for="tm_default_books_all_url"><?php esc_html_e( 'Tüm Kitaplar URL', 'track-manager' ); ?></label></th>
 						<td><input type="url" id="tm_default_books_all_url" name="tm_settings[default_books_all_url]" value="<?php echo esc_attr( $settings['default_books_all_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/tumkitaplar"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="tm_default_book_buy_url"><?php esc_html_e( 'Kitabı Satın Al URL', 'track-manager' ); ?></label></th>
+						<td><input type="url" id="tm_default_book_buy_url" name="tm_settings[default_book_buy_url]" value="<?php echo esc_attr( $settings['default_book_buy_url'] ); ?>" class="regular-text" placeholder="https://subadapcocuk.org/kitap-satin-al">
+							<p class="description"><?php esc_html_e( '"Kitabı Satın Al" ve "Tüm Kitaplar" düğmeleri tüm şarkı sayfalarında aynıdır.', 'track-manager' ); ?></p></td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="tm_default_games_all_url"><?php esc_html_e( 'Tüm Oyunlar URL', 'track-manager' ); ?></label></th>

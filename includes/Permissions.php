@@ -36,7 +36,7 @@ final readonly class Permissions {
 	];
 
 	public const ROLE         = 'tm_song_editor';
-	public const ROLE_VERSION = '1';
+	public const ROLE_VERSION = '2';
 
 	public function register(): void {
 		add_action( 'init', [ $this, 'sync_role' ], 9 );
@@ -45,21 +45,19 @@ final readonly class Permissions {
 		add_filter( 'pre_insert_term', [ $this, 'guard_illustrators' ], 10, 2 );
 	}
 
-	/** Capabilities of the song editor role: songs of their own and uploads, nothing else on the site. */
+	/**
+	 * Capabilities of the song editor role: everything inside Track Manager (songs, albums, tours, tags,
+	 * illustrators, section headings) and uploads, nothing else on the site. Feedback (personal data) and
+	 * the settings stay with administrators; deleting other people's items is left out too.
+	 */
 	public static function role_caps(): array {
-		return array_fill_keys(
-			[
-				'read',
-				'upload_files',
-				'edit_tm_tracks',
-				'publish_tm_tracks',
-				'edit_published_tm_tracks',
-				'delete_tm_tracks',
-				'delete_published_tm_tracks',
-				'tm_access',
-			],
-			true
-		);
+		$caps = [ 'read', 'upload_files', 'manage_tm_lists', 'tm_access' ];
+		foreach ( self::TYPES as $plural ) {
+			foreach ( [ 'edit', 'edit_others', 'edit_private', 'edit_published', 'publish', 'read_private', 'delete', 'delete_published', 'delete_private' ] as $verb ) {
+				$caps[] = $verb . '_' . $plural;
+			}
+		}
+		return array_fill_keys( $caps, true );
 	}
 
 	/** Creates the role, or brings an existing one up to date. Runs once per role version. */
@@ -231,14 +229,14 @@ final readonly class Permissions {
 							<td>
 								<input type="checkbox" disabled
 									aria-label="<?php echo esc_attr( __( 'Şarkı Editörü', 'track-manager' ) . ': ' . $label ); ?>"
-									<?php checked( 'tracks' === $area ); ?>>
+									<?php checked( 'feedback' !== $area ); ?>>
 							</td>
 						<?php endforeach; ?>
 					</tr>
 				<?php endif; ?>
 			</tbody>
 		</table>
-		<p class="description"><?php esc_html_e( 'Şarkı Editörü rolünün yetkileri sabittir: yalnız kendi şarkılarını girer ve medya yükler. Bu satır bilgi içindir, değiştirilemez.', 'track-manager' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Şarkı Editörü rolünün yetkileri sabittir: şarkı, albüm, turne, etiket, çizer ve bölüm başlıklarını yönetir, medya yükler; Görüşler ve Ayarlar yalnız yöneticidedir. Bu satır bilgi içindir, değiştirilemez.', 'track-manager' ); ?></p>
 		<?php
 	}
 }

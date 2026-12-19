@@ -3,6 +3,14 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+#: includes/AdminMenu.php
+msgid "\"Kitabı Satın Al\" ve \"Tüm Kitaplar\" düğmeleri tüm şarkı sayfalarında aynıdır."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "\"Kitabı Satın Al\" ve \"Tüm Kitaplar\" düğmeleri tüm şarkı sayfalarında aynıdır; Track Manager → Ayarlar sayfasından değiştirilir."
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "+ Ekstra Materyal Çekmecesi Ekle"
 msgstr ""
@@ -199,10 +207,6 @@ msgstr ""
 msgid "Açılış sıralaması"
 msgstr ""
 
-#: blocks/album-card/index.js blocks/track-card/index.js
-msgid "Bandcamp Linki (Opsiyonel)"
-msgstr ""
-
 #: includes/Assets.php
 msgid "Bağlantı kopyalandı!"
 msgstr ""
@@ -217,6 +221,10 @@ msgstr ""
 
 #: blocks/tour-card/index.js
 msgid "Bilet / Etkinlik Linki"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Boş bırakırsanız MP3 seçtiğinizde otomatik doldurulur."
 msgstr ""
 
 #: blocks/album-card/render.php
@@ -256,7 +264,15 @@ msgid "Canva / Flipbook Embed URL"
 msgstr ""
 
 #: blocks/track-card/index.js
+msgid "Canva Embed URL"
+msgstr ""
+
+#: blocks/track-card/index.js
 msgid "Canva Embed URL veya PDF dosyası girildiğinde hikaye kitabı bölümü sayfada görünür."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Canva Gömme (indirme bağlantılı)"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -311,7 +327,7 @@ msgstr ""
 msgid "Etkileşimli Oyun"
 msgstr ""
 
-#: blocks/track-card/index.js
+#: includes/Lists.php blocks/track-card/index.js
 msgid "Etkinlik Kitabı Çalışması"
 msgstr ""
 
@@ -407,8 +423,8 @@ msgstr ""
 msgid "Kapat"
 msgstr ""
 
-#: blocks/track-card/index.js
-msgid "Karaoke"
+#: includes/Lists.php blocks/track-card/index.js
+msgid "Karaoke Videosu"
 msgstr ""
 
 #: blocks/catalog/render.php blocks/catalog/index.js
@@ -423,8 +439,8 @@ msgstr ""
 msgid "Kitabı Satın Al / Edin"
 msgstr ""
 
-#: blocks/track-card/index.js
-msgid "Kitabı Satın Al / Edin URL"
+#: includes/AdminMenu.php
+msgid "Kitabı Satın Al URL"
 msgstr ""
 
 #: includes/Catalog.php
@@ -435,8 +451,8 @@ msgstr ""
 msgid "Konser"
 msgstr ""
 
-#: blocks/track-card/index.js
-msgid "Konser Kaydı"
+#: includes/Lists.php blocks/track-card/index.js
+msgid "Konser Videosu"
 msgstr ""
 
 #: includes/Assets.php
@@ -487,7 +503,7 @@ msgstr ""
 msgid "Mekan"
 msgstr ""
 
-#: blocks/track-card/index.js
+#: includes/Lists.php blocks/track-card/index.js
 msgid "Melodika / Flüt Notaları"
 msgstr ""
 
@@ -536,7 +552,11 @@ msgid "Oyun Zamanı"
 msgstr ""
 
 #: blocks/track-card/index.js
-msgid "Oyun yüksekliği (piksel, boş: otomatik)"
+msgid "Oyun bu boyutta çizilir, sayfaya sığacak şekilde küçültülür; kaydırma çubuğu çıkmaz."
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Oyun tasarım boyutu: genişlik × yükseklik (piksel, boşsa 1280 × 720)"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -559,7 +579,7 @@ msgstr ""
 msgid "Paylaşım çubuğunu göster"
 msgstr ""
 
-#: blocks/track-card/index.js
+#: includes/Lists.php blocks/track-card/index.js
 msgid "Piyano Notaları"
 msgstr ""
 
@@ -567,15 +587,15 @@ msgstr ""
 msgid "Piyano eşlik partisyonu (A4):"
 msgstr ""
 
-#: blocks/track-card/index.js
-msgid "Piyano Çalım"
+#: includes/Lists.php blocks/track-card/index.js
+msgid "Piyano Çalım Videosu"
 msgstr ""
 
 #: includes/Lists.php
 msgid "Resimli Hikaye"
 msgstr ""
 
-#: blocks/track-card/index.js
+#: includes/Lists.php blocks/track-card/index.js
 msgid "Ritmik Eşlik Videosu"
 msgstr ""
 
@@ -623,6 +643,10 @@ msgstr ""
 msgid "Seçenekleri düzenle"
 msgstr ""
 
+#: blocks/track-card/index.js
+msgid "Seçin…"
+msgstr ""
+
 #: includes/TemplateHelper.php
 msgid "Sosyal medyada paylaş"
 msgstr ""
@@ -647,8 +671,12 @@ msgstr ""
 msgid "Sözler"
 msgstr ""
 
-#: blocks/track-card/index.js
+#: includes/Lists.php blocks/track-card/index.js
 msgid "Sözsüz Altyapı"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "Süreyi MP3'ten al"
 msgstr ""
 
 #: includes/Lists.php
@@ -656,7 +684,7 @@ msgid "Sınıf Materyalleri"
 msgstr ""
 
 #: blocks/track-card/index.js
-msgid "Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz."
+msgid "Sınıf içi etkinlikleri ve çalışma yapraklarını buradan inceleyebilir, Canva dosyasına giderek indirebilirsiniz."
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -665,10 +693,6 @@ msgstr ""
 
 #: blocks/catalog/render.php
 msgid "Sıralama"
-msgstr ""
-
-#: blocks/track-card/index.js
-msgid "Tam Ekran Aç / İndir (PDF)"
 msgstr ""
 
 #: blocks/track-card/render.php
@@ -783,7 +807,7 @@ msgstr ""
 msgid "Tüm Kitaplar"
 msgstr ""
 
-#: includes/AdminMenu.php blocks/track-card/index.js
+#: includes/AdminMenu.php
 msgid "Tüm Kitaplar URL"
 msgstr ""
 
@@ -875,12 +899,12 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-#: blocks/track-card/index.js
-msgid "Video Klip"
-msgstr ""
-
 #: blocks/tour-card/index.js
 msgid "Video Sekme Adı"
+msgstr ""
+
+#: includes/Lists.php blocks/track-card/index.js
+msgid "Video-Klip"
 msgstr ""
 
 #: includes/TemplateHelper.php
@@ -913,10 +937,6 @@ msgstr ""
 
 #: includes/PostTypes.php
 msgid "Yeni Turne Ekle"
-msgstr ""
-
-#: blocks/track-card/index.js
-msgid "Yeni Video"
 msgstr ""
 
 #: includes/AdminMenu.php
@@ -1091,12 +1111,20 @@ msgstr ""
 msgid "Üstteki akorları ChordPro'ya çevir"
 msgstr ""
 
+#: blocks/track-card/render.php blocks/track-card/index.js
+msgid "İndir"
+msgstr ""
+
 #: blocks/album-card/render.php blocks/track-card/render.php
 msgid "İndir (PDF)"
 msgstr ""
 
 #: blocks/track-card/index.js
 msgid "İndir (PDF) URL"
+msgstr ""
+
+#: blocks/track-card/index.js
+msgid "İndir bağlantısı (boşsa embed adresinden üretilir)"
 msgstr ""
 
 #: includes/Permissions.php
@@ -1124,7 +1152,7 @@ msgid "Şarkı Editörü"
 msgstr ""
 
 #: includes/Permissions.php
-msgid "Şarkı Editörü rolünün yetkileri sabittir: yalnız kendi şarkılarını girer ve medya yükler. Bu satır bilgi içindir, değiştirilemez."
+msgid "Şarkı Editörü rolünün yetkileri sabittir: şarkı, albüm, turne, etiket, çizer ve bölüm başlıklarını yönetir, medya yükler; Görüşler ve Ayarlar yalnız yöneticidedir. Bu satır bilgi içindir, değiştirilemez."
 msgstr ""
 
 #: blocks/track-card/index.js

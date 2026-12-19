@@ -114,19 +114,28 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.querySelectorAll('.sb-game-wrap').forEach(function (wrap) {
-    const frame = wrap.querySelector('iframe');
+    const stage = wrap.querySelector('.sb-game-stage');
     const exit = wrap.querySelector('.tm-game-exit');
     const button = wrap.closest('section').querySelector('.tm-game-full');
+    const gw = parseInt(wrap.getAttribute('data-w'), 10) || 1280;
+    const gh = parseInt(wrap.getAttribute('data-h'), 10) || 720;
 
-    // Grow once to the game's own height. Only possible for games on this site.
-    const fit = function () {
-      if (wrap.getAttribute('data-fixed')) return;
-      try {
-        const height = frame.contentDocument.documentElement.scrollHeight;
-        if (height > frame.clientHeight + 4) wrap.style.height = Math.min(height, 1600) + 'px';
-      } catch (e) {} // Another domain: keep the default height.
+    // Show the whole game: scale its design-size box to the wrapper (page width, or the screen in full screen).
+    const layout = function () {
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (!w || !h) return;
+      const scale = Math.min(w / gw, h / gh);
+      const x = (w - gw * scale) / 2;
+      const y = (h - gh * scale) / 2;
+      stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
     };
-    frame.addEventListener('load', fit, { once: true });
+    layout();
+    if (window.ResizeObserver) {
+      new ResizeObserver(layout).observe(wrap);
+    } else {
+      window.addEventListener('resize', layout);
+    }
 
     // iPhones cannot make an element full screen, so cover the window instead.
     const cover = (on) => {

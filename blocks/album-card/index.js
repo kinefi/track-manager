@@ -205,16 +205,6 @@
 										placeholder: 'https://music.youtube.com/...',
 										onChange: function ( val ) { updateStreaming( 'youtube', val ); }
 									} )
-								),
-								el(
-									'div',
-									{ className: 'tm-ed-field' },
-									el( 'label', null, __( 'Bandcamp Linki (Opsiyonel)', 'track-manager' ) ),
-									el( TextControl, {
-										value: streaming.bandcamp || '',
-										placeholder: 'https://...bandcamp.com/album/...',
-										onChange: function ( val ) { updateStreaming( 'bandcamp', val ); }
-									} )
 								)
 							)
 						),

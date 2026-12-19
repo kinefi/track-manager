@@ -53,6 +53,19 @@ check( str_contains( $page, 'tm-narration-toggle' ), 'narration button without a
 check( str_contains( $page, 'tm_embed=1' ) && ! str_contains( $page, 'scrolling="no"' ), 'game frame' );
 check( str_contains( $page, 'data-platform="telegram"' ) && str_contains( $page, 'data-platform="signal"' ) && ! str_contains( $page, 'data-platform="facebook"' ), 'share targets' );
 check( 1 === substr_count( $page, '<h1' ), 'hero is the h1 with the plugin template' );
+check( str_contains( $page, 'data-w="1280" data-h="720"' ) && str_contains( $page, 'sb-game-stage' ) && ! str_contains( $page, 'data-fixed' ), 'game laid out at design size' );
+$GLOBALS['wp']['meta'][5]['_tm_game_width'] = '1000';
+$GLOBALS['wp']['meta'][5]['_tm_game_height'] = '800';
+check( str_contains( $render(), 'data-w="1000" data-h="800"' ), 'game design size from meta' );
+check( '' === Sanitizer::width( '' ) && '300' === Sanitizer::width( '5' ) && '3000' === Sanitizer::width( 99999 ), 'game width' );
+check( 'https://www.canva.com/design/A/B/view' === TemplateHelper::canva_view_url( 'https://www.canva.com/design/A/B/view?embed' ) && 'https://x/y?a=1' === TemplateHelper::canva_view_url( 'https://x/y?a=1&embed' ), 'canva link without embed flag' );
+check( 'canva' === Sanitizer::materials( array( array( 'type' => 'canva', 'download_url' => 'https://www.canva.com/d' ) ) )[0]['type'] && 'https://www.canva.com/d' === Sanitizer::materials( array( array( 'type' => 'canva', 'download_url' => 'https://www.canva.com/d' ) ) )[0]['download_url'], 'canva material' );
+check( ! array_key_exists( 'bandcamp', Sanitizer::streaming( array( 'bandcamp' => 'https://x.bandcamp.com' ) ) ), 'bandcamp is gone' );
+check( in_array( 'Ritmik Eşlik Videosu', Lists::default_titles()['videos'], true ) && 5 === count( Lists::default_titles()['drawers'] ), 'tab and drawer name lists' );
+$GLOBALS['wp']['meta'][5]['_tm_materials'] = array( array( 'type' => 'canva', 'title' => 'Etkinlik Kitabı Çalışması', 'url' => 'https://www.canva.com/design/A/B/view?embed' ) );
+$GLOBALS['wp']['meta'][5]['_tm_hidden_sections'] = array();
+$page = $render();
+check( str_contains( $page, 'sb-canva-wrap' ) && str_contains( $page, 'href="https://www.canva.com/design/A/B/view"' ) && str_contains( $page, '>İndir<' ) || str_contains( $page, 'İndir' ), 'canva drawer embeds and links to the file' );
 
 $GLOBALS['wp']['meta'][5]['_tm_hidden_sections'] = array( 'lyrics', 'book', 'game', 'share' );
 $page = $render();

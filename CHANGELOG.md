@@ -3,6 +3,25 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.8.0] - 2026-12-19
+
+### Added
+- The Song Editor can now work with everything in Track Manager: songs, albums, tours, tags, illustrators and the heading lists. Feedback and Settings stay with administrators, and the editor cannot delete other people's items. Existing Song Editor roles are updated automatically.
+- Song length is filled in automatically from the MP3 when it is chosen (and on request); album lists fall back to the length WordPress read from the file.
+- "Tab name" of a video and "drawer title" of a teacher material are now drop-down lists with editable options.
+- The "Etkinlik Kitabı Çalışması" drawer shows a Canva embed with a download button that opens the Canva file. New content type "Canva embed" for any drawer.
+- Settings: "Buy the book" address.
+
+### Changed
+- The "Buy the book" and "All books" buttons are the same on every song page and come from the settings.
+- The interactive game is laid out at a design size (default 1280 x 720, editable) and scaled to fit the page and full screen, so it no longer needs scrolling.
+
+### Fixed
+- Typing in the song editor was slow: every keystroke rewrote the whole post. Text fields now hand over their text after a short pause or when you leave the field.
+
+### Removed
+- Bandcamp links.
+
 ## [1.7.3] - 2026-12-19
 
 ### Fixed

@@ -114,7 +114,6 @@ final readonly class TemplateHelper {
 			'spotify'     => 'Spotify',
 			'youtube'     => 'YouTube Music',
 			'apple_music' => 'Apple Music',
-			'bandcamp'    => 'Bandcamp',
 			'deezer'      => 'Deezer',
 		];
 		ob_start();
@@ -171,6 +170,24 @@ final readonly class TemplateHelper {
 			}
 		}
 		return $videos;
+	}
+
+	/** Song length: what was typed, otherwise what WordPress read from the MP3 in the media library. */
+	public static function duration( int $post_id ): string {
+		$typed = trim( (string) get_post_meta( $post_id, '_tm_duration', true ) );
+		if ( '' !== $typed ) {
+			return $typed;
+		}
+		$url        = (string) get_post_meta( $post_id, '_tm_audio_url', true );
+		$attachment = '' === $url ? 0 : (int) attachment_url_to_postid( $url );
+		$meta       = $attachment > 0 ? wp_get_attachment_metadata( $attachment ) : false;
+		return is_array( $meta ) ? sanitize_text_field( (string) ( $meta['length_formatted'] ?? '' ) ) : '';
+	}
+
+	/** The Canva link a visitor can open: the embed address without its "embed" flag. */
+	public static function canva_view_url( string $url ): string {
+		$clean = preg_replace( '/([?&])embed(=[^&]*)?(&|$)/', '$1', $url );
+		return rtrim( (string) $clean, '?&' );
 	}
 
 	/** Global archive link that belongs to a built-in material drawer. */

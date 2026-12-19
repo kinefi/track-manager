@@ -48,8 +48,9 @@ $book_pdf        = (string) get_post_meta( $post_id, '_tm_book_pdf', true );
 if ( '' === $book_embed && '' === $book_pdf && '' === (string) get_post_meta( $post_id, '_tm_book_desc', true ) ) {
 	$book_desc = '';
 }
-$book_buy        = (string) get_post_meta( $post_id, '_tm_book_buy', true );
-$book_all        = (string) get_post_meta( $post_id, '_tm_book_all', true ) ?: ( $settings['default_books_all_url'] ?? '' );
+// The buy button and the "all books" link are the same on every song page: they come from the settings.
+$book_buy        = (string) ( $settings['default_book_buy_url'] ?? '' );
+$book_all        = (string) ( $settings['default_books_all_url'] ?? '' );
 $materials_title = (string) get_post_meta( $post_id, '_tm_materials_title', true ) ?: $settings['default_materials_title'];
 $raw_materials   = (array) get_post_meta( $post_id, '_tm_materials', true );
 $materials       = array_values(
@@ -76,7 +77,8 @@ $hidden        = Sanitizer::sections( get_post_meta( $post_id, '_tm_hidden_secti
 $shows         = static fn( string $section ): bool => ! in_array( $section, $hidden, true );
 $has_lyrics    = $has_lyrics && $shows( 'lyrics' );
 $book_video    = TemplateHelper::extract_youtube_id( (string) get_post_meta( $post_id, '_tm_book_video', true ) );
-$game_height   = Sanitizer::height( get_post_meta( $post_id, '_tm_game_height', true ) );
+$game_height   = (int) ( Sanitizer::height( get_post_meta( $post_id, '_tm_game_height', true ) ) ?: 720 );
+$game_width    = (int) ( Sanitizer::width( get_post_meta( $post_id, '_tm_game_width', true ) ) ?: 1280 );
 $illustrators  = get_the_terms( $post_id, 'tm_illustrator' );
 $albums        = [];
 foreach ( $album_ids as $album_id ) {
@@ -225,6 +227,10 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 							<div class="sb-pdf-viewer">
 								<iframe src="<?php echo esc_url( $m_url ); ?>" title="<?php echo esc_attr( $m_title ); ?>"></iframe>
 							</div>
+						<?php elseif ( 'canva' === $m_type && '' !== $m_url ) : ?>
+							<div class="sb-canva-wrap">
+								<iframe loading="lazy" src="<?php echo esc_url( $m_url ); ?>" title="<?php echo esc_attr( $m_title ); ?>" allowfullscreen></iframe>
+							</div>
 						<?php elseif ( 'image' === $m_type && '' !== $m_url ) : ?>
 							<div class="sb-a4-sheet">
 								<img src="<?php echo esc_url( $m_url ); ?>" alt="<?php echo esc_attr( $m_title ); ?>">
@@ -244,8 +250,8 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 
 						<div class="sb-btn-group">
 							<?php if ( '' !== $m_url && 'youtube' !== $m_type ) : ?>
-								<a href="<?php echo esc_url( $m_url ); ?>" target="_blank" rel="noopener noreferrer" class="sb-btn sb-btn-primary">
-									<?php echo esc_html( $mat['btn_label'] ?: __( 'Aç / İndir', 'track-manager' ) ); ?>
+								<a href="<?php echo esc_url( 'canva' === $m_type ? ( $mat['download_url'] ?: TemplateHelper::canva_view_url( $m_url ) ) : $m_url ); ?>" target="_blank" rel="noopener noreferrer" class="sb-btn sb-btn-primary">
+									<?php echo esc_html( $mat['btn_label'] ?: ( 'canva' === $m_type ? __( 'İndir', 'track-manager' ) : __( 'Aç / İndir', 'track-manager' ) ) ); ?>
 								</a>
 							<?php endif; ?>
 							<?php if ( '' !== $m_all ) : ?>
@@ -257,7 +263,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 								<?php
 								$share_link = 'youtube' === $m_type
 									? 'https://www.youtube.com/watch?v=' . TemplateHelper::extract_youtube_id( $m_url )
-									: $m_url;
+									: ( 'canva' === $m_type ? TemplateHelper::canva_view_url( $m_url ) : $m_url );
 								?>
 								<button type="button" class="sb-btn sb-btn-share" data-share-direct-title="<?php echo esc_attr( $m_title ); ?>" data-share-direct-url="<?php echo esc_url( $share_link ); ?>">
 									<?php esc_html_e( 'Paylaş', 'track-manager' ); ?>
@@ -277,8 +283,11 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 				<span><?php echo esc_html( $game_title ); ?></span>
 				<button type="button" class="sb-tab-btn tm-game-full">⛶ <?php esc_html_e( 'Tam ekran', 'track-manager' ); ?></button>
 			</h2>
-			<div class="sb-game-wrap"<?php echo '' !== $game_height ? ' style="height: ' . esc_attr( $game_height ) . 'px" data-fixed="1"' : ''; ?>>
-				<iframe loading="lazy" src="<?php echo esc_url( $game_src ); ?>" title="<?php echo esc_attr( $game_title ); ?>" allow="fullscreen; autoplay" allowfullscreen></iframe>
+			<?php // The game is laid out at its design size and scaled to the page width, so it never scrolls. ?>
+			<div class="sb-game-wrap" data-w="<?php echo esc_attr( (string) $game_width ); ?>" data-h="<?php echo esc_attr( (string) $game_height ); ?>" style="aspect-ratio: <?php echo esc_attr( $game_width . ' / ' . $game_height ); ?>">
+				<div class="sb-game-stage" style="width: <?php echo esc_attr( (string) $game_width ); ?>px; height: <?php echo esc_attr( (string) $game_height ); ?>px">
+					<iframe loading="lazy" src="<?php echo esc_url( $game_src ); ?>" title="<?php echo esc_attr( $game_title ); ?>" allow="fullscreen; autoplay" allowfullscreen></iframe>
+				</div>
 				<button type="button" class="tm-game-exit" hidden>✕ <?php esc_html_e( 'Kapat', 'track-manager' ); ?></button>
 			</div>
 			<?php if ( '' !== $game_all ) : ?>

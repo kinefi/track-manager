@@ -6,6 +6,9 @@
     "domain": "messages",
     "lang": "en_US"
    },
+   "\"Kitabı Satın Al\" ve \"Tüm Kitaplar\" düğmeleri tüm şarkı sayfalarında aynıdır; Track Manager → Ayarlar sayfasından değiştirilir.": [
+    "The \"Buy the book\" and \"All books\" buttons are the same on every song page; change them under Track Manager → Settings."
+   ],
    "+ Ekstra Materyal Çekmecesi Ekle": [
     "+ Add Material Drawer"
    ],
@@ -63,8 +66,8 @@
    "Açıklama Metni": [
     "Description"
    ],
-   "Bandcamp Linki (Opsiyonel)": [
-    "Bandcamp Link (Optional)"
+   "Boş bırakırsanız MP3 seçtiğinizde otomatik doldurulur.": [
+    "If left empty, it is filled in automatically when you choose the MP3."
    ],
    "Bu bölümü sayfada göster": [
     "Show this section on the page"
@@ -78,8 +81,14 @@
    "Canva / Flipbook Embed URL": [
     "Canva / Flipbook Embed URL"
    ],
+   "Canva Embed URL": [
+    "Canva Embed URL"
+   ],
    "Canva Embed URL veya PDF dosyası girildiğinde hikaye kitabı bölümü sayfada görünür.": [
     "The story book section appears once a Canva embed URL or a PDF file is entered."
+   ],
+   "Canva Gömme (indirme bağlantılı)": [
+    "Canva embed (with download link)"
    ],
    "Dosya Seç": [
     "Choose File"
@@ -120,14 +129,11 @@
    "Kaldır": [
     "Remove"
    ],
-   "Karaoke": [
-    "Karaoke"
+   "Karaoke Videosu": [
+    "Karaoke Video"
    ],
-   "Kitabı Satın Al / Edin URL": [
-    "Buy / Get the Book URL"
-   ],
-   "Konser Kaydı": [
-    "Live Recording"
+   "Konser Videosu": [
+    "Concert Video"
    ],
    "Kısa Açıklama": [
     "Short Description"
@@ -156,8 +162,11 @@
    "Oyun Iframe URL": [
     "Game Iframe URL"
    ],
-   "Oyun yüksekliği (piksel, boş: otomatik)": [
-    "Game height (pixels, empty: automatic)"
+   "Oyun bu boyutta çizilir, sayfaya sığacak şekilde küçültülür; kaydırma çubuğu çıkmaz.": [
+    "The game is drawn at this size and scaled down to fit the page; no scrollbars appear."
+   ],
+   "Oyun tasarım boyutu: genişlik × yükseklik (piksel, boşsa 1280 × 720)": [
+    "Game design size: width × height (pixels, default 1280 × 720)"
    ],
    "PDF Görüntüleyici (A4)": [
     "PDF Viewer (A4)"
@@ -174,8 +183,8 @@
    "Piyano eşlik partisyonu (A4):": [
     "Piano accompaniment score (A4):"
    ],
-   "Piyano Çalım": [
-    "Piano"
+   "Piyano Çalım Videosu": [
+    "Piano Playing Video"
    ],
    "Ritmik Eşlik Videosu": [
     "Rhythm Accompaniment Video"
@@ -201,6 +210,9 @@
    "Seçenekleri düzenle": [
     "Edit options"
    ],
+   "Seçin…": [
+    "Select…"
+   ],
    "Spotify Linki (Opsiyonel)": [
     "Spotify Link (Optional)"
    ],
@@ -210,23 +222,20 @@
    "Sözsüz Altyapı": [
     "Instrumental Backing Track"
    ],
-   "Sınıf içi etkinlikler ve çalışma yapraklarını A4 boyutunda inceleyebilir veya tam ekran açıp indirebilirsiniz.": [
-    "View the classroom activities and worksheets in A4, or open them full screen and download."
+   "Süreyi MP3'ten al": [
+    "Get length from the MP3"
+   ],
+   "Sınıf içi etkinlikleri ve çalışma yapraklarını buradan inceleyebilir, Canva dosyasına giderek indirebilirsiniz.": [
+    "View the classroom activities and worksheets here, or go to the Canva file to download them."
    ],
    "Sınıf koroları için sözsüz altyapı kaydı:": [
     "Instrumental recording for class choirs:"
-   ],
-   "Tam Ekran Aç / İndir (PDF)": [
-    "Open Full Screen / Download (PDF)"
    ],
    "Tüm Etkinlikler": [
     "All Activities"
    ],
    "Tüm Karaoke Altyapıları": [
     "All Karaoke Tracks"
-   ],
-   "Tüm Kitaplar URL": [
-    "All Books URL"
    ],
    "Tüm Melodika & Flüt Notaları": [
     "All Melodica & Recorder Sheets"
@@ -249,11 +258,8 @@
    "Varsayılana dön": [
     "Reset to default"
    ],
-   "Video Klip": [
+   "Video-Klip": [
     "Music Video"
-   ],
-   "Yeni Video": [
-    "New Video"
    ],
    "Yeni seçenek": [
     "New option"
@@ -303,8 +309,14 @@
    "Üstteki akorları ChordPro'ya çevir": [
     "Convert chords above words to ChordPro"
    ],
+   "İndir": [
+    "Download"
+   ],
    "İndir (PDF) URL": [
     "Download PDF URL"
+   ],
+   "İndir bağlantısı (boşsa embed adresinden üretilir)": [
+    "Download link (made from the embed address if empty)"
    ],
    "İçerik Türü": [
     "Content Type"

@@ -45,7 +45,7 @@ final readonly class PostTypes {
 				],
 				'hierarchical'      => false,
 				'show_ui'           => true,
-				'show_in_menu'      => false,
+				'show_in_menu'      => true === self::menu_parent(),
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
 				'capabilities'      => [

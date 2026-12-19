@@ -105,7 +105,7 @@ $archive_url = get_post_type_archive_link( 'tm_album' );
 					<?php foreach ( $album_tracks as $index => $track ) : ?>
 						<?php
 						$t_audio    = (string) get_post_meta( $track->ID, '_tm_audio_url', true );
-						$t_duration = (string) get_post_meta( $track->ID, '_tm_duration', true );
+						$t_duration = TemplateHelper::duration( $track->ID );
 						?>
 						<li class="tm-tracklist-item">
 							<div class="tm-tracklist-main">
