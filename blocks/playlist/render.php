@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $sort   = in_array( $attributes['sort'] ?? '', Playlist::SORTS, true ) ? $attributes['sort'] : 'default';
-$songs  = Playlist::songs( (string) ( $attributes['source'] ?? 'all' ), (int) ( $attributes['albumId'] ?? 0 ), (string) ( $attributes['tag'] ?? '' ), $sort );
+$songs  = Playlist::songs( (string) ( $attributes['source'] ?? 'all' ), (int) ( $attributes['albumId'] ?? 0 ), (string) ( $attributes['tag'] ?? '' ), $sort, (int) ( $attributes['playlistId'] ?? 0 ) );
 $thumbs = $attributes['showThumbs'] ?? true;
 $first  = $songs[0] ?? null;
 

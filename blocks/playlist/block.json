@@ -10,6 +10,7 @@
     "source": { "type": "string", "default": "all" },
     "albumId": { "type": "number", "default": 0 },
     "tag": { "type": "string", "default": "" },
+    "playlistId": { "type": "number", "default": 0 },
     "sort": { "type": "string", "default": "default" },
     "showSearch": { "type": "boolean", "default": true },
     "showSort": { "type": "boolean", "default": true },

@@ -16,7 +16,7 @@ Modern, block-based WordPress plugin for musicians, bands, educators, and indepe
 - **Safe Feedback Inbox**: Messages are stored under Track Manager → Görüşler and e-mailed to the site admin, with spam protection.
 - **Song page details**: section colours tinted from the main colour, topic hashtags, illustrator credit, narration video, per-section show/hide, editable section headings, and sharing via WhatsApp, Telegram, Signal or copied link.
 - **Song catalogue block**: card/list views, material icons, search in titles and lyrics, topic filter, sorting by year or title.
-- **Playlist block**: audio player with search, sorting, play counts and autoplay; all songs, one album or one tag. The default order follows each song's "Order" number.
+- **Playlist block**: audio player with search, sorting, play counts and autoplay; all songs, one album, one tag or a saved playlist (Track Manager → Playlists). The default order follows each song's "Order" number.
 - **Plain page template**: song, album and tour pages without theme title, author or date (can be switched off).
 - **Song Editor role**: a ready-made role that can only enter its own songs and upload media.
 - **Permissions table**: allow or block each non-administrator role per area; within an area WordPress role rules apply.

@@ -208,6 +208,24 @@ final readonly class PostMeta {
 		);
 
 		register_post_meta(
+			'tm_playlist',
+			Playlist::SONGS_META,
+			[
+				'type'              => 'array',
+				'single'            => true,
+				'default'           => [],
+				'show_in_rest'      => [
+					'schema' => [
+						'type'  => 'array',
+						'items' => [ 'type' => 'integer' ],
+					],
+				],
+				'sanitize_callback' => [ Sanitizer::class, 'ids' ],
+				'auth_callback'     => $auth_callback,
+			]
+		);
+
+		register_post_meta(
 			'tm_track',
 			'_tm_album_ids',
 			[

@@ -3,6 +3,11 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.11.0] - 2026-12-28
+
+### Added
+- Saved playlists under Track Manager → Playlists: pick songs, set their order and show the list with the Playlist block. Roles that can edit songs can edit playlists.
+
 ## [1.10.0] - 2026-12-28
 
 ### Changed

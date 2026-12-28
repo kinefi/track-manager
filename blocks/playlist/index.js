@@ -9,7 +9,8 @@
 				var core = select( 'core' );
 				return {
 					albums: core.getEntityRecords( 'postType', 'tm_album', { per_page: -1, orderby: 'title', order: 'asc' } ) || [],
-					tags: core.getEntityRecords( 'taxonomy', 'tm_tag', { per_page: -1 } ) || []
+					tags: core.getEntityRecords( 'taxonomy', 'tm_tag', { per_page: -1 } ) || [],
+					playlists: core.getEntityRecords( 'postType', 'tm_playlist', { per_page: -1, orderby: 'title', order: 'asc' } ) || []
 				};
 			}, [] );
 
@@ -54,7 +55,8 @@
 						select( 'source', __( 'Listedeki şarkılar', 'track-manager' ), [
 							{ value: 'all', label: __( 'Tüm şarkılar', 'track-manager' ) },
 							{ value: 'album', label: __( 'Bir albüm', 'track-manager' ) },
-							{ value: 'tag', label: __( 'Bir etiket', 'track-manager' ) }
+							{ value: 'tag', label: __( 'Bir etiket', 'track-manager' ) },
+							{ value: 'saved', label: __( 'Kayıtlı playlist', 'track-manager' ) }
 						] ),
 						'album' === attributes.source && select( 'albumId', __( 'Albüm', 'track-manager' ), [ choose ].concat( lists.albums.map( function ( album ) {
 							return { value: album.id, label: album.title.rendered };
@@ -62,6 +64,9 @@
 						'tag' === attributes.source && select( 'tag', __( 'Etiket', 'track-manager' ), [ choose ].concat( lists.tags.map( function ( tag ) {
 							return { value: tag.slug, label: tag.name };
 						} ) ) ),
+						'saved' === attributes.source && select( 'playlistId', __( 'Playlist', 'track-manager' ), [ choose ].concat( lists.playlists.map( function ( playlist ) {
+							return { value: playlist.id, label: playlist.title.rendered };
+						} ) ), Number ),
 						select( 'sort', __( 'Açılış sıralaması', 'track-manager' ), [
 							{ value: 'default', label: __( 'Varsayılan sıra', 'track-manager' ) },
 							{ value: 'alpha', label: __( 'Alfabetik', 'track-manager' ) },

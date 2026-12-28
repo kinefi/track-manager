@@ -68,7 +68,7 @@ final readonly class BlockRegistrar {
 			'wp-server-side-render',
 		];
 
-		foreach ( [ 'track-card', 'album-card', 'tour-card', 'catalog', 'playlist' ] as $block ) {
+		foreach ( [ 'track-card', 'album-card', 'tour-card', 'catalog', 'playlist', 'playlist-editor' ] as $block ) {
 			$handle = 'tm-block-' . $block . '-editor';
 
 			wp_register_script( $handle, TM_PLUGIN_URL . 'blocks/' . $block . '/index.js', $deps, TM_VERSION, true );

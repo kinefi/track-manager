@@ -18,7 +18,7 @@ if ( ! is_array( $tm_settings ) || empty( $tm_settings['delete_content_on_uninst
 
 $tm_posts = get_posts(
 	[
-		'post_type'   => [ 'tm_track', 'tm_album', 'tm_tour', 'tm_feedback' ],
+		'post_type'   => [ 'tm_track', 'tm_album', 'tm_tour', 'tm_playlist', 'tm_feedback' ],
 		'post_status' => array_values( get_post_stati() ),
 		'numberposts' => -1,
 		'fields'      => 'ids',

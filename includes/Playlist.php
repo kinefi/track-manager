@@ -13,11 +13,32 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Playlist {
 	public const COUNT_META = '_tm_play_count';
+	public const SONGS_META = '_tm_playlist_songs';
 	public const SORTS      = [ 'default', 'alpha', 'oldest', 'newest', 'popular' ];
 	private const WAIT      = 600;
 
 	public function register(): void {
 		add_action( 'rest_api_init', [ $this, 'register_route' ] );
+		add_filter( 'manage_tm_playlist_posts_columns', [ $this, 'columns' ] );
+		add_action( 'manage_tm_playlist_posts_custom_column', [ $this, 'column' ], 10, 2 );
+	}
+
+	public function columns( array $columns ): array {
+		$date = $columns['date'] ?? null;
+		unset( $columns['date'] );
+		$columns['tm_songs'] = __( 'Şarkı sayısı', 'track-manager' );
+		return null === $date ? $columns : $columns + [ 'date' => $date ];
+	}
+
+	public function column( string $column, int $post_id ): void {
+		if ( 'tm_songs' === $column ) {
+			echo esc_html( (string) count( self::saved_ids( $post_id ) ) );
+		}
+	}
+
+	/** Song IDs of a saved playlist, in the chosen order. */
+	private static function saved_ids( int $playlist ): array {
+		return array_values( array_filter( array_map( 'absint', (array) get_post_meta( $playlist, self::SONGS_META, true ) ) ) );
 	}
 
 	public function register_route(): void {
@@ -55,15 +76,23 @@ final class Playlist {
 		return [ 'plays' => $plays ];
 	}
 
-	/** Published songs that have an MP3, optionally limited to one album or tag, in the given order. */
-	public static function songs( string $source, int $album, string $tag, string $sort ): array {
+	/** Published songs that have an MP3, optionally limited to one album, tag or saved playlist, in the given order. */
+	public static function songs( string $source, int $album, string $tag, string $sort, int $playlist = 0 ): array {
+		$saved = [];
+		if ( 'saved' === $source && 'tm_playlist' === get_post_type( $playlist ) && 'publish' === get_post_status( $playlist ) ) {
+			$saved = array_flip( self::saved_ids( $playlist ) );
+		}
+
 		$songs = [];
 		foreach ( Catalog::songs( 'alpha' ) as $song ) {
 			if ( '' === $song['audio']
+				|| ( 'saved' === $source && ! isset( $saved[ $song['id'] ] ) )
 				|| ( 'album' === $source && ! in_array( $album, $song['albums'], true ) )
 				|| ( 'tag' === $source && ! in_array( $tag, array_column( $song['tags'], 'slug' ), true ) ) ) {
 				continue;
 			}
+			// A saved playlist has its own order.
+			$song['order'] = $saved[ $song['id'] ] ?? $song['order'];
 			$song['plays'] = (int) get_post_meta( $song['id'], self::COUNT_META, true );
 			$songs[]       = $song;
 		}

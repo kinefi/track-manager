@@ -154,3 +154,9 @@
   color: #b32d2e;
   font-size: 12.5px;
 }
+
+/* Saved playlist: song order */
+.tm-editor-playlist li { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; padding: 6px 10px; background: #fff; border: 1px solid #E5DEC9; border-radius: 8px; }
+.tm-editor-playlist li > span { flex: 1; min-width: 0; }
+.tm-editor-songs { max-height: 220px; overflow: auto; margin: 0 0 16px; padding: 0; list-style: none; }
+.tm-editor-songs li { margin: 0; }

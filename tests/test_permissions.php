@@ -10,6 +10,7 @@ $grant     = static fn( array $caps, string $role ) => ( new Permissions() )->gr
 
 $got = $grant( $editor, 'editor' );
 check( isset( $got['edit_tm_tracks'], $got['edit_others_tm_albums'], $got['publish_tm_tours'], $got['manage_tm_lists'], $got['tm_access'] ), 'default: editor as before' );
+check( isset( $got['edit_tm_playlists'], $got['publish_tm_playlists'] ) && isset( Permissions::role_caps()['publish_tm_playlists'] ), 'playlists go with songs' );
 check( ! isset( $got['manage_tm_feedback'] ), 'default: feedback is for administrators' );
 $got = $grant( $author, 'author' );
 check( isset( $got['edit_tm_tracks'] ) && ! isset( $got['edit_others_tm_tracks'] ) && ! isset( $got['manage_tm_lists'] ), 'author keeps the WordPress limits' );
@@ -43,7 +44,7 @@ check( isset( $caps['edit_tm_tracks'], $caps['publish_tm_tracks'], $caps['upload
 check( isset( $caps['edit_tm_albums'], $caps['edit_tm_tours'], $caps['edit_others_tm_albums'], $caps['publish_tm_tours'], $caps['manage_tm_lists'] ), 'song editor reaches albums, tours and lists' );
 $perm = new Permissions();
 $perm->sync_role();
-check( isset( $GLOBALS['wp']['roles']['tm_song_editor'] ) && '2' === get_option( 'tm_role_version' ), 'role created once' );
+check( isset( $GLOBALS['wp']['roles']['tm_song_editor'] ) && '3' === get_option( 'tm_role_version' ), 'role created once' );
 $GLOBALS['wp']['roles']['tm_song_editor']->caps = array( 'read' => true );
 $perm->sync_role();
 check( array( 'read' => true ) === $GLOBALS['wp']['roles']['tm_song_editor']->caps, 'not rewritten on every request' );

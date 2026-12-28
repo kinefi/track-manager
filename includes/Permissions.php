@@ -22,6 +22,9 @@ final readonly class Permissions {
 		'tours'  => 'tm_tours',
 	];
 
+	/** Saved playlists go with the songs, so the permission table needs no column of its own. */
+	private const ALSO = [ 'tracks' => [ 'tm_playlists' ] ];
+
 	private const POST_CAPS = [
 		'edit_posts',
 		'edit_others_posts',
@@ -36,7 +39,7 @@ final readonly class Permissions {
 	];
 
 	public const ROLE         = 'tm_song_editor';
-	public const ROLE_VERSION = '2';
+	public const ROLE_VERSION = '3';
 
 	public function register(): void {
 		add_action( 'init', [ $this, 'sync_role' ], 9 );
@@ -52,7 +55,7 @@ final readonly class Permissions {
 	 */
 	public static function role_caps(): array {
 		$caps = [ 'read', 'upload_files', 'manage_tm_lists', 'tm_access' ];
-		foreach ( self::TYPES as $plural ) {
+		foreach ( [ ...array_values( self::TYPES ), 'tm_playlists' ] as $plural ) {
 			foreach ( [ 'edit', 'edit_others', 'edit_private', 'edit_published', 'publish', 'read_private', 'delete', 'delete_published', 'delete_private' ] as $verb ) {
 				$caps[] = $verb . '_' . $plural;
 			}
@@ -133,10 +136,12 @@ final readonly class Permissions {
 			if ( ! $allowed( $area ) ) {
 				continue;
 			}
-			foreach ( self::POST_CAPS as $cap ) {
-				if ( ! empty( $allcaps[ $cap ] ) ) {
-					$allcaps[ str_replace( '_posts', '_' . $plural, $cap ) ] = true;
-					$any = true;
+			foreach ( [ $plural, ...( self::ALSO[ $area ] ?? [] ) ] as $type ) {
+				foreach ( self::POST_CAPS as $cap ) {
+					if ( ! empty( $allcaps[ $cap ] ) ) {
+						$allcaps[ str_replace( '_posts', '_' . $type, $cap ) ] = true;
+						$any = true;
+					}
 				}
 			}
 		}

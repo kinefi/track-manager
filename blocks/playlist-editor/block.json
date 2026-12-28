@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "track-manager/playlist-editor",
+  "title": "Playlist Şarkıları (Playlist Songs)",
+  "category": "track-manager",
+  "icon": "playlist-audio",
+  "description": "Kayıtlı playlistin şarkılarını seçer ve sıralar.",
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "html": false
+  },
+  "textdomain": "track-manager",
+  "style": "tm-frontend",
+  "editorStyle": "tm-editor"
+}

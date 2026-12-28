@@ -219,6 +219,10 @@ msgstr "Initial view"
 msgid "Açılış sıralaması"
 msgstr "Initial order"
 
+#: blocks/playlist-editor/index.js
+msgid "Aşağı taşı"
+msgstr "Move down"
+
 #: includes/Assets.php
 msgid "Bağlantı kopyalandı!"
 msgstr "Link copied!"
@@ -443,6 +447,10 @@ msgstr "No tracks are linked to this album yet."
 msgid "Henüz yayınlanmış şarkı yok."
 msgstr "No songs published yet."
 
+#: blocks/playlist-editor/index.js
+msgid "Henüz şarkı eklenmedi."
+msgstr "No songs added yet."
+
 #: includes/Lists.php blocks/track-card/render.php blocks/track-card/index.js
 msgid "Hikaye kitabı"
 msgstr "Story book"
@@ -470,6 +478,10 @@ msgstr "Cards"
 #: blocks/catalog/index.js
 msgid "Katalog Ayarları"
 msgstr "Catalogue Settings"
+
+#: blocks/playlist/index.js
+msgid "Kayıtlı playlist"
+msgstr "Saved playlist"
 
 #: blocks/track-card/render.php
 msgid "Kitabı Satın Al / Edin"
@@ -523,6 +535,10 @@ msgstr "The list could not be saved."
 msgid "Listedeki şarkılar"
 msgstr "Songs in the list"
 
+#: blocks/playlist-editor/index.js
+msgid "Listeden çıkar"
+msgstr "Remove from the list"
+
 #: includes/Permissions.php
 msgid "Listeler (etiket, çizer, başlık)"
 msgstr "Lists (tags, illustrators, headings)"
@@ -538,6 +554,10 @@ msgstr "MP3"
 #: blocks/track-card/index.js
 msgid "MP3 Seç"
 msgstr "Choose MP3"
+
+#: blocks/playlist-editor/index.js
+msgid "MP3 yok"
+msgstr "no MP3"
 
 #: blocks/track-card/index.js
 msgid "Materyal #"
@@ -635,6 +655,18 @@ msgstr "Piano accompaniment score (A4):"
 msgid "Piyano Çalım Videosu"
 msgstr "Piano Playing Video"
 
+#: includes/PostTypes.php blocks/playlist/index.js
+msgid "Playlist"
+msgstr "Playlist"
+
+#: includes/PostTypes.php
+msgid "Playlisti Düzenle"
+msgstr "Edit Playlist"
+
+#: includes/PostTypes.php
+msgid "Playlistler"
+msgstr "Playlists"
+
 #: includes/Lists.php
 msgid "Resimli Hikaye"
 msgstr "Picture Story"
@@ -694,6 +726,10 @@ msgstr "Selected song"
 #: blocks/playlist/index.js blocks/track-card/index.js
 msgid "Seçin…"
 msgstr "Select…"
+
+#: blocks/playlist-editor/index.js
+msgid "Silinmiş şarkı"
+msgstr "Deleted song"
 
 #: includes/TemplateHelper.php
 msgid "Sosyal medyada paylaş"
@@ -1000,6 +1036,10 @@ msgid "Yeni Etiket Ekle"
 msgstr "Add New Tag"
 
 #: includes/PostTypes.php
+msgid "Yeni Playlist Ekle"
+msgstr "Add New Playlist"
+
+#: includes/PostTypes.php
 msgid "Yeni Turne Ekle"
 msgstr "Add New Tour"
 
@@ -1055,6 +1095,10 @@ msgstr "YouTube Video URL or ID"
 msgid "YouTube Videosu"
 msgstr "YouTube Video"
 
+#: blocks/playlist-editor/index.js
+msgid "Yukarı taşı"
+msgstr "Move up"
+
 #: includes/Permissions.php
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
 msgstr "Administrators can always do everything. In a ticked area a role can do what it can do with WordPress posts: for example an Author edits only their own songs and a Contributor cannot publish. Feedback contains personal data."
@@ -1071,6 +1115,11 @@ msgstr "share with your friends"
 msgctxt "block description"
 msgid "Albüm kapağı, bilgileri, bağlı şarkıların sıralı listesi, videoları ve kitapçığını gösterir."
 msgstr "Shows the album cover, details, ordered track list, videos and booklet."
+
+#: blocks/playlist-editor/block.json
+msgctxt "block description"
+msgid "Kayıtlı playlistin şarkılarını seçer ve sıralar."
+msgstr "Picks and orders the songs of a saved playlist."
 
 #: blocks/tour-card/block.json
 msgctxt "block description"
@@ -1096,6 +1145,11 @@ msgstr "Plays songs in a player with search, sorting and autoplay."
 msgctxt "block title"
 msgid "Albüm Kartı (Album Card)"
 msgstr "Album Card"
+
+#: blocks/playlist-editor/block.json
+msgctxt "block title"
+msgid "Playlist Şarkıları (Playlist Songs)"
+msgstr "Playlist Songs"
 
 #: blocks/tour-card/block.json
 msgctxt "block title"
@@ -1124,6 +1178,10 @@ msgstr "plays"
 #: blocks/track-card/index.js
 msgid "p4JRXqkh2dc veya https://youtu.be/..."
 msgstr "p4JRXqkh2dc or https://youtu.be/..."
+
+#: blocks/playlist-editor/index.js
+msgid "yayında değil"
+msgstr "not published"
 
 #: blocks/playlist/index.js
 msgid "Çalma Listesi Ayarları"
@@ -1289,9 +1347,17 @@ msgstr "Song Duration (for the album list)"
 msgid "Şarkı adı veya sözlerinde ara…"
 msgstr "Search titles and lyrics…"
 
+#: blocks/playlist-editor/index.js
+msgid "Şarkı adı yazın…"
+msgstr "Type a song title…"
+
 #: blocks/track-card/index.js
 msgid "Şarkı adını en üstteki Başlık alanına, kare kapak görselini sağdaki \"Öne Çıkan Görsel\" alanına, #etiketleri sağdaki \"Müzik Etiketleri\" kutusuna girin."
 msgstr "Enter the song name in the Title field at the top, the square cover in \"Featured image\" on the right and #tags in the \"Music Tags\" box on the right."
+
+#: blocks/playlist-editor/index.js
+msgid "Şarkı ekle"
+msgstr "Add a song"
 
 #: blocks/track-card/index.js
 msgid "Şarkı için ritmik eşlik videosu:"
@@ -1300,6 +1366,10 @@ msgstr "Rhythm accompaniment video for the song:"
 #: includes/AdminMenu.php
 msgid "Şarkı sayfalarında alt kısımdaki \"Görüşlerinizi Bize İletin\" formunu varsayılan olarak göster"
 msgstr "Show the \"Send Us Your Feedback\" form at the bottom of song pages by default"
+
+#: includes/Playlist.php
+msgid "Şarkı sayısı"
+msgstr "Songs"
 
 #: includes/AdminMenu.php
 msgid "Şarkı, Albüm ve Turne Sayfa Şablonu"

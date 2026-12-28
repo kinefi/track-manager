@@ -219,6 +219,10 @@ msgstr ""
 msgid "Açılış sıralaması"
 msgstr ""
 
+#: blocks/playlist-editor/index.js
+msgid "Aşağı taşı"
+msgstr ""
+
 #: includes/Assets.php
 msgid "Bağlantı kopyalandı!"
 msgstr ""
@@ -443,6 +447,10 @@ msgstr ""
 msgid "Henüz yayınlanmış şarkı yok."
 msgstr ""
 
+#: blocks/playlist-editor/index.js
+msgid "Henüz şarkı eklenmedi."
+msgstr ""
+
 #: includes/Lists.php blocks/track-card/render.php blocks/track-card/index.js
 msgid "Hikaye kitabı"
 msgstr ""
@@ -469,6 +477,10 @@ msgstr ""
 
 #: blocks/catalog/index.js
 msgid "Katalog Ayarları"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Kayıtlı playlist"
 msgstr ""
 
 #: blocks/track-card/render.php
@@ -523,6 +535,10 @@ msgstr ""
 msgid "Listedeki şarkılar"
 msgstr ""
 
+#: blocks/playlist-editor/index.js
+msgid "Listeden çıkar"
+msgstr ""
+
 #: includes/Permissions.php
 msgid "Listeler (etiket, çizer, başlık)"
 msgstr ""
@@ -537,6 +553,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "MP3 Seç"
+msgstr ""
+
+#: blocks/playlist-editor/index.js
+msgid "MP3 yok"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -635,6 +655,18 @@ msgstr ""
 msgid "Piyano Çalım Videosu"
 msgstr ""
 
+#: includes/PostTypes.php blocks/playlist/index.js
+msgid "Playlist"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Playlisti Düzenle"
+msgstr ""
+
+#: includes/PostTypes.php
+msgid "Playlistler"
+msgstr ""
+
 #: includes/Lists.php
 msgid "Resimli Hikaye"
 msgstr ""
@@ -693,6 +725,10 @@ msgstr ""
 
 #: blocks/playlist/index.js blocks/track-card/index.js
 msgid "Seçin…"
+msgstr ""
+
+#: blocks/playlist-editor/index.js
+msgid "Silinmiş şarkı"
 msgstr ""
 
 #: includes/TemplateHelper.php
@@ -1000,6 +1036,10 @@ msgid "Yeni Etiket Ekle"
 msgstr ""
 
 #: includes/PostTypes.php
+msgid "Yeni Playlist Ekle"
+msgstr ""
+
+#: includes/PostTypes.php
 msgid "Yeni Turne Ekle"
 msgstr ""
 
@@ -1055,6 +1095,10 @@ msgstr ""
 msgid "YouTube Videosu"
 msgstr ""
 
+#: blocks/playlist-editor/index.js
+msgid "Yukarı taşı"
+msgstr ""
+
 #: includes/Permissions.php
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
 msgstr ""
@@ -1070,6 +1114,11 @@ msgstr ""
 #: blocks/album-card/block.json
 msgctxt "block description"
 msgid "Albüm kapağı, bilgileri, bağlı şarkıların sıralı listesi, videoları ve kitapçığını gösterir."
+msgstr ""
+
+#: blocks/playlist-editor/block.json
+msgctxt "block description"
+msgid "Kayıtlı playlistin şarkılarını seçer ve sıralar."
 msgstr ""
 
 #: blocks/tour-card/block.json
@@ -1095,6 +1144,11 @@ msgstr ""
 #: blocks/album-card/block.json
 msgctxt "block title"
 msgid "Albüm Kartı (Album Card)"
+msgstr ""
+
+#: blocks/playlist-editor/block.json
+msgctxt "block title"
+msgid "Playlist Şarkıları (Playlist Songs)"
 msgstr ""
 
 #: blocks/tour-card/block.json
@@ -1123,6 +1177,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "p4JRXqkh2dc veya https://youtu.be/..."
+msgstr ""
+
+#: blocks/playlist-editor/index.js
+msgid "yayında değil"
 msgstr ""
 
 #: blocks/playlist/index.js
@@ -1289,8 +1347,16 @@ msgstr ""
 msgid "Şarkı adı veya sözlerinde ara…"
 msgstr ""
 
+#: blocks/playlist-editor/index.js
+msgid "Şarkı adı yazın…"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Şarkı adını en üstteki Başlık alanına, kare kapak görselini sağdaki \"Öne Çıkan Görsel\" alanına, #etiketleri sağdaki \"Müzik Etiketleri\" kutusuna girin."
+msgstr ""
+
+#: blocks/playlist-editor/index.js
+msgid "Şarkı ekle"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -1299,6 +1365,10 @@ msgstr ""
 
 #: includes/AdminMenu.php
 msgid "Şarkı sayfalarında alt kısımdaki \"Görüşlerinizi Bize İletin\" formunu varsayılan olarak göster"
+msgstr ""
+
+#: includes/Playlist.php
+msgid "Şarkı sayısı"
 msgstr ""
 
 #: includes/AdminMenu.php

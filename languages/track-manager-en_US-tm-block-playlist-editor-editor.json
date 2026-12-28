@@ -1,0 +1,38 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "en_US"
+   },
+   "Aşağı taşı": [
+    "Move down"
+   ],
+   "Henüz şarkı eklenmedi.": [
+    "No songs added yet."
+   ],
+   "Listeden çıkar": [
+    "Remove from the list"
+   ],
+   "MP3 yok": [
+    "no MP3"
+   ],
+   "Silinmiş şarkı": [
+    "Deleted song"
+   ],
+   "Yukarı taşı": [
+    "Move up"
+   ],
+   "yayında değil": [
+    "not published"
+   ],
+   "Şarkı adı yazın…": [
+    "Type a song title…"
+   ],
+   "Şarkı ekle": [
+    "Add a song"
+   ]
+  }
+ }
+}

@@ -28,6 +28,35 @@ final readonly class PostTypes {
 		$this->register_track_cpt();
 		$this->register_album_cpt();
 		$this->register_tour_cpt();
+		$this->register_playlist_cpt();
+	}
+
+	/** A hand-picked, ordered list of songs for the playlist block. It has no page of its own. */
+	private function register_playlist_cpt(): void {
+		register_post_type(
+			'tm_playlist',
+			[
+				'labels'        => [
+					'name'          => __( 'Playlistler', 'track-manager' ),
+					'singular_name' => __( 'Playlist', 'track-manager' ),
+					'add_new'       => __( 'Yeni Playlist Ekle', 'track-manager' ),
+					'add_new_item'  => __( 'Yeni Playlist Ekle', 'track-manager' ),
+					'edit_item'     => __( 'Playlisti Düzenle', 'track-manager' ),
+					'all_items'     => __( 'Playlistler', 'track-manager' ),
+				],
+				'public'        => false,
+				'show_ui'       => true,
+				'show_in_rest'  => true,
+				'show_in_menu'  => self::menu_parent(),
+				'supports'      => [ 'title', 'editor', 'custom-fields' ],
+				'template'      => [
+					[ 'track-manager/playlist-editor' ],
+				],
+				'template_lock' => 'all',
+				'capability_type' => [ 'tm_playlist', 'tm_playlists' ],
+				'map_meta_cap'    => true,
+			]
+		);
 	}
 
 	private function register_taxonomy(): void {
