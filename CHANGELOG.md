@@ -3,6 +3,14 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] - 2026-12-28
+
+### Changed
+- All cards and blocks use the theme's font.
+
+### Removed
+- The bundled Quicksand and Fredoka font files.
+
 ## [1.9.0] - 2026-12-28
 
 ### Added

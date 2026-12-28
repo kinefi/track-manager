@@ -1,5 +1,5 @@
 .tm-editor-shell {
-  font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: inherit;
   background: #FAF8F5;
   border: 1px solid #E5DEC9;
   border-radius: 16px;

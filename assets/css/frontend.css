@@ -10,7 +10,7 @@
   --sb-accent-soft: #FDF2EF;
   --sb-green: #2D6A4F;
   --sb-green-soft: #EDF6F2;
-  font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: inherit;
   background-color: var(--sb-bg);
   color: var(--sb-text);
   width: 100%;
@@ -26,9 +26,9 @@
 .sb-song-page *::before,
 .sb-song-page *::after {
   box-sizing: border-box;
-  font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: inherit;
 }
-.sb-serif { font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif; }
+.sb-serif { font-family: inherit; }
 
 .sb-song-page h1,
 .sb-song-page h2,
@@ -51,7 +51,7 @@
 }
 .sb-kite-mega-title {
   margin: 0;
-  font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: inherit !important;
   font-size: clamp(44px, 8vw, 92px);
   font-weight: 700;
   line-height: 1.08;
@@ -496,7 +496,7 @@
 /* Song catalogue */
 .tm-catalog {
   --tm-text: #2C2926; --tm-muted: #6E675F; --tm-line: #E5DEC9;
-  font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: inherit;
   color: var(--tm-text); line-height: 1.45; box-sizing: border-box; padding: 0 12px;
 }
 .tm-catalog *, .tm-catalog *::before, .tm-catalog *::after { box-sizing: border-box; }
@@ -547,7 +547,7 @@
   --tm-pl-accent: var(--sb-accent, #C84B31);
   max-width: 640px; margin: 20px auto; padding: 20px; box-sizing: border-box; border-radius: 16px;
   background: var(--tm-pl-bg); color: var(--tm-pl-text); border: 1px solid rgba(255,255,255,.08);
-  box-shadow: 0 18px 36px -14px rgba(0,0,0,.35); font-family: 'Quicksand', sans-serif; line-height: 1.45;
+  box-shadow: 0 18px 36px -14px rgba(0,0,0,.35); font-family: inherit; line-height: 1.45;
 }
 .tm-playlist.alignwide, .tm-playlist.alignfull { max-width: none; }
 .tm-playlist *, .tm-playlist *::before, .tm-playlist *::after { box-sizing: border-box; }

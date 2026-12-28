@@ -18,8 +18,7 @@ final readonly class Assets {
 	}
 
 	public function register_assets(): void {
-		wp_register_style( 'tm-fonts', TM_PLUGIN_URL . 'assets/css/fonts.css', [], TM_VERSION );
-		wp_register_style( 'tm-frontend', TM_PLUGIN_URL . 'assets/css/frontend.css', [ 'tm-fonts' ], TM_VERSION );
+		wp_register_style( 'tm-frontend', TM_PLUGIN_URL . 'assets/css/frontend.css', [], TM_VERSION );
 		wp_register_style( 'tm-editor', TM_PLUGIN_URL . 'assets/css/editor.css', [ 'tm-frontend' ], TM_VERSION );
 
 		wp_register_script( 'tm-frontend', TM_PLUGIN_URL . 'assets/js/frontend.js', [], TM_VERSION, true );
