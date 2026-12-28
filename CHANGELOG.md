@@ -3,6 +3,15 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] - 2026-12-28
+
+### Added
+- Playlist block: a player with search (titles and lyrics), sorting and automatic playing of the next song. It lists all songs with an MP3, or one album or topic tag.
+- Site-wide play counts for the "Most played" order. A salted hash of the visitor's address is kept for 10 minutes so reloading does not count twice.
+
+### Changed
+- Quicksand and Fredoka are now served by the plugin; pages no longer load fonts from Google.
+
 ## [1.8.0] - 2026-12-19
 
 ### Added

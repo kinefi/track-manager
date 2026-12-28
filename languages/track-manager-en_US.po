@@ -83,7 +83,7 @@ msgstr "Chords"
 msgid "Akoru değiştiği hecenin önüne köşeli parantezle yazın: [C]Uç uç uçur[G]tma. Akorları sözlerin üst satırında olan bir metni yapıştırıp aşağıdaki düğmeyle de çevirebilirsiniz."
 msgstr "Put each chord in square brackets before the syllable where it changes: [C]Uç uç uçur[G]tma. You can also paste a text with chords on the line above the words and convert it with the button below."
 
-#: includes/PostTypes.php blocks/track-card/index.js
+#: includes/PostTypes.php blocks/playlist/index.js blocks/track-card/index.js
 msgid "Albüm"
 msgstr "Album"
 
@@ -163,7 +163,7 @@ msgstr "Edit Album"
 msgid "Albümün hikayesi veya kısa tanıtım metni..."
 msgstr "The album's story or a short introduction..."
 
-#: blocks/catalog/render.php blocks/catalog/index.js
+#: blocks/catalog/render.php blocks/playlist/render.php blocks/catalog/index.js blocks/playlist/index.js
 msgid "Alfabetik"
 msgstr "Alphabetical"
 
@@ -175,7 +175,19 @@ msgstr "Open / Download Backing Track"
 msgid "Ana Buton Metni"
 msgstr "Main Button Text"
 
-#: blocks/catalog/render.php
+#: blocks/playlist/render.php
+msgid "Ansiklopedi Sayfası"
+msgstr "Encyclopedia Page"
+
+#: blocks/playlist/render.php
+msgid "Arama Sonuçları"
+msgstr "Search results"
+
+#: blocks/playlist/index.js
+msgid "Arama kutusu"
+msgstr "Search box"
+
+#: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Aramanıza uyan şarkı bulunamadı."
 msgstr "No song matches your search."
 
@@ -203,7 +215,7 @@ msgstr "Description"
 msgid "Açılış görünümü"
 msgstr "Initial view"
 
-#: blocks/catalog/index.js
+#: blocks/catalog/index.js blocks/playlist/index.js
 msgid "Açılış sıralaması"
 msgstr "Initial order"
 
@@ -222,6 +234,14 @@ msgstr "Tickets / Details"
 #: blocks/tour-card/index.js
 msgid "Bilet / Etkinlik Linki"
 msgstr "Ticket / Event Link"
+
+#: blocks/playlist/index.js
+msgid "Bir albüm"
+msgstr "One album"
+
+#: blocks/playlist/index.js
+msgid "Bir etiket"
+msgstr "One tag"
 
 #: blocks/track-card/index.js
 msgid "Boş bırakırsanız MP3 seçtiğinizde otomatik doldurulur."
@@ -242,6 +262,10 @@ msgstr "You are not allowed to do this."
 #: blocks/album-card/index.js
 msgid "Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir."
 msgstr "This list is automatic: select this album while editing a track and the track appears here."
+
+#: blocks/playlist/render.php
+msgid "Bu listede henüz çalınacak şarkı yok."
+msgstr "There are no songs to play in this list yet."
 
 #: blocks/track-card/index.js
 msgid "Bu çizer listeden ve tüm şarkılardan silinsin mi?"
@@ -283,6 +307,10 @@ msgstr "Choose File"
 msgid "Dosya URL"
 msgstr "File URL"
 
+#: blocks/playlist/render.php
+msgid "Duraklatıldı"
+msgstr "Paused"
+
 #: blocks/track-card/index.js
 msgid "Düz Şarkı Sözleri (Opsiyonel)"
 msgstr "Plain Lyrics (Optional)"
@@ -311,9 +339,17 @@ msgstr "Add"
 msgid "Eklenti Silinirken"
 msgstr "When the Plugin is Deleted"
 
-#: blocks/catalog/render.php blocks/catalog/index.js
+#: blocks/playlist/render.php blocks/playlist/index.js
+msgid "En çok dinlenenler"
+msgstr "Most played"
+
+#: blocks/catalog/render.php blocks/playlist/render.php blocks/catalog/index.js blocks/playlist/index.js
 msgid "Eskiden yeniye"
 msgstr "Oldest first"
+
+#: blocks/playlist/index.js
+msgid "Etiket"
+msgstr "Tag"
 
 #: includes/PostTypes.php
 msgid "Etiket Ara"
@@ -463,6 +499,10 @@ msgstr "Copied!"
 msgid "Kurulu sürüm %s güncel."
 msgstr "Installed version %s is up to date."
 
+#: blocks/playlist/index.js
+msgid "Küçük kapak görselleri"
+msgstr "Cover thumbnails"
+
 #: blocks/track-card/index.js
 msgid "Kısa Açıklama"
 msgstr "Short Description"
@@ -478,6 +518,10 @@ msgstr "List"
 #: blocks/track-card/index.js
 msgid "Liste kaydedilemedi."
 msgstr "The list could not be saved."
+
+#: blocks/playlist/index.js
+msgid "Listedeki şarkılar"
+msgstr "Songs in the list"
 
 #: includes/Permissions.php
 msgid "Listeler (etiket, çizer, başlık)"
@@ -643,7 +687,11 @@ msgstr "Narration Video (YouTube)"
 msgid "Seçenekleri düzenle"
 msgstr "Edit options"
 
-#: blocks/track-card/index.js
+#: blocks/playlist/render.php
+msgid "Seçili Parça"
+msgstr "Selected song"
+
+#: blocks/playlist/index.js blocks/track-card/index.js
 msgid "Seçin…"
 msgstr "Select…"
 
@@ -691,9 +739,17 @@ msgstr "View the classroom activities and worksheets here, or go to the Canva fi
 msgid "Sınıf koroları için sözsüz altyapı kaydı:"
 msgstr "Instrumental recording for class choirs:"
 
-#: blocks/catalog/render.php
+#: blocks/playlist/index.js
+msgid "Sıradaki şarkıya otomatik geç"
+msgstr "Play the next song automatically"
+
+#: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Sıralama"
 msgstr "Sort order"
+
+#: blocks/playlist/index.js
+msgid "Sıralama menüsü"
+msgstr "Sort menu"
 
 #: blocks/track-card/render.php
 msgid "Tam ekran"
@@ -863,6 +919,10 @@ msgstr "All Songs URL"
 msgid "Tüm şarkı, albüm, turne, görüş ve ayarları kalıcı olarak sil"
 msgstr "Permanently delete all songs, albums, tours, feedback and settings"
 
+#: blocks/playlist/index.js
+msgid "Tüm şarkılar"
+msgstr "All songs"
+
 #: blocks/catalog/render.php blocks/track-card/render.php
 msgid "Tümü"
 msgstr "All"
@@ -890,6 +950,10 @@ msgstr "Default Materials Section Title"
 #: includes/AdminMenu.php
 msgid "Varsayılan Hikaye Kitabı Açıklaması"
 msgstr "Default Story Book Description"
+
+#: blocks/playlist/render.php blocks/playlist/index.js
+msgid "Varsayılan sıra"
+msgstr "Default order"
 
 #: blocks/album-card/index.js blocks/tour-card/index.js blocks/track-card/index.js
 msgid "Varsayılana dön"
@@ -963,6 +1027,10 @@ msgstr "New illustrator name"
 msgid "Yeni Şarkı Ekle"
 msgstr "Add New Song"
 
+#: blocks/playlist/render.php blocks/playlist/index.js
+msgid "Yeniden eskiye"
+msgstr "Newest first"
+
 #: blocks/track-card/index.js
 msgid "Yer Aldığı Turneler (Tıklayarak seçin)"
 msgstr "Tours (click to select)"
@@ -1019,6 +1087,11 @@ msgctxt "block description"
 msgid "Şarkı kapağı, oynatıcı, söz/akor sekmeleri, videolar ve ek materyalleri gösterir."
 msgstr "Shows the song cover, player, lyrics/chord tabs, videos and extra materials."
 
+#: blocks/playlist/block.json
+msgctxt "block description"
+msgid "Şarkıları arama, sıralama ve otomatik geçiş özellikli bir oynatıcıda çalar."
+msgstr "Plays songs in a player with search, sorting and autoplay."
+
 #: blocks/album-card/block.json
 msgctxt "block title"
 msgid "Albüm Kartı (Album Card)"
@@ -1028,6 +1101,11 @@ msgstr "Album Card"
 msgctxt "block title"
 msgid "Turne Kartı (Tour Card)"
 msgstr "Tour Card"
+
+#: blocks/playlist/block.json
+msgctxt "block title"
+msgid "Çalma Listesi (Playlist)"
+msgstr "Playlist"
 
 #: blocks/track-card/block.json
 msgctxt "block title"
@@ -1039,9 +1117,17 @@ msgctxt "block title"
 msgid "Şarkı Kataloğu (Catalog)"
 msgstr "Song Catalogue"
 
+#: blocks/playlist/render.php
+msgid "dinlenme"
+msgstr "plays"
+
 #: blocks/track-card/index.js
 msgid "p4JRXqkh2dc veya https://youtu.be/..."
 msgstr "p4JRXqkh2dc or https://youtu.be/..."
+
+#: blocks/playlist/index.js
+msgid "Çalma Listesi Ayarları"
+msgstr "Playlist Settings"
 
 #: blocks/track-card/index.js
 msgid "Çekmece Başlığı"
@@ -1175,6 +1261,10 @@ msgstr "Track Card preview: choose a Song ID in the right panel or fill in the s
 msgid "Şarkı Kataloğu bloğunu koyduğunuz sayfanın adresini girerseniz şarkılardaki etiketler de o sayfaya filtreli gider."
 msgstr "If you enter the address of the page with the Song Catalogue block, hashtags on songs open that page filtered."
 
+#: blocks/playlist/render.php
+msgid "Şarkı Listesi"
+msgstr "Song list"
+
 #: blocks/track-card/index.js
 msgid "Şarkı Notasını Aç"
 msgstr "Open Sheet Music"
@@ -1195,7 +1285,7 @@ msgstr "Lyrics"
 msgid "Şarkı Süresi (Albüm listesi için)"
 msgstr "Song Duration (for the album list)"
 
-#: blocks/catalog/render.php
+#: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Şarkı adı veya sözlerinde ara…"
 msgstr "Search titles and lyrics…"
 
@@ -1230,6 +1320,10 @@ msgstr "Edit Song"
 #: blocks/tour-card/index.js
 msgid "Şehir"
 msgstr "City"
+
+#: blocks/playlist/render.php
+msgid "● Şimdi Çalıyor"
+msgstr "● Now playing"
 
 #: blocks/track-card/index.js
 msgid "✏️ Alanları Düzenle"

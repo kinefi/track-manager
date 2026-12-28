@@ -53,7 +53,7 @@ function get_posts( $args = array() ) {
 		return array_keys( $posts );
 	}
 	$posts = array_filter( $posts, static fn( $p ) => ( $args['post_status'] ?? 'publish' ) === ( $p['post_status'] ?? '' ) && empty( $p['post_password'] ) );
-	return array_map( static fn( $id ) => (object) array( 'ID' => $id ), array_keys( $posts ) );
+	return array_map( static fn( $id ) => (object) array( 'ID' => $id, 'menu_order' => $posts[ $id ]['menu_order'] ?? 0 ), array_keys( $posts ) );
 }
 function get_post_type( $id ) { return $GLOBALS['wp']['posts'][ $id ]['post_type'] ?? false; }
 function get_post_status( $id ) { return $GLOBALS['wp']['posts'][ $id ]['post_status'] ?? false; }
@@ -86,6 +86,8 @@ function get_bloginfo() { return 'Subadap'; }
 function wp_specialchars_decode( $s ) { return $s; }
 function wp_enqueue_style() {}
 function wp_enqueue_script() {}
+function post_password_required( $id ) { return ! empty( $GLOBALS['wp']['posts'][ $id ]['post_password'] ); }
+function rest_url( $p = '' ) { return 'https://example.org/wp-json/' . $p; }
 function get_the_post_thumbnail_url() { return false; }
 function get_the_terms( $id, $taxonomy ) { return $GLOBALS['wp']['post_terms'][ $taxonomy ] ?? false; }
 function get_post_type_archive_link( $t ) { return "https://example.org/$t/"; }

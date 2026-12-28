@@ -34,6 +34,9 @@
     return;
   }
 
+  // Shared with the playlist block.
+  window.tmSearch = { fold, matches };
+
   const VIEW_KEY = 'tmCatalogView';
 
   function init(root) {

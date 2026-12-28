@@ -1,0 +1,65 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "en_US"
+   },
+   "Albüm": [
+    "Album"
+   ],
+   "Alfabetik": [
+    "Alphabetical"
+   ],
+   "Arama kutusu": [
+    "Search box"
+   ],
+   "Açılış sıralaması": [
+    "Initial order"
+   ],
+   "Bir albüm": [
+    "One album"
+   ],
+   "Bir etiket": [
+    "One tag"
+   ],
+   "En çok dinlenenler": [
+    "Most played"
+   ],
+   "Eskiden yeniye": [
+    "Oldest first"
+   ],
+   "Etiket": [
+    "Tag"
+   ],
+   "Küçük kapak görselleri": [
+    "Cover thumbnails"
+   ],
+   "Listedeki şarkılar": [
+    "Songs in the list"
+   ],
+   "Seçin…": [
+    "Select…"
+   ],
+   "Sıradaki şarkıya otomatik geç": [
+    "Play the next song automatically"
+   ],
+   "Sıralama menüsü": [
+    "Sort menu"
+   ],
+   "Tüm şarkılar": [
+    "All songs"
+   ],
+   "Varsayılan sıra": [
+    "Default order"
+   ],
+   "Yeniden eskiye": [
+    "Newest first"
+   ],
+   "Çalma Listesi Ayarları": [
+    "Playlist Settings"
+   ]
+  }
+ }
+}

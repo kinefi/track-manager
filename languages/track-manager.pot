@@ -83,7 +83,7 @@ msgstr ""
 msgid "Akoru değiştiği hecenin önüne köşeli parantezle yazın: [C]Uç uç uçur[G]tma. Akorları sözlerin üst satırında olan bir metni yapıştırıp aşağıdaki düğmeyle de çevirebilirsiniz."
 msgstr ""
 
-#: includes/PostTypes.php blocks/track-card/index.js
+#: includes/PostTypes.php blocks/playlist/index.js blocks/track-card/index.js
 msgid "Albüm"
 msgstr ""
 
@@ -163,7 +163,7 @@ msgstr ""
 msgid "Albümün hikayesi veya kısa tanıtım metni..."
 msgstr ""
 
-#: blocks/catalog/render.php blocks/catalog/index.js
+#: blocks/catalog/render.php blocks/playlist/render.php blocks/catalog/index.js blocks/playlist/index.js
 msgid "Alfabetik"
 msgstr ""
 
@@ -175,7 +175,19 @@ msgstr ""
 msgid "Ana Buton Metni"
 msgstr ""
 
-#: blocks/catalog/render.php
+#: blocks/playlist/render.php
+msgid "Ansiklopedi Sayfası"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Arama Sonuçları"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Arama kutusu"
+msgstr ""
+
+#: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Aramanıza uyan şarkı bulunamadı."
 msgstr ""
 
@@ -203,7 +215,7 @@ msgstr ""
 msgid "Açılış görünümü"
 msgstr ""
 
-#: blocks/catalog/index.js
+#: blocks/catalog/index.js blocks/playlist/index.js
 msgid "Açılış sıralaması"
 msgstr ""
 
@@ -221,6 +233,14 @@ msgstr ""
 
 #: blocks/tour-card/index.js
 msgid "Bilet / Etkinlik Linki"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Bir albüm"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Bir etiket"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -241,6 +261,10 @@ msgstr ""
 
 #: blocks/album-card/index.js
 msgid "Bu liste otomatiktir: Şarkılar sekmesinden bir şarkıyı düzenlerken bu albümü seçtiğinizde şarkı burada otomatik listelenir."
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Bu listede henüz çalınacak şarkı yok."
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -283,6 +307,10 @@ msgstr ""
 msgid "Dosya URL"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Duraklatıldı"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Düz Şarkı Sözleri (Opsiyonel)"
 msgstr ""
@@ -311,8 +339,16 @@ msgstr ""
 msgid "Eklenti Silinirken"
 msgstr ""
 
-#: blocks/catalog/render.php blocks/catalog/index.js
+#: blocks/playlist/render.php blocks/playlist/index.js
+msgid "En çok dinlenenler"
+msgstr ""
+
+#: blocks/catalog/render.php blocks/playlist/render.php blocks/catalog/index.js blocks/playlist/index.js
 msgid "Eskiden yeniye"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Etiket"
 msgstr ""
 
 #: includes/PostTypes.php
@@ -463,6 +499,10 @@ msgstr ""
 msgid "Kurulu sürüm %s güncel."
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Küçük kapak görselleri"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Kısa Açıklama"
 msgstr ""
@@ -477,6 +517,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Liste kaydedilemedi."
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Listedeki şarkılar"
 msgstr ""
 
 #: includes/Permissions.php
@@ -643,7 +687,11 @@ msgstr ""
 msgid "Seçenekleri düzenle"
 msgstr ""
 
-#: blocks/track-card/index.js
+#: blocks/playlist/render.php
+msgid "Seçili Parça"
+msgstr ""
+
+#: blocks/playlist/index.js blocks/track-card/index.js
 msgid "Seçin…"
 msgstr ""
 
@@ -691,8 +739,16 @@ msgstr ""
 msgid "Sınıf koroları için sözsüz altyapı kaydı:"
 msgstr ""
 
-#: blocks/catalog/render.php
+#: blocks/playlist/index.js
+msgid "Sıradaki şarkıya otomatik geç"
+msgstr ""
+
+#: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Sıralama"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Sıralama menüsü"
 msgstr ""
 
 #: blocks/track-card/render.php
@@ -863,6 +919,10 @@ msgstr ""
 msgid "Tüm şarkı, albüm, turne, görüş ve ayarları kalıcı olarak sil"
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Tüm şarkılar"
+msgstr ""
+
 #: blocks/catalog/render.php blocks/track-card/render.php
 msgid "Tümü"
 msgstr ""
@@ -889,6 +949,10 @@ msgstr ""
 
 #: includes/AdminMenu.php
 msgid "Varsayılan Hikaye Kitabı Açıklaması"
+msgstr ""
+
+#: blocks/playlist/render.php blocks/playlist/index.js
+msgid "Varsayılan sıra"
 msgstr ""
 
 #: blocks/album-card/index.js blocks/tour-card/index.js blocks/track-card/index.js
@@ -963,6 +1027,10 @@ msgstr ""
 msgid "Yeni Şarkı Ekle"
 msgstr ""
 
+#: blocks/playlist/render.php blocks/playlist/index.js
+msgid "Yeniden eskiye"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Yer Aldığı Turneler (Tıklayarak seçin)"
 msgstr ""
@@ -1019,6 +1087,11 @@ msgctxt "block description"
 msgid "Şarkı kapağı, oynatıcı, söz/akor sekmeleri, videolar ve ek materyalleri gösterir."
 msgstr ""
 
+#: blocks/playlist/block.json
+msgctxt "block description"
+msgid "Şarkıları arama, sıralama ve otomatik geçiş özellikli bir oynatıcıda çalar."
+msgstr ""
+
 #: blocks/album-card/block.json
 msgctxt "block title"
 msgid "Albüm Kartı (Album Card)"
@@ -1027,6 +1100,11 @@ msgstr ""
 #: blocks/tour-card/block.json
 msgctxt "block title"
 msgid "Turne Kartı (Tour Card)"
+msgstr ""
+
+#: blocks/playlist/block.json
+msgctxt "block title"
+msgid "Çalma Listesi (Playlist)"
 msgstr ""
 
 #: blocks/track-card/block.json
@@ -1039,8 +1117,16 @@ msgctxt "block title"
 msgid "Şarkı Kataloğu (Catalog)"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "dinlenme"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "p4JRXqkh2dc veya https://youtu.be/..."
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Çalma Listesi Ayarları"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -1175,6 +1261,10 @@ msgstr ""
 msgid "Şarkı Kataloğu bloğunu koyduğunuz sayfanın adresini girerseniz şarkılardaki etiketler de o sayfaya filtreli gider."
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Şarkı Listesi"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Şarkı Notasını Aç"
 msgstr ""
@@ -1195,7 +1285,7 @@ msgstr ""
 msgid "Şarkı Süresi (Albüm listesi için)"
 msgstr ""
 
-#: blocks/catalog/render.php
+#: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Şarkı adı veya sözlerinde ara…"
 msgstr ""
 
@@ -1229,6 +1319,10 @@ msgstr ""
 
 #: blocks/tour-card/index.js
 msgid "Şehir"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "● Şimdi Çalıyor"
 msgstr ""
 
 #: blocks/track-card/index.js

@@ -16,5 +16,6 @@ echo "== JS tests =="
 node tests/frontend.test.js
 node tests/chords.test.js
 node tests/catalog.test.js
+node tests/playlist.test.js
 
 echo "All tests passed."

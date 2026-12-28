@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "track-manager/playlist",
+  "title": "Çalma Listesi (Playlist)",
+  "category": "track-manager",
+  "icon": "playlist-audio",
+  "description": "Şarkıları arama, sıralama ve otomatik geçiş özellikli bir oynatıcıda çalar.",
+  "attributes": {
+    "source": { "type": "string", "default": "all" },
+    "albumId": { "type": "number", "default": 0 },
+    "tag": { "type": "string", "default": "" },
+    "sort": { "type": "string", "default": "default" },
+    "showSearch": { "type": "boolean", "default": true },
+    "showSort": { "type": "boolean", "default": true },
+    "showThumbs": { "type": "boolean", "default": true },
+    "autoplayNext": { "type": "boolean", "default": true }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "textdomain": "track-manager",
+  "style": "tm-frontend",
+  "editorStyle": "tm-editor",
+  "viewScript": "tm-playlist",
+  "render": "file:./render.php"
+}

@@ -96,6 +96,9 @@ final readonly class Catalog {
 				'tags'      => is_array( $tags ) ? $tags : [],
 				'lyrics'    => $lyrics,
 				'materials' => self::available( $id ),
+				'audio'     => trim( (string) get_post_meta( $id, '_tm_audio_url', true ) ),
+				'order'     => (int) ( $post->menu_order ?? 0 ),
+				'albums'    => array_values( array_filter( array_map( 'absint', (array) get_post_meta( $id, '_tm_album_ids', true ) ) ) ),
 			];
 		}
 
