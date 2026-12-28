@@ -602,3 +602,19 @@
 .is-active .tm-pl-name { font-weight: 700; }
 .tm-pl-plays { flex: none; font-size: 12px; color: var(--tm-pl-muted); }
 .tm-playlist .tm-pl-empty { margin: 0; padding: 16px; text-align: center; font-size: 14px; color: var(--tm-pl-muted); border: 1px dashed rgba(148,163,184,.25); border-radius: 10px; }
+
+/* Playlist: the visitor's own list */
+.tm-playlist .tm-pl-list li { display: flex; align-items: center; gap: 6px; }
+.tm-playlist .tm-pl-list li .tm-pl-item { flex: 1; min-width: 0; }
+.tm-pl-tools { display: flex; gap: 4px; flex: none; }
+.tm-pl-tabs, .tm-pl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+.tm-playlist .tm-pl-tabs button, .tm-playlist .tm-pl-actions button, .tm-playlist .tm-pl-share-menu a, .tm-playlist .tm-pl-tools button {
+  font: inherit; font-size: 13px; font-weight: 600; text-transform: none; text-decoration: none; margin: 0; padding: 6px 12px;
+  color: var(--tm-pl-text); background: var(--tm-pl-panel); border: 1px solid rgba(148,163,184,.25); border-radius: 999px; box-shadow: none; cursor: pointer;
+}
+.tm-playlist .tm-pl-tools button { width: 32px; height: 32px; padding: 0; font-size: 16px; }
+.tm-playlist .tm-pl-tools button:disabled { opacity: .35; cursor: default; }
+.tm-playlist .tm-pl-tabs button[aria-pressed="true"], .tm-playlist .tm-pl-tools button[aria-pressed="true"], .tm-playlist .tm-pl-share { background: var(--tm-pl-accent); border-color: var(--tm-pl-accent); color: #fff; }
+.tm-pl-share-menu { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; padding: 10px; border-radius: 12px; border: 1px solid rgba(148,163,184,.25); }
+.tm-pl-note { font-size: 12px; color: var(--tm-pl-muted); }
+.tm-playlist .tm-pl-hint { width: 100%; margin: 0; font-size: 12px; color: var(--tm-pl-muted); }

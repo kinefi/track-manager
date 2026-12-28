@@ -219,16 +219,28 @@ msgstr ""
 msgid "Açılış sıralaması"
 msgstr ""
 
-#: blocks/playlist-editor/index.js
+#: blocks/playlist/render.php blocks/playlist-editor/index.js
 msgid "Aşağı taşı"
 msgstr ""
 
-#: includes/Assets.php
+#: includes/Assets.php blocks/playlist/render.php
 msgid "Bağlantı kopyalandı!"
 msgstr ""
 
-#: includes/Assets.php
+#: includes/Assets.php blocks/playlist/render.php
 msgid "Bağlantı kopyalandı, Signal'de yapıştırabilirsiniz."
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Bağlantıdaki liste"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Bağlantıyı kopyala"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Bağlantıyı kopyalayın:"
 msgstr ""
 
 #: blocks/tour-card/render.php
@@ -253,6 +265,10 @@ msgstr ""
 
 #: blocks/album-card/render.php
 msgid "Bu albüme henüz şarkı bağlanmamış. Şarkı düzenleme sayfasından bu albümü seçtiğinizde şarkılar burada otomatik sıralanır."
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Bu bağlantıdaki şarkılar bu listede yok."
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -303,6 +319,10 @@ msgstr ""
 msgid "Canva Gömme (indirme bağlantılı)"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Diğer…"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Dosya Seç"
 msgstr ""
@@ -325,6 +345,10 @@ msgstr ""
 
 #: includes/TemplateHelper.php
 msgid "Düşünceleriniz..."
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "E-posta"
 msgstr ""
 
 #: includes/TemplateHelper.php
@@ -479,6 +503,10 @@ msgstr ""
 msgid "Katalog Ayarları"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Kayıtlı listeniz bu listeyle değiştirilsin mi?"
+msgstr ""
+
 #: blocks/playlist/index.js
 msgid "Kayıtlı playlist"
 msgstr ""
@@ -527,6 +555,10 @@ msgstr ""
 msgid "Liste"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Liste kaydedildi."
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Liste kaydedilemedi."
 msgstr ""
@@ -539,8 +571,36 @@ msgstr ""
 msgid "Listeden çıkar"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Listeler"
+msgstr ""
+
 #: includes/Permissions.php
 msgid "Listeler (etiket, çizer, başlık)"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Listem"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Listemde"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Listeme kaydet"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Listeniz boş. Şarkıların yanındaki + ile ekleyin."
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Listenizdeki tüm şarkılar çıkarılsın mı?"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Listeyi temizle"
 msgstr ""
 
 #: includes/FeedbackHandler.php
@@ -635,7 +695,7 @@ msgstr ""
 msgid "PDF indir"
 msgstr ""
 
-#: blocks/track-card/render.php
+#: blocks/playlist/render.php blocks/track-card/render.php
 msgid "Paylaş"
 msgstr ""
 
@@ -955,7 +1015,7 @@ msgstr ""
 msgid "Tüm şarkı, albüm, turne, görüş ve ayarları kalıcı olarak sil"
 msgstr ""
 
-#: blocks/playlist/index.js
+#: blocks/playlist/render.php blocks/playlist/index.js
 msgid "Tüm şarkılar"
 msgstr ""
 
@@ -1075,6 +1135,10 @@ msgstr ""
 msgid "Yer Aldığı Turneler (Tıklayarak seçin)"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Yer imine eklediğiniz bağlantı listenin şimdiki halini saklar."
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "YouTube ID veya link"
 msgstr ""
@@ -1095,12 +1159,16 @@ msgstr ""
 msgid "YouTube Videosu"
 msgstr ""
 
-#: blocks/playlist-editor/index.js
+#: blocks/playlist/render.php blocks/playlist-editor/index.js
 msgid "Yukarı taşı"
 msgstr ""
 
 #: includes/Permissions.php
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Ziyaretçiler kendi listesini oluşturabilsin"
 msgstr ""
 
 #: includes/FeedbackHandler.php
@@ -1361,6 +1429,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Şarkı için ritmik eşlik videosu:"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Şarkı listem"
 msgstr ""
 
 #: includes/AdminMenu.php

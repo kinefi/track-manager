@@ -3,6 +3,11 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] - 2026-12-29
+
+### Added
+- Playlist block option "Visitors can make their own list": pick and order songs, then copy, bookmark or share the link (WhatsApp, Telegram, X, Facebook, Bluesky, e-mail, Signal, copy, or the device's share menu). The list is kept in the visitor's browser; nothing is stored on the site.
+
 ## [1.11.0] - 2026-12-28
 
 ### Added

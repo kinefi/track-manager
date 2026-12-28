@@ -15,7 +15,8 @@
     "showSearch": { "type": "boolean", "default": true },
     "showSort": { "type": "boolean", "default": true },
     "showThumbs": { "type": "boolean", "default": true },
-    "autoplayNext": { "type": "boolean", "default": true }
+    "autoplayNext": { "type": "boolean", "default": true },
+    "visitorLists": { "type": "boolean", "default": false }
   },
   "supports": {
     "align": ["wide", "full"],

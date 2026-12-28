@@ -77,7 +77,8 @@
 						toggle( 'showSearch', __( 'Arama kutusu', 'track-manager' ) ),
 						toggle( 'showSort', __( 'Sıralama menüsü', 'track-manager' ) ),
 						toggle( 'showThumbs', __( 'Küçük kapak görselleri', 'track-manager' ) ),
-						toggle( 'autoplayNext', __( 'Sıradaki şarkıya otomatik geç', 'track-manager' ) )
+						toggle( 'autoplayNext', __( 'Sıradaki şarkıya otomatik geç', 'track-manager' ) ),
+						toggle( 'visitorLists', __( 'Ziyaretçiler kendi listesini oluşturabilsin', 'track-manager' ) )
 					)
 				),
 				el(

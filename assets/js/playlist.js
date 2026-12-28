@@ -17,8 +17,41 @@
     return diff || Number(a.position) - Number(b.position);
   }
 
+  const PARAM = 'tm_liste';
+  const STORE = 'tmPlaylist';
+
+  // "12-5-9" to IDs: unknown songs and repeats are dropped.
+  function parseIds(text, known) {
+    return [...new Set(String(text || '').split('-'))].filter((id) => known.includes(id));
+  }
+
+  function move(ids, id, step) {
+    const next = ids.slice();
+    const from = next.indexOf(id);
+    const to = from + step;
+    if (from < 0 || to < 0 || to >= next.length) {
+      return next;
+    }
+    next.splice(to, 0, next.splice(from, 1)[0]);
+    return next;
+  }
+
+  function shareLinks(url, text) {
+    const u = encodeURIComponent(url);
+    const t = encodeURIComponent(text);
+    const both = encodeURIComponent(`${text} ${url}`);
+    return {
+      whatsapp: `https://wa.me/?text=${both}`,
+      telegram: `https://t.me/share/url?url=${u}&text=${t}`,
+      x: `https://twitter.com/intent/tweet?url=${u}&text=${t}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+      bluesky: `https://bsky.app/intent/compose?text=${both}`,
+      email: `mailto:?subject=${t}&body=${u}`,
+    };
+  }
+
   if (typeof module !== 'undefined') {
-    module.exports = { compare };
+    module.exports = { compare, parseIds, move, shareLinks };
     return;
   }
 
@@ -27,69 +60,189 @@
     if (!list) {
       return;
     }
-    const audio = root.querySelector('audio');
-    const cover = root.querySelector('.tm-pl-cover img');
-    const year = root.querySelector('.tm-pl-year');
-    const title = root.querySelector('.tm-pl-title');
-    const page = root.querySelector('.tm-pl-page');
-    const status = root.querySelector('.tm-pl-status');
-    const search = root.querySelector('.tm-pl-search');
-    const sort = root.querySelector('.tm-pl-sort');
-    const count = root.querySelector('.tm-pl-count');
-    const empty = root.querySelector('.tm-pl-empty');
+    const find = (selector) => root.querySelector(selector);
+    const audio = find('audio');
+    const cover = find('.tm-pl-cover img');
+    const year = find('.tm-pl-year');
+    const title = find('.tm-pl-title');
+    const page = find('.tm-pl-page');
+    const status = find('.tm-pl-status');
+    const search = find('.tm-pl-search');
+    const sort = find('.tm-pl-sort');
+    const count = find('.tm-pl-count');
+    const empty = find('.tm-pl-empty');
+    const lists = root.dataset.lists === '1';
     const songs = Array.from(list.querySelectorAll('.tm-pl-item')).map((button) => ({
       button,
+      row: button.parentNode,
       ...button.dataset,
       text: window.tmSearch.fold(button.dataset.search),
     }));
+    const byId = new Map(songs.map((song) => [song.id, song]));
+    const known = songs.map((song) => song.id);
     let order = list.dataset.sort;
     let current = songs[0];
     let counted = false;
+    let view = 'all'; // "all", "mine" (kept in this browser) or "link" (from the address).
+    let mine = [];
+    let linked = [];
+
+    // The songs of the open view, in playing order.
+    function queue() {
+      if (view === 'all') {
+        return songs.slice().sort((a, b) => compare(a, b, order));
+      }
+      return (view === 'mine' ? mine : linked).map((id) => byId.get(id));
+    }
 
     // Numbers follow the visible rows; the playing song shows a triangle.
-    function number() {
+    function number(rows) {
       let n = 0;
-      songs.forEach((song) => {
-        const shown = !song.button.parentNode.hidden;
-        n += shown ? 1 : 0;
+      rows.forEach((song) => {
+        n += song.row.hidden ? 0 : 1;
         song.button.querySelector('.tm-pl-num').textContent = song === current && !audio.paused ? '▶' : n;
       });
       return n;
     }
 
-    function filter() {
+    function render() {
+      const rows = queue();
       const query = search ? search.value.trim() : '';
       songs.forEach((song) => {
-        song.button.parentNode.hidden = !window.tmSearch.matches(song.text, query);
+        song.row.hidden = true;
+        song.button.querySelector('.tm-pl-plays').hidden = view !== 'all' || order !== 'popular';
       });
-      const found = number();
+      rows.forEach((song, index) => {
+        list.appendChild(song.row);
+        song.row.hidden = !window.tmSearch.matches(song.text, query);
+        if (lists) {
+          const added = mine.includes(song.id);
+          const toggle = song.row.querySelector('[data-tool="toggle"]');
+          toggle.textContent = added ? '✓' : '+';
+          toggle.setAttribute('aria-pressed', String(added));
+          const up = song.row.querySelector('[data-tool="up"]');
+          const down = song.row.querySelector('[data-tool="down"]');
+          up.hidden = down.hidden = view !== 'mine' || query !== '';
+          up.disabled = index === 0;
+          down.disabled = index === rows.length - 1;
+        }
+      });
+      const found = number(rows);
       empty.hidden = found > 0;
+      if (view === 'mine' && !mine.length) {
+        empty.textContent = root.dataset.mineEmpty;
+      } else if (view === 'link' && !linked.length) {
+        empty.textContent = root.dataset.gone;
+      } else {
+        empty.textContent = root.dataset.noMatch;
+      }
       count.textContent = query
-        ? `${count.dataset.found} (${found}/${songs.length})`
-        : `${count.dataset.all} (${songs.length})`;
+        ? `${count.dataset.found} (${found}/${rows.length})`
+        : `${count.dataset.all} (${rows.length})`;
+      if (lists) {
+        renderLists(rows);
+      }
     }
 
-    function arrange() {
-      songs.sort((a, b) => compare(a, b, order)).forEach((song) => {
-        list.appendChild(song.button.parentNode);
-        song.button.querySelector('.tm-pl-plays').hidden = order !== 'popular';
+    function listUrl() {
+      const url = new URL(window.location.href);
+      const ids = view === 'mine' ? mine : linked;
+      if (view !== 'all' && ids.length) {
+        url.searchParams.set(PARAM, ids.join('-'));
+      } else {
+        url.searchParams.delete(PARAM);
+      }
+      url.hash = '';
+      return url.toString();
+    }
+
+    function renderLists(rows) {
+      find('.tm-pl-mine').textContent = mine.length;
+      root.querySelectorAll('.tm-pl-tabs button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.view === view));
       });
-      number();
+      if (sort) {
+        sort.hidden = view !== 'all';
+      }
+      find('.tm-pl-actions').hidden = view === 'all';
+      find('.tm-pl-save').hidden = view !== 'link' || !rows.length;
+      find('.tm-pl-clear').hidden = view !== 'mine' || !rows.length;
+      find('.tm-pl-share').hidden = !rows.length;
+      if (!rows.length) {
+        closeShare();
+      }
+      const links = shareLinks(listUrl(), root.dataset.shareText);
+      root.querySelectorAll('.tm-pl-share-menu a').forEach((link) => {
+        link.href = links[link.dataset.network];
+      });
     }
 
-    function play(song) {
+    // The address follows the open list, so that a bookmark keeps it.
+    function syncAddress() {
+      window.history.replaceState(window.history.state, '', listUrl());
+    }
+
+    function closeShare() {
+      find('.tm-pl-share-menu').hidden = true;
+      find('.tm-pl-share').setAttribute('aria-expanded', 'false');
+    }
+
+    function note(text) {
+      find('.tm-pl-note').textContent = text;
+    }
+
+    // Saved IDs of songs that are not in this block are kept for other playlist pages.
+    let elsewhere = [];
+    function load() {
+      let saved = [];
+      try {
+        saved = JSON.parse(window.localStorage.getItem(STORE) || '[]');
+      } catch (e) { /* Start empty. */ }
+      saved = Array.isArray(saved) ? saved.map(String) : [];
+      mine = saved.filter((id) => known.includes(id));
+      elsewhere = saved.filter((id) => !known.includes(id));
+    }
+
+    function save(ids) {
+      mine = ids;
+      try {
+        window.localStorage.setItem(STORE, JSON.stringify([...mine, ...elsewhere]));
+      } catch (e) { /* Private mode: the list lasts as long as the page. */ }
+    }
+
+    function show(song) {
       current = song;
       counted = false;
       songs.forEach((s) => s.button.classList.toggle('is-active', s === song));
       cover.hidden = !song.cover;
       cover.src = song.cover;
       year.hidden = !Number(song.year);
-      year.textContent = song.year;
+      year.textContent = Number(song.year) ? song.year : '';
       title.textContent = song.title;
       page.href = song.url;
       audio.src = song.audio;
-      audio.play().catch(() => number());
-      number();
+    }
+
+    function play(song) {
+      show(song);
+      audio.play().catch(() => number(queue()));
+      number(queue());
+    }
+
+    function open(next) {
+      view = next;
+      if (search) {
+        search.value = '';
+      }
+      note('');
+      closeShare();
+      const rows = queue();
+      // Do not interrupt a playing song.
+      if (audio.paused && rows.length && !rows.includes(current)) {
+        show(rows[0]);
+      }
+      render();
+      syncAddress();
     }
 
     function addPlay(song) {
@@ -106,27 +259,104 @@
       }).catch(() => { /* Counting is optional; playing goes on. */ });
     }
 
+    function copy(url, message) {
+      // Without HTTPS there is no clipboard access: show the link to copy by hand.
+      const byHand = () => window.prompt(root.dataset.copy, url);
+      if (!navigator.clipboard) {
+        byHand();
+        return;
+      }
+      navigator.clipboard.writeText(url).then(() => note(message), byHand);
+    }
+
+    function setUpLists() {
+      load();
+      root.querySelectorAll('.tm-pl-tabs button').forEach((button) => {
+        button.addEventListener('click', () => open(button.dataset.view));
+      });
+      list.addEventListener('click', (event) => {
+        const tool = event.target.closest('[data-tool]');
+        if (!tool) {
+          return;
+        }
+        const id = tool.closest('li').querySelector('.tm-pl-item').dataset.id;
+        if (tool.dataset.tool === 'toggle') {
+          save(mine.includes(id) ? mine.filter((other) => other !== id) : [...mine, id]);
+        } else {
+          save(move(mine, id, tool.dataset.tool === 'up' ? -1 : 1));
+        }
+        note('');
+        render();
+        syncAddress();
+      });
+      find('.tm-pl-clear').addEventListener('click', () => {
+        if (window.confirm(root.dataset.clear)) {
+          save([]);
+          render();
+          syncAddress();
+        }
+      });
+      find('.tm-pl-save').addEventListener('click', () => {
+        if (mine.length && mine.join('-') !== linked.join('-') && !window.confirm(root.dataset.replace)) {
+          return;
+        }
+        save(linked.slice());
+        open('mine');
+        note(root.dataset.saved);
+      });
+      const menu = find('.tm-pl-share-menu');
+      const share = find('.tm-pl-share');
+      share.addEventListener('click', () => {
+        menu.hidden = !menu.hidden;
+        share.setAttribute('aria-expanded', String(!menu.hidden));
+      });
+      find('[data-network="copy"]').addEventListener('click', () => copy(listUrl(), root.dataset.copied));
+      find('[data-network="signal"]').addEventListener('click', () => copy(listUrl(), root.dataset.signal));
+      const other = find('[data-network="other"]');
+      other.hidden = !navigator.share;
+      other.addEventListener('click', () => {
+        navigator.share({ title: root.dataset.shareText, url: listUrl() }).catch(() => { /* Closed by the visitor. */ });
+      });
+
+      const param = new URLSearchParams(window.location.search).get(PARAM);
+      if (param !== null) {
+        linked = parseIds(param, known);
+        if (linked.length && linked.join('-') === mine.join('-')) {
+          view = 'mine';
+        } else {
+          view = 'link';
+          find('.tm-pl-tabs [data-view="link"]').hidden = false;
+        }
+        const rows = queue();
+        if (rows.length) {
+          show(rows[0]);
+        }
+      }
+    }
+
     songs.forEach((song) => song.button.addEventListener('click', () => {
       if (search && search.value) {
         search.value = '';
-        filter();
+        render();
       }
       play(song);
     }));
     if (search) {
-      search.addEventListener('input', filter);
+      search.addEventListener('input', render);
     }
     if (sort) {
       sort.addEventListener('change', () => {
         order = sort.value;
-        arrange();
+        render();
       });
+      // A browser may restore the previous selection when going back.
+      order = sort.value;
     }
     audio.addEventListener('play', () => {
       // Only one playlist or song player sounds at a time.
       document.querySelectorAll('audio').forEach((other) => other !== audio && other.pause());
       status.textContent = root.dataset.playing;
-      number();
+      number(queue());
       if (!counted) {
         counted = true;
         addPlay(current);
@@ -134,20 +364,21 @@
     });
     audio.addEventListener('pause', () => {
       status.textContent = root.dataset.paused;
-      number();
+      number(queue());
     });
     audio.addEventListener('ended', () => {
       counted = false;
-      if (root.dataset.autoplay === '1' && songs.length > 1) {
-        play(songs[(songs.indexOf(current) + 1) % songs.length]);
+      const rows = queue();
+      // A song outside the open list is followed by the first one of the list.
+      const next = rows[(rows.indexOf(current) + 1) % rows.length];
+      if (root.dataset.autoplay === '1' && next && next !== current) {
+        play(next);
       }
     });
-    // A browser may restore the previous selection when going back.
-    if (sort && sort.value !== order) {
-      order = sort.value;
-      arrange();
+    if (lists) {
+      setUpLists();
     }
-    filter();
+    render();
   }
 
   document.querySelectorAll('.tm-playlist').forEach(init);

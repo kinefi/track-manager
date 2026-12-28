@@ -16,6 +16,7 @@ $sort   = in_array( $attributes['sort'] ?? '', Playlist::SORTS, true ) ? $attrib
 $songs  = Playlist::songs( (string) ( $attributes['source'] ?? 'all' ), (int) ( $attributes['albumId'] ?? 0 ), (string) ( $attributes['tag'] ?? '' ), $sort, (int) ( $attributes['playlistId'] ?? 0 ) );
 $thumbs = $attributes['showThumbs'] ?? true;
 $first  = $songs[0] ?? null;
+$lists  = ! empty( $attributes['visitorLists'] );
 
 wp_enqueue_style( 'tm-frontend' );
 wp_enqueue_script( 'tm-playlist' );
@@ -24,7 +25,18 @@ wp_enqueue_script( 'tm-playlist' );
 	data-endpoint="<?php echo esc_url( rest_url( 'track-manager/v1/play' ) ); ?>"
 	data-autoplay="<?php echo ( $attributes['autoplayNext'] ?? true ) ? '1' : '0'; ?>"
 	data-playing="<?php esc_attr_e( '● Şimdi Çalıyor', 'track-manager' ); ?>"
-	data-paused="<?php esc_attr_e( 'Duraklatıldı', 'track-manager' ); ?>">
+	data-paused="<?php esc_attr_e( 'Duraklatıldı', 'track-manager' ); ?>"
+	data-lists="<?php echo $lists ? '1' : '0'; ?>"
+	data-share-text="<?php esc_attr_e( 'Şarkı listem', 'track-manager' ); ?>"
+	data-copied="<?php esc_attr_e( 'Bağlantı kopyalandı!', 'track-manager' ); ?>"
+	data-signal="<?php esc_attr_e( "Bağlantı kopyalandı, Signal'de yapıştırabilirsiniz.", 'track-manager' ); ?>"
+	data-copy="<?php esc_attr_e( 'Bağlantıyı kopyalayın:', 'track-manager' ); ?>"
+	data-saved="<?php esc_attr_e( 'Liste kaydedildi.', 'track-manager' ); ?>"
+	data-replace="<?php esc_attr_e( 'Kayıtlı listeniz bu listeyle değiştirilsin mi?', 'track-manager' ); ?>"
+	data-clear="<?php esc_attr_e( 'Listenizdeki tüm şarkılar çıkarılsın mı?', 'track-manager' ); ?>"
+	data-gone="<?php esc_attr_e( 'Bu bağlantıdaki şarkılar bu listede yok.', 'track-manager' ); ?>"
+	data-mine-empty="<?php esc_attr_e( 'Listeniz boş. Şarkıların yanındaki + ile ekleyin.', 'track-manager' ); ?>"
+	data-no-match="<?php esc_attr_e( 'Aramanıza uyan şarkı bulunamadı.', 'track-manager' ); ?>">
 	<?php if ( null === $first ) : ?>
 		<p class="tm-pl-empty"><?php esc_html_e( 'Bu listede henüz çalınacak şarkı yok.', 'track-manager' ); ?></p>
 	<?php else : ?>
@@ -47,6 +59,31 @@ wp_enqueue_script( 'tm-playlist' );
 			</div>
 			<audio controls preload="metadata" src="<?php echo esc_url( $first['audio'] ); ?>"></audio>
 		</div>
+
+		<?php if ( $lists ) : ?>
+			<div class="tm-pl-tabs" role="group" aria-label="<?php esc_attr_e( 'Listeler', 'track-manager' ); ?>">
+				<button type="button" data-view="all" aria-pressed="true"><?php esc_html_e( 'Tüm şarkılar', 'track-manager' ); ?></button>
+				<button type="button" data-view="mine" aria-pressed="false"><?php esc_html_e( 'Listem', 'track-manager' ); ?> (<span class="tm-pl-mine">0</span>)</button>
+				<button type="button" data-view="link" aria-pressed="false" hidden><?php esc_html_e( 'Bağlantıdaki liste', 'track-manager' ); ?></button>
+			</div>
+			<div class="tm-pl-actions" hidden>
+				<button type="button" class="tm-pl-share" aria-expanded="false"><?php esc_html_e( 'Paylaş', 'track-manager' ); ?></button>
+				<button type="button" class="tm-pl-save" hidden><?php esc_html_e( 'Listeme kaydet', 'track-manager' ); ?></button>
+				<button type="button" class="tm-pl-clear" hidden><?php esc_html_e( 'Listeyi temizle', 'track-manager' ); ?></button>
+				<span class="tm-pl-note" role="status"></span>
+				<div class="tm-pl-share-menu" hidden>
+					<?php
+					foreach ( [ 'whatsapp' => 'WhatsApp', 'telegram' => 'Telegram', 'x' => 'X', 'facebook' => 'Facebook', 'bluesky' => 'Bluesky', 'email' => __( 'E-posta', 'track-manager' ) ] as $network => $label ) :
+						?>
+						<a data-network="<?php echo esc_attr( $network ); ?>" href="#" target="_blank" rel="noopener"><?php echo esc_html( $label ); ?></a>
+					<?php endforeach; ?>
+					<button type="button" data-network="signal">Signal</button>
+					<button type="button" data-network="copy"><?php esc_html_e( 'Bağlantıyı kopyala', 'track-manager' ); ?></button>
+					<button type="button" data-network="other" hidden><?php esc_html_e( 'Diğer…', 'track-manager' ); ?></button>
+				</div>
+				<p class="tm-pl-hint"><?php esc_html_e( 'Yer imine eklediğiniz bağlantı listenin şimdiki halini saklar.', 'track-manager' ); ?></p>
+			</div>
+		<?php endif; ?>
 
 		<div class="tm-pl-toolbar">
 			<span class="tm-pl-count" aria-live="polite"
@@ -96,6 +133,13 @@ wp_enqueue_script( 'tm-playlist' );
 						<span class="tm-pl-name"><?php echo esc_html( $song['title'] ); ?></span>
 						<span class="tm-pl-plays"<?php echo 'popular' === $sort ? '' : ' hidden'; ?>><span><?php echo esc_html( (string) $song['plays'] ); ?></span> <?php esc_html_e( 'dinlenme', 'track-manager' ); ?></span>
 					</button>
+					<?php if ( $lists ) : ?>
+						<span class="tm-pl-tools">
+							<button type="button" data-tool="up" aria-label="<?php echo esc_attr( __( 'Yukarı taşı', 'track-manager' ) . ': ' . $song['title'] ); ?>" hidden>↑</button>
+							<button type="button" data-tool="down" aria-label="<?php echo esc_attr( __( 'Aşağı taşı', 'track-manager' ) . ': ' . $song['title'] ); ?>" hidden>↓</button>
+							<button type="button" data-tool="toggle" aria-pressed="false" aria-label="<?php echo esc_attr( __( 'Listemde', 'track-manager' ) . ': ' . $song['title'] ); ?>">+</button>
+						</span>
+					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
 		</ol>

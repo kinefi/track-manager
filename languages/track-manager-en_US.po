@@ -219,17 +219,29 @@ msgstr "Initial view"
 msgid "Açılış sıralaması"
 msgstr "Initial order"
 
-#: blocks/playlist-editor/index.js
+#: blocks/playlist/render.php blocks/playlist-editor/index.js
 msgid "Aşağı taşı"
 msgstr "Move down"
 
-#: includes/Assets.php
+#: includes/Assets.php blocks/playlist/render.php
 msgid "Bağlantı kopyalandı!"
 msgstr "Link copied!"
 
-#: includes/Assets.php
+#: includes/Assets.php blocks/playlist/render.php
 msgid "Bağlantı kopyalandı, Signal'de yapıştırabilirsiniz."
 msgstr "Link copied, you can paste it into Signal."
+
+#: blocks/playlist/render.php
+msgid "Bağlantıdaki liste"
+msgstr "List from the link"
+
+#: blocks/playlist/render.php
+msgid "Bağlantıyı kopyala"
+msgstr "Copy link"
+
+#: blocks/playlist/render.php
+msgid "Bağlantıyı kopyalayın:"
+msgstr "Copy the link:"
 
 #: blocks/tour-card/render.php
 msgid "Bilet / Detay"
@@ -254,6 +266,10 @@ msgstr "If left empty, it is filled in automatically when you choose the MP3."
 #: blocks/album-card/render.php
 msgid "Bu albüme henüz şarkı bağlanmamış. Şarkı düzenleme sayfasından bu albümü seçtiğinizde şarkılar burada otomatik sıralanır."
 msgstr "No tracks are linked to this album yet. Select this album while editing a track and it will be listed here."
+
+#: blocks/playlist/render.php
+msgid "Bu bağlantıdaki şarkılar bu listede yok."
+msgstr "The songs in this link are not in this list."
 
 #: blocks/track-card/index.js
 msgid "Bu bölümü sayfada göster"
@@ -303,6 +319,10 @@ msgstr "The story book section appears once a Canva embed URL or a PDF file is e
 msgid "Canva Gömme (indirme bağlantılı)"
 msgstr "Canva embed (with download link)"
 
+#: blocks/playlist/render.php
+msgid "Diğer…"
+msgstr "More…"
+
 #: blocks/track-card/index.js
 msgid "Dosya Seç"
 msgstr "Choose File"
@@ -326,6 +346,10 @@ msgstr "Done editing"
 #: includes/TemplateHelper.php
 msgid "Düşünceleriniz..."
 msgstr "Your thoughts..."
+
+#: blocks/playlist/render.php
+msgid "E-posta"
+msgstr "E-mail"
 
 #: includes/TemplateHelper.php
 msgid "E-posta Adresiniz"
@@ -479,6 +503,10 @@ msgstr "Cards"
 msgid "Katalog Ayarları"
 msgstr "Catalogue Settings"
 
+#: blocks/playlist/render.php
+msgid "Kayıtlı listeniz bu listeyle değiştirilsin mi?"
+msgstr "Replace your saved list with this one?"
+
 #: blocks/playlist/index.js
 msgid "Kayıtlı playlist"
 msgstr "Saved playlist"
@@ -527,6 +555,10 @@ msgstr "Copy link"
 msgid "Liste"
 msgstr "List"
 
+#: blocks/playlist/render.php
+msgid "Liste kaydedildi."
+msgstr "List saved."
+
 #: blocks/track-card/index.js
 msgid "Liste kaydedilemedi."
 msgstr "The list could not be saved."
@@ -539,9 +571,37 @@ msgstr "Songs in the list"
 msgid "Listeden çıkar"
 msgstr "Remove from the list"
 
+#: blocks/playlist/render.php
+msgid "Listeler"
+msgstr "Lists"
+
 #: includes/Permissions.php
 msgid "Listeler (etiket, çizer, başlık)"
 msgstr "Lists (tags, illustrators, headings)"
+
+#: blocks/playlist/render.php
+msgid "Listem"
+msgstr "My list"
+
+#: blocks/playlist/render.php
+msgid "Listemde"
+msgstr "In my list"
+
+#: blocks/playlist/render.php
+msgid "Listeme kaydet"
+msgstr "Save as my list"
+
+#: blocks/playlist/render.php
+msgid "Listeniz boş. Şarkıların yanındaki + ile ekleyin."
+msgstr "Your list is empty. Add songs with the + next to them."
+
+#: blocks/playlist/render.php
+msgid "Listenizdeki tüm şarkılar çıkarılsın mı?"
+msgstr "Remove all songs from your list?"
+
+#: blocks/playlist/render.php
+msgid "Listeyi temizle"
+msgstr "Clear the list"
 
 #: includes/FeedbackHandler.php
 msgid "Lütfen tüm alanları geçerli şekilde doldurun."
@@ -635,7 +695,7 @@ msgstr "Choose PDF"
 msgid "PDF indir"
 msgstr "Download PDF"
 
-#: blocks/track-card/render.php
+#: blocks/playlist/render.php blocks/track-card/render.php
 msgid "Paylaş"
 msgstr "Share"
 
@@ -955,7 +1015,7 @@ msgstr "All Songs URL"
 msgid "Tüm şarkı, albüm, turne, görüş ve ayarları kalıcı olarak sil"
 msgstr "Permanently delete all songs, albums, tours, feedback and settings"
 
-#: blocks/playlist/index.js
+#: blocks/playlist/render.php blocks/playlist/index.js
 msgid "Tüm şarkılar"
 msgstr "All songs"
 
@@ -1075,6 +1135,10 @@ msgstr "Newest first"
 msgid "Yer Aldığı Turneler (Tıklayarak seçin)"
 msgstr "Tours (click to select)"
 
+#: blocks/playlist/render.php
+msgid "Yer imine eklediğiniz bağlantı listenin şimdiki halini saklar."
+msgstr "A bookmarked link keeps the list as it is now."
+
 #: blocks/track-card/index.js
 msgid "YouTube ID veya link"
 msgstr "YouTube ID or link"
@@ -1095,13 +1159,17 @@ msgstr "YouTube Video URL or ID"
 msgid "YouTube Videosu"
 msgstr "YouTube Video"
 
-#: blocks/playlist-editor/index.js
+#: blocks/playlist/render.php blocks/playlist-editor/index.js
 msgid "Yukarı taşı"
 msgstr "Move up"
 
 #: includes/Permissions.php
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
 msgstr "Administrators can always do everything. In a ticked area a role can do what it can do with WordPress posts: for example an Author edits only their own songs and a Contributor cannot publish. Feedback contains personal data."
+
+#: blocks/playlist/index.js
+msgid "Ziyaretçiler kendi listesini oluşturabilsin"
+msgstr "Visitors can make their own list"
 
 #: includes/FeedbackHandler.php
 msgid "[Track Manager] Yeni Görüş: %1$s (%2$s)"
@@ -1362,6 +1430,10 @@ msgstr "Add a song"
 #: blocks/track-card/index.js
 msgid "Şarkı için ritmik eşlik videosu:"
 msgstr "Rhythm accompaniment video for the song:"
+
+#: blocks/playlist/render.php
+msgid "Şarkı listem"
+msgstr "My song list"
 
 #: includes/AdminMenu.php
 msgid "Şarkı sayfalarında alt kısımdaki \"Görüşlerinizi Bize İletin\" formunu varsayılan olarak göster"
