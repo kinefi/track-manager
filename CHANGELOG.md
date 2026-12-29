@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.13.0] - 2026-12-29
+
+### Added
+- Playlist block: icons next to the song page button for the video, book, chords, game and teacher materials the song offers; each opens that part of the song page.
+- Playlist block settings for background, player box, text and accent colours, and switches for the year, status text, song page button and material icons.
+
 ## [1.12.0] - 2026-12-29
 
 ### Added

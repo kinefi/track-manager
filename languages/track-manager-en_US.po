@@ -179,6 +179,10 @@ msgstr "Main Button Text"
 msgid "Ansiklopedi Sayfası"
 msgstr "Encyclopedia Page"
 
+#: blocks/playlist/index.js
+msgid "Ansiklopedi Sayfası düğmesi"
+msgstr "Encyclopedia Page button"
+
 #: blocks/playlist/render.php
 msgid "Arama Sonuçları"
 msgstr "Search results"
@@ -190,6 +194,10 @@ msgstr "Search box"
 #: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Aramanıza uyan şarkı bulunamadı."
 msgstr "No song matches your search."
+
+#: blocks/playlist/index.js
+msgid "Arka plan"
+msgstr "Background"
 
 #: blocks/track-card/index.js
 msgid "Arşiv Linki (Tüm Notalar vb.)"
@@ -335,6 +343,10 @@ msgstr "File URL"
 msgid "Duraklatıldı"
 msgstr "Paused"
 
+#: blocks/playlist/index.js
+msgid "Durum yazısı (Seçili Parça, Şimdi Çalıyor)"
+msgstr "Status text (Selected song, Now playing)"
+
 #: blocks/track-card/index.js
 msgid "Düz Şarkı Sözleri (Opsiyonel)"
 msgstr "Plain Lyrics (Optional)"
@@ -358,6 +370,10 @@ msgstr "Your e-mail address"
 #: blocks/track-card/index.js
 msgid "Ek Materyal"
 msgstr "Extra Material"
+
+#: blocks/playlist/index.js
+msgid "Ek materyal ikonları"
+msgstr "Extra material icons"
 
 #: blocks/track-card/index.js
 msgid "Ekle"
@@ -458,6 +474,10 @@ msgstr "View Feedback"
 #: includes/Assets.php includes/FeedbackHandler.php
 msgid "Görüşünüz için teşekkür ederiz!"
 msgstr "Thank you for your feedback!"
+
+#: blocks/playlist/index.js
+msgid "Gösterilecek öğeler"
+msgstr "Elements to show"
 
 #: includes/Updater.php
 msgid "Güncellemeyi şimdi denetle"
@@ -663,6 +683,10 @@ msgstr "Sheet Music Image (A4 JPG/PNG)"
 msgid "Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin."
 msgstr "Could not verify your session. Please reload the page and try again."
 
+#: blocks/playlist/index.js
+msgid "Oynatıcı kutusu"
+msgstr "Player box"
+
 #: includes/Catalog.php
 msgid "Oyun"
 msgstr "Game"
@@ -726,6 +750,10 @@ msgstr "Edit Playlist"
 #: includes/PostTypes.php
 msgid "Playlistler"
 msgstr "Playlists"
+
+#: blocks/playlist/index.js
+msgid "Renkler"
+msgstr "Colors"
 
 #: includes/Lists.php
 msgid "Resimli Hikaye"
@@ -1055,7 +1083,7 @@ msgstr "Default order"
 msgid "Varsayılana dön"
 msgstr "Reset to default"
 
-#: includes/TemplateHelper.php
+#: includes/Playlist.php includes/TemplateHelper.php
 msgid "Video"
 msgstr "Video"
 
@@ -1075,6 +1103,10 @@ msgstr "Videos"
 msgid "Vurgu & Buton Rengi (Accent)"
 msgstr "Accent & Button Colour"
 
+#: blocks/playlist/index.js
+msgid "Vurgu (düğmeler)"
+msgstr "Accent (buttons)"
+
 #: blocks/track-card/render.php
 msgid "WhatsApp'ta paylaş"
 msgstr "Share on WhatsApp"
@@ -1086,6 +1118,10 @@ msgstr "New tour dates will be announced soon."
 #: blocks/album-card/index.js
 msgid "Yapım / Etiket (Opsiyonel)"
 msgstr "Production / Label (Optional)"
+
+#: blocks/playlist/index.js
+msgid "Yazı"
+msgstr "Text"
 
 #: includes/PostTypes.php
 msgid "Yeni Albüm Ekle"
@@ -1166,6 +1202,10 @@ msgstr "Move up"
 #: includes/Permissions.php
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
 msgstr "Administrators can always do everything. In a ticked area a role can do what it can do with WordPress posts: for example an Author edits only their own songs and a Contributor cannot publish. Feedback contains personal data."
+
+#: blocks/playlist/index.js
+msgid "Yıl kutucuğu"
+msgstr "Year badge"
 
 #: blocks/playlist/index.js
 msgid "Ziyaretçiler kendi listesini oluşturabilsin"

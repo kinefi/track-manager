@@ -179,6 +179,10 @@ msgstr ""
 msgid "Ansiklopedi Sayfası"
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Ansiklopedi Sayfası düğmesi"
+msgstr ""
+
 #: blocks/playlist/render.php
 msgid "Arama Sonuçları"
 msgstr ""
@@ -189,6 +193,10 @@ msgstr ""
 
 #: blocks/catalog/render.php blocks/playlist/render.php
 msgid "Aramanıza uyan şarkı bulunamadı."
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Arka plan"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -335,6 +343,10 @@ msgstr ""
 msgid "Duraklatıldı"
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Durum yazısı (Seçili Parça, Şimdi Çalıyor)"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Düz Şarkı Sözleri (Opsiyonel)"
 msgstr ""
@@ -357,6 +369,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Ek Materyal"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Ek materyal ikonları"
 msgstr ""
 
 #: blocks/track-card/index.js
@@ -457,6 +473,10 @@ msgstr ""
 
 #: includes/Assets.php includes/FeedbackHandler.php
 msgid "Görüşünüz için teşekkür ederiz!"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Gösterilecek öğeler"
 msgstr ""
 
 #: includes/Updater.php
@@ -663,6 +683,10 @@ msgstr ""
 msgid "Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin."
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Oynatıcı kutusu"
+msgstr ""
+
 #: includes/Catalog.php
 msgid "Oyun"
 msgstr ""
@@ -725,6 +749,10 @@ msgstr ""
 
 #: includes/PostTypes.php
 msgid "Playlistler"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Renkler"
 msgstr ""
 
 #: includes/Lists.php
@@ -1055,7 +1083,7 @@ msgstr ""
 msgid "Varsayılana dön"
 msgstr ""
 
-#: includes/TemplateHelper.php
+#: includes/Playlist.php includes/TemplateHelper.php
 msgid "Video"
 msgstr ""
 
@@ -1075,6 +1103,10 @@ msgstr ""
 msgid "Vurgu & Buton Rengi (Accent)"
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Vurgu (düğmeler)"
+msgstr ""
+
 #: blocks/track-card/render.php
 msgid "WhatsApp'ta paylaş"
 msgstr ""
@@ -1085,6 +1117,10 @@ msgstr ""
 
 #: blocks/album-card/index.js
 msgid "Yapım / Etiket (Opsiyonel)"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Yazı"
 msgstr ""
 
 #: includes/PostTypes.php
@@ -1165,6 +1201,10 @@ msgstr ""
 
 #: includes/Permissions.php
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Yıl kutucuğu"
 msgstr ""
 
 #: blocks/playlist/index.js

@@ -56,7 +56,7 @@ final readonly class TemplateHelper {
 		}
 		ob_start();
 		?>
-		<section class="sb-card sb-card-white sb-no-print">
+		<section id="tm-videos" class="sb-card sb-card-white sb-no-print">
 			<h2 class="sb-section-title sb-serif">
 				<span><?php esc_html_e( 'Videolar', 'track-manager' ); ?></span>
 				<?php if ( count( $videos ) > 1 ) : ?>

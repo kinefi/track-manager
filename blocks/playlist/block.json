@@ -16,7 +16,15 @@
     "showSort": { "type": "boolean", "default": true },
     "showThumbs": { "type": "boolean", "default": true },
     "autoplayNext": { "type": "boolean", "default": true },
-    "visitorLists": { "type": "boolean", "default": false }
+    "visitorLists": { "type": "boolean", "default": false },
+    "showYear": { "type": "boolean", "default": true },
+    "showStatus": { "type": "boolean", "default": true },
+    "showPageLink": { "type": "boolean", "default": true },
+    "showExtras": { "type": "boolean", "default": true },
+    "listBackground": { "type": "string", "default": "" },
+    "panelColor": { "type": "string", "default": "" },
+    "listText": { "type": "string", "default": "" },
+    "accentColor": { "type": "string", "default": "" }
   },
   "supports": {
     "align": ["wide", "full"],

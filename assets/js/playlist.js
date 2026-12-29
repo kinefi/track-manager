@@ -66,6 +66,7 @@
     const year = find('.tm-pl-year');
     const title = find('.tm-pl-title');
     const page = find('.tm-pl-page');
+    const extras = find('.tm-pl-extras');
     const status = find('.tm-pl-status');
     const search = find('.tm-pl-search');
     const sort = find('.tm-pl-sort');
@@ -210,16 +211,38 @@
       } catch (e) { /* Private mode: the list lasts as long as the page. */ }
     }
 
+    function showExtras(song) {
+      if (!extras) {
+        return;
+      }
+      extras.textContent = '';
+      JSON.parse(song.extras).forEach((extra) => {
+        const link = document.createElement('a');
+        link.href = `${song.url}#${extra.anchor}`;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = extra.label;
+        link.setAttribute('aria-label', extra.label);
+        link.textContent = extra.icon;
+        extras.appendChild(link);
+      });
+    }
+
     function show(song) {
       current = song;
       counted = false;
       songs.forEach((s) => s.button.classList.toggle('is-active', s === song));
       cover.hidden = !song.cover;
       cover.src = song.cover;
-      year.hidden = !Number(song.year);
-      year.textContent = Number(song.year) ? song.year : '';
+      if (year) {
+        year.hidden = !Number(song.year);
+        year.textContent = Number(song.year) ? song.year : '';
+      }
       title.textContent = song.title;
-      page.href = song.url;
+      if (page) {
+        page.href = song.url;
+      }
+      showExtras(song);
       audio.src = song.audio;
     }
 

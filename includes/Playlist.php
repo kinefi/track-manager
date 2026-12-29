@@ -76,6 +76,40 @@ final class Playlist {
 		return [ 'plays' => $plays ];
 	}
 
+	/**
+	 * What else the song page offers, with the icons the site already uses. Hidden or empty sections are left out.
+	 *
+	 * @return array<int, array{icon: string, label: string, anchor: string}>
+	 */
+	public static function extras( int $id ): array {
+		$hidden  = Sanitizer::sections( get_post_meta( $id, '_tm_hidden_sections', true ) );
+		$offers  = Catalog::available( $id );
+		$labels  = Catalog::materials();
+		$extras  = [];
+		$add     = static function ( string $icon, string $label, string $anchor ) use ( &$extras ): void {
+			// One box per icon, so two videos in the drawers do not show twice.
+			$extras[ $icon ] ??= [ 'icon' => $icon, 'label' => $label, 'anchor' => $anchor ];
+		};
+
+		if ( ! in_array( 'videos', $hidden, true ) && [] !== TemplateHelper::prepare_videos( get_post_meta( $id, '_tm_videos', true ) ) ) {
+			$add( '🎬', __( 'Video', 'track-manager' ), 'tm-videos' );
+		}
+		foreach ( [ 'book' => 'tm-book', 'chord' => 'tm-lyrics', 'game' => 'tm-game' ] as $key => $anchor ) {
+			if ( in_array( $key, $offers, true ) ) {
+				$add( $labels[ $key ][0], $labels[ $key ][1], $anchor );
+			}
+		}
+		if ( ! in_array( 'materials', $hidden, true ) ) {
+			foreach ( Sanitizer::materials( (array) get_post_meta( $id, '_tm_materials', true ) ) as $material ) {
+				$url = 'youtube' === $material['type'] ? TemplateHelper::extract_youtube_id( $material['url'] ) : $material['url'];
+				if ( '' !== $url ) {
+					$add( $material['icon'] ?: '📄', $material['title'], 'tm-materials' );
+				}
+			}
+		}
+		return array_values( $extras );
+	}
+
 	/** Published songs that have an MP3, optionally limited to one album, tag or saved playlist, in the given order. */
 	public static function songs( string $source, int $album, string $tag, string $sort, int $playlist = 0 ): array {
 		$saved = [];
@@ -94,6 +128,7 @@ final class Playlist {
 			// A saved playlist has its own order.
 			$song['order'] = $saved[ $song['id'] ] ?? $song['order'];
 			$song['plays'] = (int) get_post_meta( $song['id'], self::COUNT_META, true );
+			$song['extras'] = self::extras( $song['id'] );
 			$songs[]       = $song;
 		}
 

@@ -43,6 +43,21 @@ include dirname( __DIR__ ) . '/blocks/playlist/render.php';
 $html = (string) ob_get_clean();
 check( 2 === substr_count( $html, 'data-audio=' ) && ! str_contains( $html, '<script>' ), 'block renders and escapes' );
 check( ! str_contains( $html, 'tm-pl-tabs' ), 'visitor lists are off by default' );
+$GLOBALS['wp']['meta'][1] += array(
+	'_tm_videos'    => array( array( 'youtube_id' => 'dQw4w9WgXcQ', 'label' => '' ) ),
+	'_tm_book_pdf'  => 'https://example.org/book.pdf',
+	'_tm_materials' => array( array( 'icon' => '🧩', 'title' => 'Etkinlik', 'type' => 'pdf', 'url' => 'https://example.org/e.pdf' ), array( 'title' => 'Boş', 'type' => 'pdf', 'url' => '' ) ),
+);
+$icons = static fn() => implode( '', array_column( Playlist::extras( 1 ), 'icon' ) );
+check( '🎬📖🧩' === $icons(), 'icons for the parts the song page has' );
+$GLOBALS['wp']['meta'][1]['_tm_hidden_sections'] = array( 'videos', 'materials' );
+check( '📖' === $icons(), 'hidden sections get no icon' );
+$attributes = array( 'accentColor' => '#123456', 'listBackground' => 'red;"><b>', 'showPageLink' => false );
+ob_start();
+include dirname( __DIR__ ) . '/blocks/playlist/render.php';
+$html = (string) ob_get_clean();
+check( str_contains( $html, '--sb-accent: #123456' ) && ! str_contains( $html, '<b>' ) && ! str_contains( $html, 'class="tm-pl-page"' ) && str_contains( $html, '#tm-book' ), 'colour and element settings' );
+
 $attributes = array( 'visitorLists' => true );
 ob_start();
 include dirname( __DIR__ ) . '/blocks/playlist/render.php';

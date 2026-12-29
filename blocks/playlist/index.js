@@ -82,6 +82,36 @@
 					)
 				),
 				el(
+					blockEditor.InspectorControls,
+					null,
+					el(
+						components.PanelBody,
+						{ title: __( 'Gösterilecek öğeler', 'track-manager' ), initialOpen: false },
+						toggle( 'showYear', __( 'Yıl kutucuğu', 'track-manager' ) ),
+						toggle( 'showStatus', __( 'Durum yazısı (Seçili Parça, Şimdi Çalıyor)', 'track-manager' ) ),
+						toggle( 'showPageLink', __( 'Ansiklopedi Sayfası düğmesi', 'track-manager' ) ),
+						toggle( 'showExtras', __( 'Ek materyal ikonları', 'track-manager' ) )
+					),
+					el( blockEditor.PanelColorSettings, {
+						title: __( 'Renkler', 'track-manager' ),
+						initialOpen: false,
+						colorSettings: [
+							[ 'listBackground', __( 'Arka plan', 'track-manager' ) ],
+							[ 'panelColor', __( 'Oynatıcı kutusu', 'track-manager' ) ],
+							[ 'listText', __( 'Yazı', 'track-manager' ) ],
+							[ 'accentColor', __( 'Vurgu (düğmeler)', 'track-manager' ) ]
+						].map( function ( pair ) {
+							return {
+								label: pair[ 1 ],
+								value: attributes[ pair[ 0 ] ],
+								onChange: function ( value ) {
+									set( pair[ 0 ], value || '' );
+								}
+							};
+						} )
+					} )
+				),
+				el(
 					'div',
 					blockEditor.useBlockProps(),
 					el( components.Disabled, null, el( serverSideRender, { block: 'track-manager/playlist', attributes: attributes } ) )

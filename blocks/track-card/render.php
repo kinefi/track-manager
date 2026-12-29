@@ -130,7 +130,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 		</div>
 
 		<?php if ( $has_lyrics ) : ?>
-			<section class="sb-card" style="margin-bottom: 0;">
+			<section id="tm-lyrics" class="sb-card" style="margin-bottom: 0;">
 				<h2 class="sb-section-title sb-serif">
 					<span><?php esc_html_e( 'Şarkı Sözleri', 'track-manager' ); ?></span>
 					<div style="display: flex; gap: 6px; align-items: center;" class="sb-no-print">
@@ -163,7 +163,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 	<?php echo $shows( 'videos' ) ? TemplateHelper::render_videos_section( $videos, $title ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 	<?php if ( $shows( 'book' ) && ( '' !== $book_embed || '' !== $book_pdf || '' !== $book_video ) ) : ?>
-		<section class="sb-card sb-card-peach">
+		<section id="tm-book" class="sb-card sb-card-peach">
 			<h2 class="sb-section-title sb-serif"><?php echo esc_html( $book_title ); ?></h2>
 			<?php if ( '' !== $book_desc ) : ?>
 				<p style="font-size: 14px; color: var(--sb-text); opacity: 0.85; margin-bottom: 16px;"><?php echo esc_html( $book_desc ); ?></p>
@@ -198,7 +198,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 	<?php endif; ?>
 
 	<?php if ( $shows( 'materials' ) && ! empty( $materials ) ) : ?>
-		<section class="sb-card sb-materials-section">
+		<section id="tm-materials" class="sb-card sb-materials-section">
 			<h2 class="sb-section-title sb-serif"><?php echo esc_html( $materials_title ); ?></h2>
 
 			<?php foreach ( $materials as $mat ) : ?>
@@ -278,7 +278,7 @@ $show_feedback = isset( $attributes['showFeedback'] ) ? (bool) $attributes['show
 
 	<?php if ( $shows( 'game' ) && '' !== $game_embed ) : ?>
 		<?php $game_src = PageTemplate::embed_url( $game_embed ); ?>
-		<section class="sb-card sb-card-white sb-no-print">
+		<section id="tm-game" class="sb-card sb-card-white sb-no-print">
 			<h2 class="sb-section-title sb-serif">
 				<span><?php echo esc_html( $game_title ); ?></span>
 				<button type="button" class="sb-tab-btn tm-game-full">⛶ <?php esc_html_e( 'Tam ekran', 'track-manager' ); ?></button>

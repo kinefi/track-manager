@@ -18,10 +18,19 @@ $thumbs = $attributes['showThumbs'] ?? true;
 $first  = $songs[0] ?? null;
 $lists  = ! empty( $attributes['visitorLists'] );
 
+// Empty colours keep the built-in dark design.
+$accent = AdminMenu::get_settings()['accent_color'];
+$style  = '';
+foreach ( [ '--tm-pl-bg' => 'listBackground', '--tm-pl-panel' => 'panelColor', '--tm-pl-text' => 'listText', '--sb-accent' => 'accentColor' ] as $property => $key ) {
+	$color = (string) ( $attributes[ $key ] ?? '' );
+	$color = preg_match( '/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $color ) ? $color : ( '--sb-accent' === $property ? $accent : '' );
+	$style .= '' === $color ? '' : $property . ': ' . $color . '; ';
+}
+
 wp_enqueue_style( 'tm-frontend' );
 wp_enqueue_script( 'tm-playlist' );
 ?>
-<div class="tm-playlist" style="<?php echo esc_attr( '--sb-accent: ' . AdminMenu::get_settings()['accent_color'] . ';' ); ?>"
+<div class="tm-playlist" style="<?php echo esc_attr( trim( $style ) ); ?>"
 	data-endpoint="<?php echo esc_url( rest_url( 'track-manager/v1/play' ) ); ?>"
 	data-autoplay="<?php echo ( $attributes['autoplayNext'] ?? true ) ? '1' : '0'; ?>"
 	data-playing="<?php esc_attr_e( '● Şimdi Çalıyor', 'track-manager' ); ?>"
@@ -51,11 +60,24 @@ wp_enqueue_script( 'tm-playlist' );
 			</span>
 			<div class="tm-pl-info">
 				<div class="tm-pl-meta">
-					<span class="tm-pl-year"<?php echo $first['year'] ? '' : ' hidden'; ?>><?php echo $first['year'] ? esc_html( (string) $first['year'] ) : ''; ?></span>
-					<span class="tm-pl-status"><?php esc_html_e( 'Seçili Parça', 'track-manager' ); ?></span>
+					<?php if ( $attributes['showYear'] ?? true ) : ?>
+						<span class="tm-pl-year"<?php echo $first['year'] ? '' : ' hidden'; ?>><?php echo $first['year'] ? esc_html( (string) $first['year'] ) : ''; ?></span>
+					<?php endif; ?>
+					<span class="tm-pl-status"<?php echo ( $attributes['showStatus'] ?? true ) ? '' : ' hidden'; ?>><?php esc_html_e( 'Seçili Parça', 'track-manager' ); ?></span>
 				</div>
 				<div class="tm-pl-title"><?php echo esc_html( $first['title'] ); ?></div>
-				<a class="tm-pl-page" href="<?php echo esc_url( $first['url'] ); ?>" target="_blank" rel="noopener">📖 <?php esc_html_e( 'Ansiklopedi Sayfası', 'track-manager' ); ?></a>
+				<div class="tm-pl-links">
+					<?php if ( $attributes['showPageLink'] ?? true ) : ?>
+						<a class="tm-pl-page" href="<?php echo esc_url( $first['url'] ); ?>" target="_blank" rel="noopener">📖 <?php esc_html_e( 'Ansiklopedi Sayfası', 'track-manager' ); ?></a>
+					<?php endif; ?>
+					<?php if ( $attributes['showExtras'] ?? true ) : ?>
+						<span class="tm-pl-extras">
+							<?php foreach ( $first['extras'] as $extra ) : ?>
+								<a href="<?php echo esc_url( $first['url'] . '#' . $extra['anchor'] ); ?>" target="_blank" rel="noopener" title="<?php echo esc_attr( $extra['label'] ); ?>" aria-label="<?php echo esc_attr( $extra['label'] ); ?>"><?php echo esc_html( $extra['icon'] ); ?></a>
+							<?php endforeach; ?>
+						</span>
+					<?php endif; ?>
+				</div>
 			</div>
 			<audio controls preload="metadata" src="<?php echo esc_url( $first['audio'] ); ?>"></audio>
 		</div>
@@ -119,6 +141,7 @@ wp_enqueue_script( 'tm-playlist' );
 						data-audio="<?php echo esc_url( $song['audio'] ); ?>"
 						data-cover="<?php echo esc_url( $song['cover'] ); ?>"
 						data-url="<?php echo esc_url( $song['url'] ); ?>"
+						data-extras="<?php echo esc_attr( (string) wp_json_encode( $song['extras'] ) ); ?>"
 						data-search="<?php echo esc_attr( implode( ' ', [ $song['title'], ...array_column( $song['tags'], 'name' ), $song['lyrics'] ] ) ); ?>">
 						<span class="tm-pl-num"><?php echo esc_html( (string) ( $i + 1 ) ); ?></span>
 						<?php if ( $thumbs ) : ?>

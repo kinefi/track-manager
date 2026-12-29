@@ -12,8 +12,14 @@
    "Alfabetik": [
     "Alphabetical"
    ],
+   "Ansiklopedi Sayfası düğmesi": [
+    "Encyclopedia Page button"
+   ],
    "Arama kutusu": [
     "Search box"
+   ],
+   "Arka plan": [
+    "Background"
    ],
    "Açılış sıralaması": [
     "Initial order"
@@ -24,6 +30,12 @@
    "Bir etiket": [
     "One tag"
    ],
+   "Durum yazısı (Seçili Parça, Şimdi Çalıyor)": [
+    "Status text (Selected song, Now playing)"
+   ],
+   "Ek materyal ikonları": [
+    "Extra material icons"
+   ],
    "En çok dinlenenler": [
     "Most played"
    ],
@@ -32,6 +44,9 @@
    ],
    "Etiket": [
     "Tag"
+   ],
+   "Gösterilecek öğeler": [
+    "Elements to show"
    ],
    "Kayıtlı playlist": [
     "Saved playlist"
@@ -42,8 +57,14 @@
    "Listedeki şarkılar": [
     "Songs in the list"
    ],
+   "Oynatıcı kutusu": [
+    "Player box"
+   ],
    "Playlist": [
     "Playlist"
+   ],
+   "Renkler": [
+    "Colors"
    ],
    "Seçin…": [
     "Select…"
@@ -60,8 +81,17 @@
    "Varsayılan sıra": [
     "Default order"
    ],
+   "Vurgu (düğmeler)": [
+    "Accent (buttons)"
+   ],
+   "Yazı": [
+    "Text"
+   ],
    "Yeniden eskiye": [
     "Newest first"
+   ],
+   "Yıl kutucuğu": [
+    "Year badge"
    ],
    "Ziyaretçiler kendi listesini oluşturabilsin": [
     "Visitors can make their own list"
