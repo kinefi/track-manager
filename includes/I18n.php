@@ -20,6 +20,7 @@ final readonly class I18n {
 	}
 
 	public function load_textdomain(): void {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Not hosted on WordPress.org; translations ship with the plugin.
 		load_plugin_textdomain( 'track-manager', false, dirname( plugin_basename( TM_PLUGIN_FILE ) ) . '/languages' );
 	}
 
