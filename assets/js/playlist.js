@@ -101,7 +101,10 @@
       let n = 0;
       rows.forEach((song) => {
         n += song.row.hidden ? 0 : 1;
-        song.button.querySelector('.tm-pl-num').textContent = song === current && !audio.paused ? '▶' : n;
+        const label = song.button.querySelector('.tm-pl-num');
+        if (label) {
+          label.textContent = song === current && !audio.paused ? '▶' : n;
+        }
       });
       return n;
     }
@@ -109,9 +112,13 @@
     function render() {
       const rows = queue();
       const query = search ? search.value.trim() : '';
+      const scrolled = list.scrollTop;
       songs.forEach((song) => {
         song.row.hidden = true;
-        song.button.querySelector('.tm-pl-plays').hidden = view !== 'all' || order !== 'popular';
+        const plays = song.button.querySelector('.tm-pl-plays');
+        if (plays) {
+          plays.hidden = view !== 'all' || order !== 'popular';
+        }
       });
       rows.forEach((song, index) => {
         list.appendChild(song.row);
@@ -128,6 +135,7 @@
           down.disabled = index === rows.length - 1;
         }
       });
+      list.scrollTop = scrolled;
       const found = number(rows);
       empty.hidden = found > 0;
       if (view === 'mine' && !mine.length) {
@@ -246,10 +254,65 @@
       audio.src = song.audio;
     }
 
+    // Scrolls inside the list only; the page stays where it is.
+    function reveal(song) {
+      const box = list.getBoundingClientRect();
+      const row = song.row.getBoundingClientRect();
+      if (row.top < box.top) {
+        list.scrollTop -= box.top - row.top;
+      } else if (row.bottom > box.bottom) {
+        list.scrollTop += row.bottom - box.bottom;
+      }
+    }
+
+    function start() {
+      audio.play().catch(() => number(queue()));
+    }
+
     function play(song) {
       show(song);
-      audio.play().catch(() => number(queue()));
+      start();
       number(queue());
+      reveal(song);
+    }
+
+    function setUpControls() {
+      const box = find('.tm-pl-controls');
+      const toggle = find('.tm-pl-play');
+      const seek = find('.tm-pl-seek');
+      const time = find('.tm-pl-time');
+      const mute = find('.tm-pl-mute');
+      const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+      const update = () => {
+        const length = Number.isFinite(audio.duration) ? audio.duration : 0;
+        seek.value = length ? Math.round((audio.currentTime / length) * 1000) : 0;
+        time.textContent = length ? `${clock(audio.currentTime)} / ${clock(length)}` : clock(audio.currentTime);
+        toggle.classList.toggle('is-playing', !audio.paused);
+        toggle.setAttribute('aria-label', audio.paused ? toggle.dataset.play : toggle.dataset.pause);
+      };
+      // Without JavaScript the browser's own player stays.
+      audio.controls = false;
+      audio.hidden = true;
+      box.hidden = false;
+      toggle.addEventListener('click', () => (audio.paused ? start() : audio.pause()));
+      find('.tm-pl-stop').addEventListener('click', () => {
+        audio.pause();
+        audio.currentTime = 0;
+        status.textContent = root.dataset.selected;
+        update();
+      });
+      seek.addEventListener('input', () => {
+        if (Number.isFinite(audio.duration)) {
+          audio.currentTime = (seek.value / 1000) * audio.duration;
+        }
+      });
+      mute.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        mute.textContent = audio.muted ? '🔇' : '🔊';
+        mute.setAttribute('aria-pressed', String(audio.muted));
+      });
+      ['play', 'pause', 'timeupdate', 'loadedmetadata', 'emptied'].forEach((name) => audio.addEventListener(name, update));
+      update();
     }
 
     function open(next) {
@@ -275,9 +338,11 @@
         body: JSON.stringify({ id: Number(song.id) }),
         keepalive: true,
       }).then((response) => (response.ok ? response.json() : null)).then((data) => {
-        if (data) {
-          song.plays = data.plays;
-          song.button.querySelector('.tm-pl-plays span').textContent = data.plays;
+        // The count is only on the page for administrators.
+        const shown = song.button.querySelector('.tm-pl-plays span');
+        if (data && data.counted && shown) {
+          song.plays = Number(song.plays) + 1;
+          shown.textContent = song.plays;
         }
       }).catch(() => { /* Counting is optional; playing goes on. */ });
     }
@@ -362,7 +427,14 @@
         search.value = '';
         render();
       }
-      play(song);
+      // A second click on the playing song pauses it; the next one goes on.
+      if (song !== current) {
+        play(song);
+      } else if (audio.paused) {
+        start();
+      } else {
+        audio.pause();
+      }
     }));
     if (search) {
       search.addEventListener('input', render);
@@ -386,7 +458,8 @@
       }
     });
     audio.addEventListener('pause', () => {
-      status.textContent = root.dataset.paused;
+      // "Stop" rewinds before this event arrives.
+      status.textContent = audio.currentTime ? root.dataset.paused : root.dataset.selected;
       number(queue());
     });
     audio.addEventListener('ended', () => {
@@ -398,6 +471,7 @@
         play(next);
       }
     });
+    setUpControls();
     if (lists) {
       setUpLists();
     }

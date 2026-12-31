@@ -227,6 +227,19 @@ final readonly class PostMeta {
 
 		register_post_meta(
 			'tm_track',
+			'_tm_year',
+			[
+				'type'              => 'string',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'sanitize_text_field',
+				'auth_callback'     => $auth_callback,
+			]
+		);
+
+		register_post_meta(
+			'tm_track',
 			'_tm_album_ids',
 			[
 				'type'          => 'array',

@@ -160,3 +160,12 @@
 .tm-editor-playlist li > span { flex: 1; min-width: 0; }
 .tm-editor-songs { max-height: 220px; overflow: auto; margin: 0 0 16px; padding: 0; list-style: none; }
 .tm-editor-songs li { margin: 0; }
+
+/* Playlist colour fields */
+.tm-editor-color { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+.tm-editor-color input[type="color"] { flex: none; width: 36px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tm-editor-color > .components-base-control { flex: 1; min-width: 0; margin: 0; }
+
+/* The preview has no script: show the big buttons the visitor gets. */
+.tm-playlist .tm-pl-controls[hidden] { display: flex !important; }
+.tm-playlist .tm-pl-hero audio { display: none; }

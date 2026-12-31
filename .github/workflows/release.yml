@@ -53,6 +53,13 @@ jobs:
           (cd build && zip -r "../track-manager-${VERSION}.zip" track-manager)
           unzip -l "track-manager-${VERSION}.zip" | tail -n 20
 
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        env:
+          WP_ENV_PHP_VERSION: '8.5'
+        with:
+          build-dir: './build/track-manager'
+
       - name: Extract release notes from CHANGELOG.md
         run: |
           VERSION="${GITHUB_REF_NAME#v}"

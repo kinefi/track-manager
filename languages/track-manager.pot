@@ -267,6 +267,10 @@ msgstr ""
 msgid "Bir etiket"
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Boyutlar"
+msgstr ""
+
 #: blocks/track-card/index.js
 msgid "Boş bırakırsanız MP3 seçtiğinizde otomatik doldurulur."
 msgstr ""
@@ -340,7 +344,15 @@ msgid "Dosya URL"
 msgstr ""
 
 #: blocks/playlist/render.php
+msgid "Duraklat"
+msgstr ""
+
+#: blocks/playlist/render.php
 msgid "Duraklatıldı"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Durdur"
 msgstr ""
 
 #: blocks/playlist/index.js
@@ -353,6 +365,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Düzenlemeyi bitir"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Düğme yazısı"
 msgstr ""
 
 #: includes/TemplateHelper.php
@@ -381,6 +397,10 @@ msgstr ""
 
 #: includes/AdminMenu.php
 msgid "Eklenti Silinirken"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "En fazla genişlik (px, 0 = sınırsız)"
 msgstr ""
 
 #: blocks/playlist/render.php blocks/playlist/index.js
@@ -560,6 +580,10 @@ msgid "Kurulu sürüm %s güncel."
 msgstr ""
 
 #: blocks/playlist/index.js
+msgid "Kutu çerçeveleri"
+msgstr ""
+
+#: blocks/playlist/index.js
 msgid "Küçük kapak görselleri"
 msgstr ""
 
@@ -684,7 +708,7 @@ msgid "Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin."
 msgstr ""
 
 #: blocks/playlist/index.js
-msgid "Oynatıcı kutusu"
+msgid "Oynatıcı (başlık) kutusu"
 msgstr ""
 
 #: includes/Catalog.php
@@ -795,6 +819,10 @@ msgstr ""
 msgid "Ses / Altyapı (MP3)"
 msgstr ""
 
+#: blocks/playlist/render.php
+msgid "Sesi kapat"
+msgstr ""
+
 #: blocks/track-card/render.php
 msgid "Seslendirme Videosu"
 msgstr ""
@@ -849,6 +877,10 @@ msgstr ""
 
 #: blocks/track-card/index.js
 msgid "Süreyi MP3'ten al"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Sıfırla"
 msgstr ""
 
 #: includes/Lists.php
@@ -1203,6 +1235,10 @@ msgstr ""
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
 msgstr ""
 
+#: blocks/track-card/index.js
+msgid "Yıl (boşsa albümün yılı kullanılır)"
+msgstr ""
+
 #: blocks/playlist/index.js
 msgid "Yıl kutucuğu"
 msgstr ""
@@ -1289,6 +1325,14 @@ msgstr ""
 
 #: blocks/playlist-editor/index.js
 msgid "yayında değil"
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Çal"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Çal ve durdur düğmesi boyutu (px)"
 msgstr ""
 
 #: blocks/playlist/index.js
@@ -1475,6 +1519,18 @@ msgstr ""
 msgid "Şarkı listem"
 msgstr ""
 
+#: blocks/playlist/index.js
+msgid "Şarkı listesi yüksekliği (px, 0 = sınırsız)"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Şarkı numaraları"
+msgstr ""
+
+#: blocks/playlist/index.js
+msgid "Şarkı satırları"
+msgstr ""
+
 #: includes/AdminMenu.php
 msgid "Şarkı sayfalarında alt kısımdaki \"Görüşlerinizi Bize İletin\" formunu varsayılan olarak göster"
 msgstr ""
@@ -1489,6 +1545,10 @@ msgstr ""
 
 #: includes/AdminMenu.php
 msgid "Şarkı, Albüm ve Turne sayfaları için varsayılan renkleri, bölüm başlıklarını ve ortak arşiv buton linklerini buradan tanımlayabilirsiniz."
+msgstr ""
+
+#: blocks/playlist/render.php
+msgid "Şarkıda ilerle"
 msgstr ""
 
 #: includes/Permissions.php includes/PostTypes.php

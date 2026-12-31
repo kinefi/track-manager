@@ -33,7 +33,7 @@ check( '' === $titles( 'saved', 0, '', 'default', 20 ), 'a draft playlist shows 
 $playlist = new Playlist();
 $request  = static fn( $id ) => new class( $id ) { public function __construct( private int $id ) {} public function get_param() { return $this->id; } };
 $_SERVER['REMOTE_ADDR'] = '203.0.113.5';
-check( 1 === $playlist->count_play( $request( 1 ) )['plays'] && 1 === $playlist->count_play( $request( 1 ) )['plays'], 'a reload does not count twice' );
+check( true === $playlist->count_play( $request( 1 ) )['counted'] && false === $playlist->count_play( $request( 1 ) )['counted'] && '1' === $GLOBALS['wp']['meta'][1]['_tm_play_count'], 'a reload does not count twice' );
 check( $playlist->count_play( $request( 4 ) ) instanceof WP_Error && $playlist->count_play( $request( 10 ) ) instanceof WP_Error, 'only published songs are counted' );
 
 $GLOBALS['wp']['posts'][2]['post_title'] = '"><script>';
@@ -57,6 +57,15 @@ ob_start();
 include dirname( __DIR__ ) . '/blocks/playlist/render.php';
 $html = (string) ob_get_clean();
 check( str_contains( $html, '--sb-accent: #123456' ) && ! str_contains( $html, '<b>' ) && ! str_contains( $html, 'class="tm-pl-page"' ) && str_contains( $html, '#tm-book' ), 'colour and element settings' );
+
+$GLOBALS['wp']['meta'][1]['_tm_year']       = '2015';
+$GLOBALS['wp']['meta'][1]['_tm_play_count'] = '987';
+$attributes = array( 'showNumbers' => false, 'listHeight' => 0 );
+ob_start();
+include dirname( __DIR__ ) . '/blocks/playlist/render.php';
+$html = (string) ob_get_clean();
+check( ! str_contains( $html, '987' ) && ! str_contains( $html, 'tm-pl-plays' ), 'visitors see no play counts' );
+check( ! str_contains( $html, 'tm-pl-num' ) && str_contains( $html, '--tm-pl-list-height: none' ) && str_contains( $html, 'data-year="2015"' ), 'numbers off, no height limit, year of the song' );
 
 $attributes = array( 'visitorLists' => true );
 ob_start();

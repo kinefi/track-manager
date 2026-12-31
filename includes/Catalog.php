@@ -78,6 +78,11 @@ final readonly class Catalog {
 				}
 			}
 
+			// A year typed on the song itself wins over the albums.
+			if ( preg_match( '/\d{4}/', (string) get_post_meta( $id, '_tm_year', true ), $own ) ) {
+				$year = (int) $own[0];
+			}
+
 			$lyrics = (string) get_post_meta( $id, '_tm_plain_lyrics', true )
 				?: ChordParser::to_plain_lyrics( (string) get_post_meta( $id, '_tm_lyrics_chords', true ) );
 			if ( in_array( 'lyrics', Sanitizer::sections( get_post_meta( $id, '_tm_hidden_sections', true ) ), true ) ) {

@@ -3,6 +3,17 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.14.0] - 2026-12-31
+
+### Added
+- Playlist block: a scrolling song list with adjustable height and width, large play and stop buttons with adjustable size, a switch for song numbers, and more colours with a palette and code box.
+- A "Year" field on songs; when empty the album's year is used.
+
+### Changed
+- Clicking the playing song pauses it.
+- Play counts are shown to administrators only.
+- Cover images with transparency have a white background.
+
 ## [1.13.0] - 2026-12-29
 
 ### Added

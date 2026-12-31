@@ -17,15 +17,36 @@ $songs  = Playlist::songs( (string) ( $attributes['source'] ?? 'all' ), (int) ( 
 $thumbs = $attributes['showThumbs'] ?? true;
 $first  = $songs[0] ?? null;
 $lists  = ! empty( $attributes['visitorLists'] );
+$numbers = $attributes['showNumbers'] ?? true;
+// Only administrators see play counts. Visitors get a rank, enough to sort by popularity.
+$admin = current_user_can( 'manage_options' );
+if ( ! $admin ) {
+	$counts = array_values( array_unique( array_column( $songs, 'plays' ) ) );
+	sort( $counts );
+	$ranks = array_flip( $counts );
+	foreach ( $songs as &$song ) {
+		$song['plays'] = $ranks[ $song['plays'] ];
+	}
+	unset( $song );
+	$first = $songs[0] ?? null;
+}
 
 // Empty colours keep the built-in dark design.
 $accent = AdminMenu::get_settings()['accent_color'];
 $style  = '';
-foreach ( [ '--tm-pl-bg' => 'listBackground', '--tm-pl-panel' => 'panelColor', '--tm-pl-text' => 'listText', '--sb-accent' => 'accentColor' ] as $property => $key ) {
+foreach ( [ '--tm-pl-bg' => 'listBackground', '--tm-pl-panel' => 'panelColor', '--tm-pl-text' => 'listText', '--sb-accent' => 'accentColor', '--tm-pl-row' => 'rowColor', '--tm-pl-border' => 'borderColor', '--tm-pl-on-accent' => 'buttonText' ] as $property => $key ) {
 	$color = (string) ( $attributes[ $key ] ?? '' );
 	$color = preg_match( '/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $color ) ? $color : ( '--sb-accent' === $property ? $accent : '' );
 	$style .= '' === $color ? '' : $property . ': ' . $color . '; ';
 }
+
+// 0 means no limit.
+$width  = min( 2000, max( 0, (int) ( $attributes['maxWidth'] ?? 640 ) ) );
+$height = min( 3000, max( 0, (int) ( $attributes['listHeight'] ?? 440 ) ) );
+$button = min( 120, max( 40, (int) ( $attributes['buttonSize'] ?? 72 ) ) );
+$style .= '--tm-pl-width: ' . ( $width ? max( 280, $width ) . 'px' : 'none' ) . '; ';
+$style .= '--tm-pl-list-height: ' . ( $height ? max( 150, $height ) . 'px' : 'none' ) . '; ';
+$style .= '--tm-pl-button: ' . $button . 'px;';
 
 wp_enqueue_style( 'tm-frontend' );
 wp_enqueue_script( 'tm-playlist' );
@@ -34,6 +55,7 @@ wp_enqueue_script( 'tm-playlist' );
 	data-endpoint="<?php echo esc_url( rest_url( 'track-manager/v1/play' ) ); ?>"
 	data-autoplay="<?php echo ( $attributes['autoplayNext'] ?? true ) ? '1' : '0'; ?>"
 	data-playing="<?php esc_attr_e( '● Şimdi Çalıyor', 'track-manager' ); ?>"
+	data-selected="<?php esc_attr_e( 'Seçili Parça', 'track-manager' ); ?>"
 	data-paused="<?php esc_attr_e( 'Duraklatıldı', 'track-manager' ); ?>"
 	data-lists="<?php echo $lists ? '1' : '0'; ?>"
 	data-share-text="<?php esc_attr_e( 'Şarkı listem', 'track-manager' ); ?>"
@@ -80,6 +102,18 @@ wp_enqueue_script( 'tm-playlist' );
 				</div>
 			</div>
 			<audio controls preload="metadata" src="<?php echo esc_url( $first['audio'] ); ?>"></audio>
+			<div class="tm-pl-controls" hidden>
+				<button type="button" class="tm-pl-play" data-play="<?php esc_attr_e( 'Çal', 'track-manager' ); ?>" data-pause="<?php esc_attr_e( 'Duraklat', 'track-manager' ); ?>" aria-label="<?php esc_attr_e( 'Çal', 'track-manager' ); ?>">
+					<svg class="tm-pl-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+					<svg class="tm-pl-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+				</button>
+				<button type="button" class="tm-pl-stop" aria-label="<?php esc_attr_e( 'Durdur', 'track-manager' ); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+				</button>
+				<input type="range" class="tm-pl-seek" min="0" max="1000" value="0" aria-label="<?php esc_attr_e( 'Şarkıda ilerle', 'track-manager' ); ?>">
+				<span class="tm-pl-time">0:00</span>
+				<button type="button" class="tm-pl-mute" aria-pressed="false" aria-label="<?php esc_attr_e( 'Sesi kapat', 'track-manager' ); ?>">🔊</button>
+			</div>
 		</div>
 
 		<?php if ( $lists ) : ?>
@@ -143,7 +177,9 @@ wp_enqueue_script( 'tm-playlist' );
 						data-url="<?php echo esc_url( $song['url'] ); ?>"
 						data-extras="<?php echo esc_attr( (string) wp_json_encode( $song['extras'] ) ); ?>"
 						data-search="<?php echo esc_attr( implode( ' ', [ $song['title'], ...array_column( $song['tags'], 'name' ), $song['lyrics'] ] ) ); ?>">
-						<span class="tm-pl-num"><?php echo esc_html( (string) ( $i + 1 ) ); ?></span>
+						<?php if ( $numbers ) : ?>
+							<span class="tm-pl-num"><?php echo esc_html( (string) ( $i + 1 ) ); ?></span>
+						<?php endif; ?>
 						<?php if ( $thumbs ) : ?>
 							<span class="tm-pl-thumb">
 								<?php if ( '' !== $song['cover'] ) : ?>
@@ -154,7 +190,9 @@ wp_enqueue_script( 'tm-playlist' );
 							</span>
 						<?php endif; ?>
 						<span class="tm-pl-name"><?php echo esc_html( $song['title'] ); ?></span>
-						<span class="tm-pl-plays"<?php echo 'popular' === $sort ? '' : ' hidden'; ?>><span><?php echo esc_html( (string) $song['plays'] ); ?></span> <?php esc_html_e( 'dinlenme', 'track-manager' ); ?></span>
+						<?php if ( $admin ) : ?>
+							<span class="tm-pl-plays"<?php echo 'popular' === $sort ? '' : ' hidden'; ?>><span><?php echo esc_html( (string) $song['plays'] ); ?></span> <?php esc_html_e( 'dinlenme', 'track-manager' ); ?></span>
+						<?php endif; ?>
 					</button>
 					<?php if ( $lists ) : ?>
 						<span class="tm-pl-tools">

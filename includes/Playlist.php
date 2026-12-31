@@ -66,14 +66,15 @@ final class Playlist {
 			return new \WP_Error( 'tm_no_song', 'Unknown song.', [ 'status' => 404 ] );
 		}
 
-		$plays = (int) get_post_meta( $id, self::COUNT_META, true );
 		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		$key   = 'tm_play_' . md5( wp_salt() . $ip . '|' . $id );
-		if ( ! get_transient( $key ) ) {
+		$counted = ! get_transient( $key );
+		if ( $counted ) {
 			set_transient( $key, 1, self::WAIT );
-			update_post_meta( $id, self::COUNT_META, (string) ++$plays );
+			update_post_meta( $id, self::COUNT_META, (string) ( 1 + (int) get_post_meta( $id, self::COUNT_META, true ) ) );
 		}
-		return [ 'plays' => $plays ];
+		// The count itself is not public.
+		return [ 'counted' => $counted ];
 	}
 
 	/**

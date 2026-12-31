@@ -267,6 +267,10 @@ msgstr "One album"
 msgid "Bir etiket"
 msgstr "One tag"
 
+#: blocks/playlist/index.js
+msgid "Boyutlar"
+msgstr "Sizes"
+
 #: blocks/track-card/index.js
 msgid "Boş bırakırsanız MP3 seçtiğinizde otomatik doldurulur."
 msgstr "If left empty, it is filled in automatically when you choose the MP3."
@@ -340,8 +344,16 @@ msgid "Dosya URL"
 msgstr "File URL"
 
 #: blocks/playlist/render.php
+msgid "Duraklat"
+msgstr "Pause"
+
+#: blocks/playlist/render.php
 msgid "Duraklatıldı"
 msgstr "Paused"
+
+#: blocks/playlist/render.php
+msgid "Durdur"
+msgstr "Stop"
 
 #: blocks/playlist/index.js
 msgid "Durum yazısı (Seçili Parça, Şimdi Çalıyor)"
@@ -354,6 +366,10 @@ msgstr "Plain Lyrics (Optional)"
 #: blocks/track-card/index.js
 msgid "Düzenlemeyi bitir"
 msgstr "Done editing"
+
+#: blocks/playlist/index.js
+msgid "Düğme yazısı"
+msgstr "Button text"
 
 #: includes/TemplateHelper.php
 msgid "Düşünceleriniz..."
@@ -382,6 +398,10 @@ msgstr "Add"
 #: includes/AdminMenu.php
 msgid "Eklenti Silinirken"
 msgstr "When the Plugin is Deleted"
+
+#: blocks/playlist/index.js
+msgid "En fazla genişlik (px, 0 = sınırsız)"
+msgstr "Maximum width (px, 0 = no limit)"
 
 #: blocks/playlist/render.php blocks/playlist/index.js
 msgid "En çok dinlenenler"
@@ -560,6 +580,10 @@ msgid "Kurulu sürüm %s güncel."
 msgstr "Installed version %s is up to date."
 
 #: blocks/playlist/index.js
+msgid "Kutu çerçeveleri"
+msgstr "Box borders"
+
+#: blocks/playlist/index.js
 msgid "Küçük kapak görselleri"
 msgstr "Cover thumbnails"
 
@@ -684,8 +708,8 @@ msgid "Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin."
 msgstr "Could not verify your session. Please reload the page and try again."
 
 #: blocks/playlist/index.js
-msgid "Oynatıcı kutusu"
-msgstr "Player box"
+msgid "Oynatıcı (başlık) kutusu"
+msgstr "Player (title) box"
 
 #: includes/Catalog.php
 msgid "Oyun"
@@ -795,6 +819,10 @@ msgstr "Tab Name"
 msgid "Ses / Altyapı (MP3)"
 msgstr "Audio / Backing Track (MP3)"
 
+#: blocks/playlist/render.php
+msgid "Sesi kapat"
+msgstr "Mute"
+
 #: blocks/track-card/render.php
 msgid "Seslendirme Videosu"
 msgstr "Narration Video"
@@ -850,6 +878,10 @@ msgstr "Instrumental Backing Track"
 #: blocks/track-card/index.js
 msgid "Süreyi MP3'ten al"
 msgstr "Get length from the MP3"
+
+#: blocks/playlist/index.js
+msgid "Sıfırla"
+msgstr "Reset"
 
 #: includes/Lists.php
 msgid "Sınıf Materyalleri"
@@ -1203,6 +1235,10 @@ msgstr "Move up"
 msgid "Yönetici her zaman her şeyi yapar. İşaretli bölümde rol, WordPress yazılarında yapabildiği kadarını yapar: örneğin Yazar yalnız kendi şarkılarını düzenler, İçerik Sağlayıcı yayımlayamaz. Görüşler kişisel veri içerir."
 msgstr "Administrators can always do everything. In a ticked area a role can do what it can do with WordPress posts: for example an Author edits only their own songs and a Contributor cannot publish. Feedback contains personal data."
 
+#: blocks/track-card/index.js
+msgid "Yıl (boşsa albümün yılı kullanılır)"
+msgstr "Year (the album's year is used when empty)"
+
 #: blocks/playlist/index.js
 msgid "Yıl kutucuğu"
 msgstr "Year badge"
@@ -1290,6 +1326,14 @@ msgstr "p4JRXqkh2dc or https://youtu.be/..."
 #: blocks/playlist-editor/index.js
 msgid "yayında değil"
 msgstr "not published"
+
+#: blocks/playlist/render.php
+msgid "Çal"
+msgstr "Play"
+
+#: blocks/playlist/index.js
+msgid "Çal ve durdur düğmesi boyutu (px)"
+msgstr "Play and stop button size (px)"
 
 #: blocks/playlist/index.js
 msgid "Çalma Listesi Ayarları"
@@ -1475,6 +1519,18 @@ msgstr "Rhythm accompaniment video for the song:"
 msgid "Şarkı listem"
 msgstr "My song list"
 
+#: blocks/playlist/index.js
+msgid "Şarkı listesi yüksekliği (px, 0 = sınırsız)"
+msgstr "Song list height (px, 0 = no limit)"
+
+#: blocks/playlist/index.js
+msgid "Şarkı numaraları"
+msgstr "Song numbers"
+
+#: blocks/playlist/index.js
+msgid "Şarkı satırları"
+msgstr "Song rows"
+
 #: includes/AdminMenu.php
 msgid "Şarkı sayfalarında alt kısımdaki \"Görüşlerinizi Bize İletin\" formunu varsayılan olarak göster"
 msgstr "Show the \"Send Us Your Feedback\" form at the bottom of song pages by default"
@@ -1490,6 +1546,10 @@ msgstr "Song, Album and Tour Page Template"
 #: includes/AdminMenu.php
 msgid "Şarkı, Albüm ve Turne sayfaları için varsayılan renkleri, bölüm başlıklarını ve ortak arşiv buton linklerini buradan tanımlayabilirsiniz."
 msgstr "Set the default colours, section titles and shared archive button links for Song, Album and Tour pages here."
+
+#: blocks/playlist/render.php
+msgid "Şarkıda ilerle"
+msgstr "Seek"
 
 #: includes/Permissions.php includes/PostTypes.php
 msgid "Şarkılar"

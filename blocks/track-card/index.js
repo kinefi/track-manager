@@ -669,6 +669,16 @@
 										onChange: function ( val ) { updateMeta( '_tm_subtitle', val ); }
 									} )
 								),
+								el(
+									'div',
+									{ className: 'tm-ed-field' },
+									el( 'label', null, __( 'Yıl (boşsa albümün yılı kullanılır)', 'track-manager' ) ),
+									el( TextControl, {
+										value: meta._tm_year || '',
+										placeholder: '2017',
+										onChange: function ( val ) { updateMeta( '_tm_year', val ); }
+									} )
+								),
 								el( AlbumPicker, {
 									albums: editorInfo.albums,
 									selected: albumIds,

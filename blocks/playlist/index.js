@@ -41,6 +41,51 @@
 				} );
 			}
 
+			function range( key, label, min, max, step ) {
+				return el( components.RangeControl, {
+					label: label,
+					value: attributes[ key ],
+					min: min,
+					max: max,
+					step: step,
+					onChange: function ( value ) {
+						set( key, undefined === value ? undefined : Number( value ) );
+					}
+				} );
+			}
+
+			// A palette picker and a code box; independent of the theme's colour list.
+			function color( key, label ) {
+				var value = attributes[ key ];
+				return el(
+					'div',
+					{ key: key, className: 'tm-editor-color' },
+					el( 'input', {
+						type: 'color',
+						'aria-label': label,
+						value: /^#[0-9a-f]{6}$/i.test( value ) ? value : '#888888',
+						onChange: function ( event ) {
+							set( key, event.target.value );
+						}
+					} ),
+					el( components.TextControl, {
+						label: label,
+						value: value,
+						placeholder: '#1e293b',
+						onChange: function ( next ) {
+							set( key, next.trim() );
+						}
+					} ),
+					el( components.Button, {
+						variant: 'link',
+						disabled: ! value,
+						onClick: function () {
+							set( key, '' );
+						}
+					}, __( 'Sıfırla', 'track-manager' ) )
+				);
+			}
+
 			var choose = { value: '', label: __( 'Seçin…', 'track-manager' ) };
 
 			return el(
@@ -87,29 +132,30 @@
 					el(
 						components.PanelBody,
 						{ title: __( 'Gösterilecek öğeler', 'track-manager' ), initialOpen: false },
+						toggle( 'showNumbers', __( 'Şarkı numaraları', 'track-manager' ) ),
 						toggle( 'showYear', __( 'Yıl kutucuğu', 'track-manager' ) ),
 						toggle( 'showStatus', __( 'Durum yazısı (Seçili Parça, Şimdi Çalıyor)', 'track-manager' ) ),
 						toggle( 'showPageLink', __( 'Ansiklopedi Sayfası düğmesi', 'track-manager' ) ),
 						toggle( 'showExtras', __( 'Ek materyal ikonları', 'track-manager' ) )
 					),
-					el( blockEditor.PanelColorSettings, {
-						title: __( 'Renkler', 'track-manager' ),
-						initialOpen: false,
-						colorSettings: [
-							[ 'listBackground', __( 'Arka plan', 'track-manager' ) ],
-							[ 'panelColor', __( 'Oynatıcı kutusu', 'track-manager' ) ],
-							[ 'listText', __( 'Yazı', 'track-manager' ) ],
-							[ 'accentColor', __( 'Vurgu (düğmeler)', 'track-manager' ) ]
-						].map( function ( pair ) {
-							return {
-								label: pair[ 1 ],
-								value: attributes[ pair[ 0 ] ],
-								onChange: function ( value ) {
-									set( pair[ 0 ], value || '' );
-								}
-							};
-						} )
-					} )
+					el(
+						components.PanelBody,
+						{ title: __( 'Boyutlar', 'track-manager' ), initialOpen: false },
+						range( 'maxWidth', __( 'En fazla genişlik (px, 0 = sınırsız)', 'track-manager' ), 0, 1400, 20 ),
+						range( 'listHeight', __( 'Şarkı listesi yüksekliği (px, 0 = sınırsız)', 'track-manager' ), 0, 1200, 20 ),
+						range( 'buttonSize', __( 'Çal ve durdur düğmesi boyutu (px)', 'track-manager' ), 40, 120, 4 )
+					),
+					el(
+						components.PanelBody,
+						{ title: __( 'Renkler', 'track-manager' ), initialOpen: false },
+						color( 'listBackground', __( 'Arka plan', 'track-manager' ) ),
+						color( 'panelColor', __( 'Oynatıcı (başlık) kutusu', 'track-manager' ) ),
+						color( 'rowColor', __( 'Şarkı satırları', 'track-manager' ) ),
+						color( 'borderColor', __( 'Kutu çerçeveleri', 'track-manager' ) ),
+						color( 'listText', __( 'Yazı', 'track-manager' ) ),
+						color( 'accentColor', __( 'Vurgu (düğmeler)', 'track-manager' ) ),
+						color( 'buttonText', __( 'Düğme yazısı', 'track-manager' ) )
+					)
 				),
 				el(
 					'div',

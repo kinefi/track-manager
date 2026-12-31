@@ -30,11 +30,20 @@
    "Bir etiket": [
     "One tag"
    ],
+   "Boyutlar": [
+    "Sizes"
+   ],
    "Durum yazısı (Seçili Parça, Şimdi Çalıyor)": [
     "Status text (Selected song, Now playing)"
    ],
+   "Düğme yazısı": [
+    "Button text"
+   ],
    "Ek materyal ikonları": [
     "Extra material icons"
+   ],
+   "En fazla genişlik (px, 0 = sınırsız)": [
+    "Maximum width (px, 0 = no limit)"
    ],
    "En çok dinlenenler": [
     "Most played"
@@ -51,14 +60,17 @@
    "Kayıtlı playlist": [
     "Saved playlist"
    ],
+   "Kutu çerçeveleri": [
+    "Box borders"
+   ],
    "Küçük kapak görselleri": [
     "Cover thumbnails"
    ],
    "Listedeki şarkılar": [
     "Songs in the list"
    ],
-   "Oynatıcı kutusu": [
-    "Player box"
+   "Oynatıcı (başlık) kutusu": [
+    "Player (title) box"
    ],
    "Playlist": [
     "Playlist"
@@ -68,6 +80,9 @@
    ],
    "Seçin…": [
     "Select…"
+   ],
+   "Sıfırla": [
+    "Reset"
    ],
    "Sıradaki şarkıya otomatik geç": [
     "Play the next song automatically"
@@ -96,8 +111,20 @@
    "Ziyaretçiler kendi listesini oluşturabilsin": [
     "Visitors can make their own list"
    ],
+   "Çal ve durdur düğmesi boyutu (px)": [
+    "Play and stop button size (px)"
+   ],
    "Çalma Listesi Ayarları": [
     "Playlist Settings"
+   ],
+   "Şarkı listesi yüksekliği (px, 0 = sınırsız)": [
+    "Song list height (px, 0 = no limit)"
+   ],
+   "Şarkı numaraları": [
+    "Song numbers"
+   ],
+   "Şarkı satırları": [
+    "Song rows"
    ]
   }
  }
